@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "cildime-home",
+      "blocks": {
+        "need-1": { "type": "need", "settings": { "title": "Neme ihtiyacım var", "text": "Susamış ciltler için yoğun nem ve konfor." } },
+        "need-2": { "type": "need", "settings": { "title": "Bariyerimi güçlendirmek istiyorum", "text": "Hassaslaşan cilt için sakinleştirici destek." } },
+        "need-3": { "type": "need", "settings": { "title": "Işıltı arıyorum", "text": "Daha canlı ve dengeli bir görünüm için." } }
+      },
+      "block_order": ["need-1", "need-2", "need-3"],
+      "settings": {
+        "announcement": "750 TL ve üzeri ücretsiz kargo · İlk alışverişine özel %10 indirim",
+        "eyebrow": "Cildin için yalın bakım",
+        "heading": "Cildin ne istiyorsa, ona iyi geleni bul.",
+        "text": "Bilimden ilham alan, cildinle uyumlu ve her gün kullanmak isteyeceğin bakım ürünleri.",
+        "button_label": "Rutinini keşfet"
+      }
+    }
+  },
+  "order": ["main"]
+}

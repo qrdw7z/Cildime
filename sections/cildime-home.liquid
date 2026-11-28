@@ -1,0 +1,31 @@
+{{ 'cildime-home.css' | asset_url | stylesheet_tag }}
+
+<section class="cildime-home" id="CildimeHome-{{ section.id }}">
+  <div class="cildime-announcement">{{ section.settings.announcement | escape }}</div>
+  <section class="cildime-hero page-width">
+    <div class="cildime-hero__copy">
+      <p class="cildime-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <p class="cildime-hero__text">{{ section.settings.text | escape }}</p>
+      <a class="cildime-button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      <div class="cildime-proof"><span>✦</span> Dermatolojik bakım, sade rutin</div>
+    </div>
+    <div class="cildime-hero__art" aria-hidden="true">
+      <div class="cildime-orb cildime-orb--one"></div><div class="cildime-orb cildime-orb--two"></div>
+      <div class="cildime-bottle cildime-bottle--tall"><span>cildime</span><small>HYDRATE<br>serum</small></div>
+      <div class="cildime-bottle cildime-bottle--jar"><span>cildime</span><small>BARRIER<br>cream</small></div>
+      <p class="cildime-art__note">cildinle<br>uyum içinde</p>
+    </div>
+  </section>
+  <section class="cildime-strip" aria-label="Cildime ilkeleri"><span>Vegan içerikler</span><span>•</span><span>Hayvanlar üzerinde test edilmez</span><span>•</span><span>Parfümsüz seçenekler</span><span>•</span><span>Bilime dayalı bakım</span></section>
+  <section class="cildime-routine page-width">
+    <div class="cildime-section-heading"><div><p class="cildime-eyebrow">Cildini dinleyen rutin</p><h2>İhtiyacın neyse,<br>bakımın oradan başlasın.</h2></div></div>
+    <div class="cildime-routine__grid">{% for block in section.blocks %}<a class="cildime-routine-card cildime-routine-card--{{ forloop.index }}" href="{{ block.settings.link }}" {{ block.shopify_attributes }}><span class="cildime-routine-card__number">0{{ forloop.index }}</span><div class="cildime-routine-card__shape"></div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p><span class="cildime-routine-card__link">Keşfet <b>→</b></span></a>{% endfor %}</div>
+  </section>
+  <section class="cildime-featured"><div class="page-width"><div class="cildime-featured__top"><div><p class="cildime-eyebrow">Öne çıkanlar</p><h2>Rutinlerin favorileri</h2></div>{% if section.settings.collection != blank %}<a class="cildime-text-link" href="{{ section.settings.collection.url }}">Tüm ürünler <b>→</b></a>{% endif %}</div><div class="cildime-products">{% if section.settings.collection != blank and section.settings.collection.products_count > 0 %}{% for product in section.settings.collection.products limit: 4 %}<article class="cildime-product-card"><a href="{{ product.url }}" class="cildime-product-card__image">{% if product.featured_image %}{{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', alt: product.title }}{% else %}<div class="cildime-product-placeholder">cildime</div>{% endif %}</a><div class="cildime-product-card__body"><p>{{ product.vendor | default: 'Cildime' }}</p><h3><a href="{{ product.url }}">{{ product.title }}</a></h3><span>{{ product.price | money }}</span></div></article>{% endfor %}{% else %}{% for i in (1..4) %}<article class="cildime-product-card"><div class="cildime-product-placeholder cildime-product-placeholder--{{ i }}"><span>cildime</span><small>{% cycle 'NEM SERUMU', 'BARIYER KREMİ', 'GÜNEŞ KORUYUCU', 'TEMİZLEME JELİ' %}</small></div><div class="cildime-product-card__body"><p>Cildime</p><h3>Yeni bakım ritüeli</h3><span>Yakında</span></div></article>{% endfor %}{% endif %}</div></div></section>
+  <section class="cildime-story page-width"><div class="cildime-story__visual"><div class="cildime-story__circle"></div><p>good skin<br>feels like home</p></div><div class="cildime-story__copy"><p class="cildime-eyebrow">Cildime yaklaşımı</p><h2>Az adım.<br>Çokça özen.</h2><p>Cildinin her gün değişen ihtiyacını anlıyor, anlaşılır içeriklerle ona eşlik ediyoruz. Etkili bakım, karmaşık olmak zorunda değil.</p><a class="cildime-text-link" href="{{ section.settings.story_link }}">Hikâyemizi tanı <b>→</b></a></div></section>
+  <section class="cildime-newsletter"><div class="page-width cildime-newsletter__inner"><div><p class="cildime-eyebrow">Cildime notları</p><h2>Bakımın iyi gelen tarafı<br>posta kutunda.</h2></div>{% form 'customer', class: 'cildime-newsletter__form' %}<input type="hidden" name="contact[tags]" value="newsletter"><label class="visually-hidden" for="CildimeEmail-{{ section.id }}">E-posta adresi</label><input id="CildimeEmail-{{ section.id }}" type="email" name="contact[email]" placeholder="E-posta adresin" required><button type="submit">Kaydol <span>→</span></button>{% endform %}</div></section>
+</section>
+{% schema %}
+{"name":"Cildime ana sayfa","settings":[{"type":"text","id":"announcement","label":"Duyuru","default":"750 TL ve üzeri ücretsiz kargo · İlk alışverişine özel %10 indirim"},{"type":"text","id":"eyebrow","label":"Hero üst başlık","default":"Cildin için yalın bakım"},{"type":"text","id":"heading","label":"Hero başlık","default":"Cildin ne istiyorsa, ona iyi geleni bul."},{"type":"textarea","id":"text","label":"Hero metni","default":"Bilimden ilham alan, cildinle uyumlu ve her gün kullanmak isteyeceğin bakım ürünleri."},{"type":"text","id":"button_label","label":"Buton metni","default":"Rutinini keşfet"},{"type":"url","id":"button_link","label":"Buton bağlantısı"},{"type":"collection","id":"collection","label":"Öne çıkan ürün koleksiyonu"},{"type":"url","id":"story_link","label":"Hikâye bağlantısı"}],"blocks":[{"type":"need","name":"Cilt ihtiyacı","settings":[{"type":"text","id":"title","label":"Başlık","default":"Neme ihtiyacım var"},{"type":"text","id":"text","label":"Açıklama","default":"Susamış ciltler için yoğun nem ve konfor."},{"type":"url","id":"link","label":"Bağlantı"}]}],"presets":[{"name":"Cildime ana sayfa","blocks":[{"type":"need","settings":{"title":"Neme ihtiyacım var","text":"Susamış ciltler için yoğun nem ve konfor."}},{"type":"need","settings":{"title":"Bariyerimi güçlendirmek istiyorum","text":"Hassaslaşan cilt için sakinleştirici destek."}},{"type":"need","settings":{"title":"Işıltı arıyorum","text":"Daha canlı ve dengeli bir görünüm için."}}]}]}
+{% endschema %}
