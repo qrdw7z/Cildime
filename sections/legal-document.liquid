@@ -1,0 +1,215 @@
+{%- comment -%}
+  Yasal metinler (Mesafeli Satış Sözleşmesi, Ön Bilgilendirme Formu, KVKK, Gizlilik, İade, Teslimat, Satıcı Bilgileri).
+  Satıcı bilgileri Tema ayarları > Satıcı Bilgileri bölümünden okunur; boş alanlar köşeli parantez içinde gösterilir.
+{%- endcomment -%}
+{%- liquid
+  assign unvan = settings.satici_unvan | default: '[Satıcı unvanı]'
+  assign adres = settings.satici_adres | default: '[Satıcı adresi]'
+  assign vergi = settings.satici_vergi_dairesi | default: '[Vergi dairesi]' | append: ' / ' | append: settings.satici_vergi_no
+  assign mersis = settings.satici_mersis
+  assign telefon = settings.satici_telefon | default: '[Telefon]'
+  assign eposta = settings.satici_eposta | default: shop.email
+  assign kep = settings.satici_kep
+  assign kargo_firmasi = settings.kargo_firmasi | default: 'anlaşmalı kargo firması'
+  assign kargo_ucreti = settings.kargo_ucreti | default: '69,90 TL'
+  assign ucretsiz_limit = settings.ucretsiz_kargo_limiti | default: '750 TL'
+  assign kargoya_verme = settings.kargoya_verme_suresi | default: '1-2 iş günü'
+  assign site = shop.url | remove: 'https://'
+-%}
+
+{%- capture satici_tablosu -%}
+  <table class="legal-table">
+    <tr><th>Unvan</th><td>{{ unvan }}</td></tr>
+    <tr><th>Adres</th><td>{{ adres }}</td></tr>
+    <tr><th>Vergi dairesi / No</th><td>{{ vergi }}</td></tr>
+    {%- if mersis != blank -%}<tr><th>MERSİS No</th><td>{{ mersis }}</td></tr>{%- endif -%}
+    <tr><th>Telefon</th><td>{{ telefon }}</td></tr>
+    <tr><th>E-posta</th><td>{{ eposta }}</td></tr>
+    {%- if kep != blank -%}<tr><th>KEP adresi</th><td>{{ kep }}</td></tr>{%- endif -%}
+    <tr><th>İnternet sitesi</th><td>{{ site }}</td></tr>
+  </table>
+{%- endcapture -%}
+
+{%- capture cayma_istisnalari -%}
+  <p>Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesi uyarınca aşağıdaki ürünlerde cayma hakkı kullanılamaz:</p>
+  <ul>
+    <li>Tesliminden sonra ambalaj, bant, mühür, jelatin, paket gibi koruyucu unsurları açılmış olan ve iadesi sağlık ve hijyen açısından uygun olmayan ürünler (açılmış veya kullanılmış kozmetik ve kişisel bakım ürünleri bu kapsamdadır),</li>
+    <li>Çabuk bozulabilen veya son kullanma tarihi geçebilecek ürünler,</li>
+    <li>Tesliminden sonra başka ürünlerle karışan ve doğası gereği ayrıştırılması mümkün olmayan ürünler.</li>
+  </ul>
+{%- endcapture -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width page-width--narrow legal-document section-{{ section.id }}-padding">
+    {%- case section.settings.document -%}
+
+      {%- when 'satici' -%}
+        <h2>Satıcı Bilgileri</h2>
+        {{ satici_tablosu }}
+
+      {%- when 'mesafeli' -%}
+        <h1>Mesafeli Satış Sözleşmesi</h1>
+        <h3>Madde 1 – Taraflar</h3>
+        <p><strong>1.1. Satıcı</strong></p>
+        {{ satici_tablosu }}
+        <p><strong>1.2. Alıcı</strong><br>{{ site }} üzerinden sipariş veren ve sipariş sırasında ad-soyad, teslimat/fatura adresi, telefon ve e-posta bilgilerini beyan eden kişidir. Alıcı bilgileri sipariş özetinde ve sipariş onay e-postasında yer alır.</p>
+
+        <h3>Madde 2 – Konu</h3>
+        <p>İşbu sözleşmenin konusu, Alıcı'nın Satıcı'ya ait {{ site }} internet sitesi üzerinden elektronik ortamda siparişini verdiği, sipariş özetinde nitelikleri ve satış fiyatı belirtilen ürünlerin satışı ve teslimi ile ilgili olarak 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümleri gereğince tarafların hak ve yükümlülüklerinin belirlenmesidir.</p>
+
+        <h3>Madde 3 – Sözleşme Konusu Ürün, Fiyat ve Ödeme</h3>
+        <p>Ürünlerin türü, miktarı, marka/modeli, KDV dahil satış fiyatı, kargo ücreti, toplam bedel, ödeme şekli ve teslimat adresi sipariş özetinde ve Alıcı'ya gönderilen sipariş onay e-postasında belirtildiği gibidir. Sitede yer alan fiyatlar Türk Lirası cinsinden ve KDV dahildir.</p>
+        <p>Ödemeler, lisanslı ödeme kuruluşu PayTR altyapısı üzerinden kredi kartı veya banka kartı ile güvenli olarak alınır. Kart bilgileri Satıcı tarafından görülmez ve saklanmaz. Taksitli ödemelerde banka ile Alıcı arasındaki koşullar geçerlidir.</p>
+        <p>Kargo ücreti {{ kargo_ucreti }} olup {{ ucretsiz_limit }} ve üzeri siparişlerde kargo ücretsizdir. Güncel kargo ücreti ödeme adımında gösterilir.</p>
+
+        <h3>Madde 4 – Teslimat</h3>
+        <p>Ürünler, ödemenin onaylanmasından itibaren {{ kargoya_verme }} içinde {{ kargo_firmasi }} aracılığıyla Alıcı'nın bildirdiği adrese gönderilir. Teslimat süresi, yasal 30 günlük süreyi aşamaz. Ürün, Alıcı'dan başka bir kişiye teslim edilecekse teslim alan kişinin teslimatı kabul etmemesinden Satıcı sorumlu tutulamaz.</p>
+        <p>Alıcı, ürünü teslim alırken paketi kontrol etmeli; hasarlı veya ezik paketleri teslim almayarak kargo görevlisine tutanak tutturmalıdır. Tutanak tutulmadan teslim alınan hasarlı paketlerde kargo kaynaklı hasar ispatı Alıcı'ya aittir.</p>
+        <p>Siparişi verilen ürünün stokta bulunmaması veya tedarik edilememesi halinde Satıcı, bu durumu öğrendiği tarihten itibaren 3 gün içinde Alıcı'yı bilgilendirir ve tahsil edilen tutarı en geç 14 gün içinde iade eder.</p>
+
+        <h3>Madde 5 – Cayma Hakkı</h3>
+        <p>Alıcı, ürünün kendisine veya gösterdiği üçüncü kişiye teslim tarihinden itibaren 14 gün içinde hiçbir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahiptir.</p>
+        <p>Cayma hakkının kullanılması için bu süre içinde {{ eposta }} adresine veya sitedeki İletişim sayfasına yazılı bildirimde bulunulması yeterlidir. Alıcı, cayma bildiriminden itibaren 10 gün içinde ürünü faturası ile birlikte Satıcı'ya geri gönderir. Satıcı'nın belirttiği anlaşmalı kargo ile yapılan iadelerde gönderim ücreti Satıcı'ya aittir.</p>
+        <p>Satıcı, cayma bildiriminin kendisine ulaşmasından itibaren 14 gün içinde ürün bedelini ve varsa teslimat masrafını, Alıcı'nın ödemede kullandığı ödeme aracına iade eder. Kredi kartına yapılan iadelerin hesaba yansıma süresi bankaya bağlıdır.</p>
+
+        <h3>Madde 6 – Cayma Hakkının Kullanılamayacağı Durumlar</h3>
+        {{ cayma_istisnalari }}
+
+        <h3>Madde 7 – Ayıplı Ürün</h3>
+        <p>Teslim edilen ürünün ayıplı olması halinde Alıcı, 6502 sayılı Kanun'un 11. maddesi uyarınca sözleşmeden dönme, satış bedelinden indirim isteme, ücretsiz onarım veya ayıpsız misli ile değiştirme haklarından birini kullanabilir.</p>
+
+        <h3>Madde 8 – Uyuşmazlıkların Çözümü</h3>
+        <p>İşbu sözleşmeden doğan uyuşmazlıklarda, Ticaret Bakanlığı'nca her yıl ilan edilen parasal sınırlar dahilinde Alıcı'nın yerleşim yerindeki veya işlemin yapıldığı yerdeki Tüketici Hakem Heyetleri, bu sınırların üzerindeki uyuşmazlıklarda Tüketici Mahkemeleri yetkilidir.</p>
+
+        <h3>Madde 9 – Yürürlük</h3>
+        <p>Alıcı, sipariş vermeden önce Ön Bilgilendirme Formu'nu ve işbu sözleşmeyi okuduğunu, anladığını ve elektronik ortamda onayladığını kabul eder. Sözleşme, siparişin onaylanmasıyla yürürlüğe girer.</p>
+
+      {%- when 'on_bilgi' -%}
+        <h1>Ön Bilgilendirme Formu</h1>
+        <h3>1. Satıcı Bilgileri</h3>
+        {{ satici_tablosu }}
+        <h3>2. Ürün ve Fiyat Bilgileri</h3>
+        <p>Satın alınan ürünlerin temel nitelikleri ürün sayfalarında; türü, miktarı, KDV dahil satış fiyatı, kargo ücreti ve toplam bedel sipariş özetinde gösterilir. Fiyatlar Türk Lirası cinsindendir ve KDV dahildir.</p>
+        <h3>3. Ödeme</h3>
+        <p>Ödeme, PayTR güvenli ödeme altyapısı üzerinden kredi kartı veya banka kartı ile yapılır. Taksit seçenekleri ödeme adımında kartınızın bankasına göre gösterilir.</p>
+        <h3>4. Teslimat</h3>
+        <p>Ürünler ödeme onayından itibaren {{ kargoya_verme }} içinde {{ kargo_firmasi }} ile kargoya verilir ve en geç 30 gün içinde teslim edilir. Kargo ücreti {{ kargo_ucreti }} olup {{ ucretsiz_limit }} ve üzeri siparişlerde ücretsizdir.</p>
+        <h3>5. Cayma Hakkı</h3>
+        <p>Teslim tarihinden itibaren 14 gün içinde gerekçe göstermeksizin cayma hakkınızı kullanabilirsiniz. Bildirimi {{ eposta }} adresine veya İletişim sayfasına yapabilirsiniz. Ürünü bildirimden itibaren 10 gün içinde iade etmeniz gerekir; bedel, bildirimin tarafımıza ulaşmasından itibaren 14 gün içinde ödeme aracınıza iade edilir.</p>
+        <h3>6. Cayma Hakkının İstisnaları</h3>
+        {{ cayma_istisnalari }}
+        <h3>7. Şikâyet ve Başvuru</h3>
+        <p>Şikâyetlerinizi {{ eposta }} adresine iletebilirsiniz. Uyuşmazlık halinde parasal sınırlar dahilinde Tüketici Hakem Heyetlerine, üzerinde ise Tüketici Mahkemelerine başvurabilirsiniz.</p>
+
+      {%- when 'kvkk' -%}
+        <h1>KVKK Aydınlatma Metni</h1>
+        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, veri sorumlusu sıfatıyla {{ unvan }} ("Cildime") olarak kişisel verilerinizi aşağıda açıklanan kapsamda işlemekteyiz.</p>
+        <h3>1. İşlenen Kişisel Veriler</h3>
+        <ul>
+          <li><strong>Kimlik ve iletişim:</strong> ad-soyad, telefon, e-posta, teslimat ve fatura adresi,</li>
+          <li><strong>Müşteri işlem:</strong> sipariş, iade ve talep bilgileri,</li>
+          <li><strong>İşlem güvenliği:</strong> IP adresi, çerez ve oturum kayıtları,</li>
+          <li><strong>Pazarlama:</strong> yalnızca onay vermeniz halinde e-bülten tercihleri.</li>
+        </ul>
+        <p>Kredi kartı bilgileriniz tarafımızca işlenmez ve saklanmaz; ödeme işlemleri doğrudan PayTR tarafından gerçekleştirilir.</p>
+        <h3>2. İşleme Amaçları ve Hukuki Sebepler</h3>
+        <p>Kişisel verileriniz; siparişlerin alınması, faturalandırılması ve teslimi, iade ve cayma süreçlerinin yürütülmesi, müşteri taleplerinin yanıtlanması ve yasal yükümlülüklerin yerine getirilmesi amaçlarıyla KVKK md. 5/2 (c) sözleşmenin kurulması ve ifası, (ç) hukuki yükümlülük ve (f) meşru menfaat hukuki sebeplerine dayanarak işlenir. Pazarlama amaçlı iletiler yalnızca açık rızanız ile gönderilir.</p>
+        <h3>3. Aktarım</h3>
+        <p>Kişisel verileriniz, yukarıdaki amaçlarla sınırlı olarak; teslimat için kargo şirketlerine, ödeme işlemleri için PayTR Ödeme ve Elektronik Para Kuruluşu A.Ş.'ye, muhasebe ve mali yükümlülükler için mali müşavirimize ve talep halinde yetkili kamu kurum ve kuruluşlarına aktarılabilir. Sitemiz Shopify e-ticaret altyapısı üzerinde çalıştığından verileriniz, KVKK md. 9 hükümlerine uygun olarak yurt dışındaki sunucularda saklanabilir.</p>
+        <h3>4. Toplama Yöntemi</h3>
+        <p>Verileriniz, internet sitemiz üzerindeki sipariş, üyelik, iletişim ve bülten formları ile çerezler aracılığıyla elektronik ortamda toplanır.</p>
+        <h3>5. Haklarınız</h3>
+        <p>KVKK md. 11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı üçüncü kişileri öğrenme, işlemeye itiraz etme ve zararınızın giderilmesini talep etme haklarına sahipsiniz. Taleplerinizi {{ eposta }} adresine iletebilirsiniz; başvurularınız en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
+
+      {%- when 'gizlilik' -%}
+        <h1>Gizlilik ve Güvenlik Politikası</h1>
+        <p>{{ unvan }} olarak ziyaretçilerimizin ve müşterilerimizin gizliliğine önem veriyoruz. Bu politika, {{ site }} üzerinden toplanan bilgilerin nasıl kullanıldığını açıklar.</p>
+        <h3>Ödeme Güvenliği</h3>
+        <p>Kart ödemeleri, lisanslı ödeme kuruluşu PayTR'nin güvenli ödeme altyapısı üzerinden 3D Secure doğrulaması ile alınır. Kart bilgileriniz sitemizde görülmez, kaydedilmez ve saklanmaz. Sitemizdeki tüm veri iletimi SSL sertifikası ile şifrelenir.</p>
+        <h3>Toplanan Bilgiler</h3>
+        <p>Sipariş ve üyelik sırasında paylaştığınız ad, adres, telefon ve e-posta bilgileri yalnızca siparişinizin işlenmesi, teslimatı ve sizinle iletişim kurulması amacıyla kullanılır. Ayrıntılı bilgi için KVKK Aydınlatma Metni'ni inceleyebilirsiniz.</p>
+        <h3>Çerezler</h3>
+        <p>Sitemizde sepetinizin hatırlanması, oturum güvenliği ve site performansının ölçülmesi için çerezler kullanılır. Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman silebilir veya engelleyebilirsiniz; bu durumda sitenin bazı özellikleri çalışmayabilir.</p>
+        <h3>Ticari Elektronik İleti</h3>
+        <p>Kampanya ve duyuru e-postaları yalnızca onay vermeniz halinde gönderilir. Her iletideki bağlantı ile veya {{ eposta }} adresine yazarak dilediğiniz zaman listeden çıkabilirsiniz.</p>
+        <h3>İletişim</h3>
+        <p>Gizlilikle ilgili sorularınız için {{ eposta }} adresine yazabilirsiniz.</p>
+
+      {%- when 'iade' -%}
+        <h1>İade ve Cayma Koşulları</h1>
+        <h3>Cayma Hakkı</h3>
+        <p>Ürünü teslim aldığınız tarihten itibaren 14 gün içinde, gerekçe göstermeksizin cayma hakkınızı kullanabilirsiniz.</p>
+        <h3>İade Nasıl Yapılır?</h3>
+        <ol>
+          <li>{{ eposta }} adresine veya İletişim sayfamıza sipariş numaranızla birlikte iade talebinizi iletin.</li>
+          <li>Size bildireceğimiz anlaşmalı kargo koduyla ürünü, faturasıyla birlikte 10 gün içinde ücretsiz olarak gönderin.</li>
+          <li>Ürün tarafımıza ulaşıp kontrol edildikten sonra, bedel en geç 14 gün içinde ödeme yaptığınız karta iade edilir.</li>
+        </ol>
+        <h3>İade Alınamayan Ürünler</h3>
+        {{ cayma_istisnalari }}
+        <h3>Hasarlı veya Hatalı Ürün</h3>
+        <p>Hasarlı, eksik ya da hatalı ürün teslim aldıysanız, teslimattan itibaren en kısa sürede fotoğrafla birlikte bize bildirin. Ürün ücretsiz olarak değiştirilir veya bedeli iade edilir.</p>
+        <h3>İade Adresi</h3>
+        <p>{{ unvan }} – {{ adres }}</p>
+
+      {%- when 'teslimat' -%}
+        <h1>Teslimat ve Kargo Politikası</h1>
+        <ul>
+          <li><strong>Kargoya verilme süresi:</strong> Siparişler ödeme onayından itibaren {{ kargoya_verme }} içinde kargoya verilir.</li>
+          <li><strong>Kargo firması:</strong> {{ kargo_firmasi }}</li>
+          <li><strong>Kargo ücreti:</strong> {{ kargo_ucreti }}. {{ ucretsiz_limit }} ve üzeri siparişlerde kargo ücretsizdir.</li>
+          <li><strong>Teslimat bölgesi:</strong> Türkiye'nin tüm illerine gönderim yapılır.</li>
+          <li><strong>Teslimat süresi:</strong> Kargoya verildikten sonra genellikle 1-3 iş günü içinde teslim edilir; yasal azami süre 30 gündür.</li>
+        </ul>
+        <p>Siparişiniz kargoya verildiğinde takip numarası e-posta ile iletilir; Sipariş Takibi sayfasından gönderinizi izleyebilirsiniz. Teslim alırken paketi kontrol edin; hasarlı paketleri teslim almayarak kargo görevlisine tutanak tutturun ve bize bildirin.</p>
+
+    {%- endcase -%}
+  </div>
+</div>
+
+{%- style -%}
+  .section-{{ section.id }}-padding { padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; }
+  .legal-document h1 { margin-bottom: 2rem; }
+  .legal-document h3 { margin-top: 2.4rem; }
+  .legal-document p, .legal-document li { line-height: 1.7; }
+  .legal-table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; }
+  .legal-table th, .legal-table td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid rgba(var(--color-foreground), .12); vertical-align: top; }
+  .legal-table th { width: 34%; font-weight: 600; }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Yasal metin",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "document",
+      "label": "Metin",
+      "options": [
+        { "value": "mesafeli", "label": "Mesafeli Satış Sözleşmesi" },
+        { "value": "on_bilgi", "label": "Ön Bilgilendirme Formu" },
+        { "value": "kvkk", "label": "KVKK Aydınlatma Metni" },
+        { "value": "gizlilik", "label": "Gizlilik ve Güvenlik Politikası" },
+        { "value": "iade", "label": "İade ve Cayma Koşulları" },
+        { "value": "teslimat", "label": "Teslimat ve Kargo Politikası" },
+        { "value": "satici", "label": "Satıcı Bilgileri" }
+      ],
+      "default": "mesafeli"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Renk şeması",
+      "options": [
+        { "value": "background-1", "label": "Arka plan 1" },
+        { "value": "background-2", "label": "Arka plan 2" }
+      ],
+      "default": "background-1"
+    },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+  ],
+  "presets": [{ "name": "Yasal metin" }]
+}
+{% endschema %}

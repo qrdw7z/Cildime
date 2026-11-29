@@ -2830,5 +2830,85 @@
         "info": "If empty, a link to all products will be applied."
       }
     ]
+  },
+  {
+    "name": "Satıcı Bilgileri",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Bu bilgiler Mesafeli Satış Sözleşmesi, Ön Bilgilendirme Formu, KVKK, İade ve İletişim sayfalarında otomatik gösterilir. PayTR başvurusu için eksiksiz doldurun."
+      },
+      {
+        "type": "text",
+        "id": "satici_unvan",
+        "label": "Unvan / Ad Soyad",
+        "info": "Şirket unvanı veya şahıs şirketi sahibinin adı soyadı"
+      },
+      {
+        "type": "textarea",
+        "id": "satici_adres",
+        "label": "Açık adres"
+      },
+      {
+        "type": "text",
+        "id": "satici_vergi_dairesi",
+        "label": "Vergi dairesi"
+      },
+      {
+        "type": "text",
+        "id": "satici_vergi_no",
+        "label": "Vergi / TC kimlik no"
+      },
+      {
+        "type": "text",
+        "id": "satici_mersis",
+        "label": "MERSİS no",
+        "info": "Şirketler için (şahıs şirketinde boş bırakılabilir)"
+      },
+      {
+        "type": "text",
+        "id": "satici_telefon",
+        "label": "Telefon"
+      },
+      {
+        "type": "text",
+        "id": "satici_eposta",
+        "label": "E-posta"
+      },
+      {
+        "type": "text",
+        "id": "satici_kep",
+        "label": "KEP adresi",
+        "info": "Varsa"
+      },
+      {
+        "type": "header",
+        "content": "Kargo"
+      },
+      {
+        "type": "text",
+        "id": "kargo_firmasi",
+        "label": "Kargo firması",
+        "default": "anlaşmalı kargo firması"
+      },
+      {
+        "type": "text",
+        "id": "kargo_ucreti",
+        "label": "Kargo ücreti",
+        "default": "69,90 TL"
+      },
+      {
+        "type": "text",
+        "id": "ucretsiz_kargo_limiti",
+        "label": "Ücretsiz kargo limiti",
+        "default": "750 TL"
+      },
+      {
+        "type": "text",
+        "id": "kargoya_verme_suresi",
+        "label": "Kargoya verilme süresi",
+        "default": "1-2 iş günü"
+      }
+    ]
   }
 ]

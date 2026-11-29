@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "legal": {
+      "type": "legal-document",
+      "settings": {
+        "document": "teslimat",
+        "color_scheme": "background-1",
+        "padding_top": 36,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "legal"
+  ]
+}
