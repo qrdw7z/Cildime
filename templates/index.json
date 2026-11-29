@@ -16,7 +16,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/Cildine_uygun_bakim_kesfi.png",
-            "mobile_image": "shopify://shop_images/Cildine_uygun_bakimin_dogal_isiltisi.png",
+            "mobile_image": "shopify://shop_images/mobill.png",
             "image_overlay_opacity": 0,
             "heading": "Cildine iyi gelen bakımı keşfet",
             "title_highlight_color": "#0f4c3a",
