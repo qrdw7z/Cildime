@@ -454,5 +454,29 @@
       "copy_code_success": "Kod başarıyla kopyalandı",
       "print_gift_card": "Yazdır"
     }
+  },
+  "shopify": {
+    "checkout": {
+      "contact": {
+        "contact_method_title": "E-posta veya telefon"
+      },
+      "marketing": {
+        "accept_marketing_checkbox_label": "Sipariş ve kargo güncellemelerini bana gönder"
+      },
+      "general": {
+        "continue_to_payment_method": "Kargo seçimini onayla",
+        "pay_now_button_label": "Siparişi tamamla"
+      },
+      "shipping": {
+        "shipping_method_title": "Kargo yöntemi"
+      },
+      "payment": {
+        "title": "Güvenli ödeme",
+        "card_security_notice": "Tüm işlemler güvenli ve şifrelidir."
+      },
+      "delivery_options": {
+        "shipping_address": "Teslimat adresi"
+      }
+    }
   }
 }
