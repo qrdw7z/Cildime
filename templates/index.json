@@ -1,21 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "cildime-home",
       "blocks": {
-        "need-1": { "type": "need", "settings": { "title": "Neme ihtiyacım var", "text": "Susamış ciltler için yoğun nem ve konfor." } },
-        "need-2": { "type": "need", "settings": { "title": "Bariyerimi güçlendirmek istiyorum", "text": "Hassaslaşan cilt için sakinleştirici destek." } },
-        "need-3": { "type": "need", "settings": { "title": "Işıltı arıyorum", "text": "Daha canlı ve dengeli bir görünüm için." } }
+        "need-1": {
+          "type": "need",
+          "settings": {
+            "title": "Neme ihtiyacım var",
+            "text": "Susamış ciltler için yoğun nem ve konfor.",
+            "link": ""
+          }
+        },
+        "need-2": {
+          "type": "need",
+          "settings": {
+            "title": "Bariyerimi güçlendirmek istiyorum",
+            "text": "Hassaslaşan cilt için sakinleştirici destek.",
+            "link": ""
+          }
+        },
+        "need-3": {
+          "type": "need",
+          "settings": {
+            "title": "Işıltı arıyorum",
+            "text": "Daha canlı ve dengeli bir görünüm için.",
+            "link": ""
+          }
+        }
       },
-      "block_order": ["need-1", "need-2", "need-3"],
+      "block_order": [
+        "need-1",
+        "need-2",
+        "need-3"
+      ],
       "settings": {
-        "announcement": "750 TL ve üzeri ücretsiz kargo · İlk alışverişine özel %10 indirim",
+        "announcement": "",
         "eyebrow": "Cildin için yalın bakım",
         "heading": "Cildin ne istiyorsa, ona iyi geleni bul.",
         "text": "Bilimden ilham alan, cildinle uyumlu ve her gün kullanmak isteyeceğin bakım ürünleri.",
-        "button_label": "Rutinini keşfet"
+        "button_label": "Rutinini keşfet",
+        "button_link": "",
+        "collection": "",
+        "story_link": ""
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
