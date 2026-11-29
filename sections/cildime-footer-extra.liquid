@@ -1,0 +1,103 @@
+{%- comment -%}
+  Footer ekleri: üstte güven şeridi (mode: trust), altta yasal bağlantılar + satıcı iletişim + ödeme rozetleri (mode: legal).
+  Satıcı bilgileri Tema ayarları > Satıcı Bilgileri'nden okunur.
+{%- endcomment -%}
+{%- liquid
+  assign eposta = settings.satici_eposta | default: shop.email
+  assign limit = settings.ucretsiz_kargo_limiti | default: '750 TL'
+  assign kargoya = settings.kargoya_verme_suresi | default: '1-2 iş günü'
+-%}
+
+{%- if section.settings.mode == 'trust' -%}
+  <div class="cf-trust color-{{ section.settings.color_scheme }} gradient">
+    <ul class="cf-trust__list page-width">
+      <li><span class="material-symbols-outlined" aria-hidden="true">verified</span><div><strong>Orijinal Ürün</strong><span>Tüm ürünler orijinal ve barkodludur</span></div></li>
+      <li><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span><div><strong>{{ kargoya | capitalize }} içinde kargoda</strong><span>{{ limit }} üzeri kargo ücretsiz</span></div></li>
+      <li><span class="material-symbols-outlined" aria-hidden="true">lock</span><div><strong>Güvenli Ödeme</strong><span>PayTR altyapısı, 3D Secure</span></div></li>
+      <li><span class="material-symbols-outlined" aria-hidden="true">undo</span><div><strong>14 Gün İade</strong><span>Açılmamış ürünlerde koşulsuz</span></div></li>
+    </ul>
+  </div>
+{%- else -%}
+  <div class="cf-legal color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width cf-legal__inner">
+      <nav class="cf-legal__links" aria-label="Yasal bilgiler">
+        <a href="/pages/mesafeli-satis-sozlesmesi">Mesafeli Satış Sözleşmesi</a>
+        <a href="/pages/on-bilgilendirme-formu">Ön Bilgilendirme Formu</a>
+        <a href="/pages/iade-kosullari">İade ve Cayma Koşulları</a>
+        <a href="/pages/teslimat">Teslimat ve Kargo</a>
+        <a href="/pages/gizlilik">Gizlilik Politikası</a>
+        <a href="/pages/kvkk">KVKK Aydınlatma Metni</a>
+      </nav>
+      <div class="cf-legal__row">
+        <div class="cf-legal__contact">
+          {%- if settings.satici_unvan != blank -%}<strong>{{ settings.satici_unvan }}</strong>{%- endif -%}
+          {%- if settings.satici_adres != blank -%}<span>{{ settings.satici_adres | newline_to_br }}</span>{%- endif -%}
+          <span>
+            {%- if settings.satici_telefon != blank -%}<a href="tel:{{ settings.satici_telefon | remove: ' ' }}">{{ settings.satici_telefon }}</a> · {% endif -%}
+            <a href="mailto:{{ eposta }}">{{ eposta }}</a>
+          </span>
+        </div>
+        <ul class="cf-pay" aria-label="Ödeme yöntemleri">
+          <li>VISA</li><li>Mastercard</li><li>TROY</li><li>American Express</li><li class="cf-pay__secure"><span class="material-symbols-outlined" aria-hidden="true">lock</span>PayTR ile güvenli ödeme</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- style -%}
+  .cf-trust { padding: 2.4rem 0; border-top: 1px solid rgba(var(--color-foreground), .08); }
+  .cf-trust__list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .cf-trust__list li { display: flex; gap: 1.2rem; align-items: center; }
+  .cf-trust__list .material-symbols-outlined { font-size: 3.2rem; color: rgb(var(--color-button)); flex-shrink: 0; }
+  .cf-trust__list div { display: flex; flex-direction: column; line-height: 1.35; }
+  .cf-trust__list strong { font-size: 1.5rem; }
+  .cf-trust__list div span { font-size: 1.3rem; opacity: .75; }
+  @media screen and (max-width: 749px) {
+    .cf-trust__list { grid-template-columns: repeat(2, 1fr); gap: 1.6rem 1.2rem; }
+    .cf-trust__list .material-symbols-outlined { font-size: 2.6rem; }
+  }
+  .cf-legal { padding: 2rem 0 2.4rem; font-size: 1.3rem; }
+  .cf-legal a { color: inherit; text-decoration: none; }
+  .cf-legal a:hover { text-decoration: underline; }
+  .cf-legal__links { display: flex; flex-wrap: wrap; gap: .6rem 2rem; padding-bottom: 1.6rem; border-bottom: 1px solid rgba(var(--color-foreground), .15); }
+  .cf-legal__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.6rem; padding-top: 1.6rem; }
+  .cf-legal__contact { display: flex; flex-direction: column; gap: .3rem; opacity: .85; }
+  .cf-pay { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .cf-pay li { border: 1px solid rgba(var(--color-foreground), .3); border-radius: .4rem; padding: .3rem .8rem; font-weight: 700; font-size: 1.15rem; letter-spacing: .04rem; }
+  .cf-pay .cf-pay__secure { border: 0; font-weight: 400; display: flex; align-items: center; gap: .4rem; opacity: .85; }
+  .cf-pay .material-symbols-outlined { font-size: 1.6rem; }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Cildime footer ekleri",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Görünüm",
+      "options": [
+        { "value": "trust", "label": "Güven şeridi" },
+        { "value": "legal", "label": "Yasal bağlantılar ve ödeme" }
+      ],
+      "default": "trust"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Renk şeması",
+      "options": [
+        { "value": "background-1", "label": "Arka plan 1" },
+        { "value": "background-2", "label": "Arka plan 2" },
+        { "value": "accent-1", "label": "Vurgu 1" },
+        { "value": "inverse", "label": "Ters" }
+      ],
+      "default": "background-2"
+    }
+  ],
+  "enabled_on": { "groups": ["footer"] },
+  "presets": [{ "name": "Cildime footer ekleri" }]
+}
+{% endschema %}
