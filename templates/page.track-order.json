@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -11,9 +20,8 @@
     "48a61bc7-365a-4136-bce5-4aa7f7623d0a": {
       "type": "track-order",
       "settings": {
-        "heading": "SİPARİŞİNİZİ TAKİP EDİN",
-        "text": "<p>Siparişinizin durumunu, onay e-postanızda paylaştığımız takip numarasını girerek kolayca öğrenebilirsiniz. Sorularınız için bize her zaman ulaşabilirsiniz.</p>",
         "heading_size": "h1",
+        "text": "<p>Siparişinizin durumunu, onay e-postanızda paylaştığımız takip numarasını girerek kolayca öğrenebilirsiniz. Sorularınız için bize her zaman ulaşabilirsiniz.</p>",
         "button_label": "TAKİP ET",
         "button_full_width": true,
         "color_scheme": "background-1",
@@ -27,7 +35,6 @@
         "template--18472096104777__fd57cce8-d801-473c-9554-025221fb7723-1679865021003cfb75-0": {
           "type": "heading",
           "settings": {
-            "heading": "Bize ulaşın",
             "heading_size": "h1"
           }
         },
@@ -53,15 +60,12 @@
       ],
       "settings": {
         "height": "adapt",
-        "desktop_image_width": "medium",
+        "color_scheme": "background-1",
+        "content_layout": "overlap",
         "layout": "image_first",
         "desktop_content_position": "top",
         "desktop_content_alignment": "left",
-        "content_layout": "overlap",
-        "color_scheme": "background-1",
-        "mobile_content_alignment": "left",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "mobile_content_alignment": "left"
       }
     }
   },

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -405,7 +414,6 @@
     },
     "related-products": {
       "type": "related-products",
-      "disabled": false,
       "settings": {
         "display_id": false,
         "title": "Bunları da beğenebilirsiniz",
@@ -516,6 +524,7 @@
         "title": "Hassas bölgeler için <em>nazik rutin</em>",
         "title_highlight_color": "#B5655A",
         "heading_size": "h1",
+        "color_scheme": "custom",
         "cards_color_scheme": "background-1",
         "cards_corner_radius": 20,
         "stretch_cards": true,
@@ -531,10 +540,9 @@
         "slider_mobile": false,
         "padding_top": 48,
         "padding_bottom": 48,
-        "color_scheme": "custom",
         "custom_colors_background": "#F4E6E1",
-        "custom_colors_text": "#3A2A2A",
-        "custom_gradient_background": ""
+        "custom_gradient_background": "",
+        "custom_colors_text": "#3A2A2A"
       }
     },
     "tips": {
