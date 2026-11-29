@@ -258,7 +258,7 @@
                 }}
               {%- endif -%}
             {%- else -%}
-              <img src="{{ 'cildime-logo.png' | asset_url }}" class="header__heading-logo cildime-default-logo" width="160" height="160" alt="{{ shop.name | default: 'Cildime' | escape }}" loading="eager">
+              <span class="h2">{{ shop.name }}</span>
             {%- endif -%}
           </{% if section.settings.logo_link != blank %}a{% else %}div{% endif %}>
       {%- if request.page_type == 'index' -%}
@@ -447,7 +447,7 @@
                 }}
               {%- endif -%}
             {%- else -%}
-              <img src="{{ 'cildime-logo.png' | asset_url }}" class="header__heading-logo cildime-default-logo" width="160" height="160" alt="{{ shop.name | default: 'Cildime' | escape }}" loading="eager">
+              <span class="h2">{{ shop.name }}</span>
             {%- endif -%}
           </{% if section.settings.logo_link != blank %}a{% else %}div{% endif %}>
       {%- if request.page_type == 'index' -%}
