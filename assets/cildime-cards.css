@@ -34,3 +34,15 @@
 .product-card-wrapper .card__media img {
   object-fit: contain;
 }
+
+/* Judge.me yorum widget'ı: marka renkleri (ücretsiz planda panelden değiştirilemiyor) */
+html:root {
+  --jdgm-primary-color: #0F4C3A !important;
+  --jdgm-secondary-color: rgba(15, 76, 58, .1) !important;
+  --jdgm-star-color: #E0A526 !important;
+  --jdgm-write-review-bg-color: #0F4C3A !important;
+  --jdgm-write-review-text-color: #FFFFFF !important;
+  --jdgm-paginate-color: #0F4C3A !important;
+  --jdgm-reviewer-name-color: #0F4C3A !important;
+  --jdgm-border-radius: 8px !important;
+}
