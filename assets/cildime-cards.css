@@ -53,3 +53,8 @@ html:root {
   --jm-widget-primary-color: #0F4C3A !important;
   --jm-review-widget-form-button-color: #0F4C3A !important;
 }
+
+/* Releasit COD butonu: ana sayfadaki öne çıkan üründe Sepete Ekle'nin altında tam genişlik */
+.product-form__quantity-and-btn:has(.rsi-homepage-container) { flex-wrap: wrap; }
+.product-form__quantity-and-btn .rsi-homepage-container { flex: 1 1 100%; order: 2; }
+.product-form__quantity-and-btn .rsi-homepage-container #rsi_buy_now_button { width: 100%; }
