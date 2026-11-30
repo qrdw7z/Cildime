@@ -158,7 +158,7 @@
             "breaks_vertical_images_position": "top",
             "breaks_vertical_prices_layout": "vertical",
             "breaks_labels": "1 Maske, 3 Maske, 5 Maske (Kür)",
-            "breaks_benefits": "[empty], Ücretsiz Kargo, Ücretsiz Kargo",
+            "breaks_benefits": "[empty], [empty], Ücretsiz Kargo",
             "breaks_benefit_position": "top",
             "breaks_benefit_style": "outlined",
             "breaks_benefit_color": "accent-1",
@@ -221,7 +221,7 @@
         "proof": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '250'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal {{ product.vendor }} ürünü</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
+            "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '300'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal {{ product.vendor }} ürünü</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
           }
         },
         "e0a0b690-50df-4ca4-acfd-ce2980696cce": {
@@ -725,7 +725,7 @@
         "button_label": "Maskeyi sepete ekle",
         "show_price": true,
         "show_wheel": true,
-        "trust": "Orijinal ürün · 250 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · 300 TL üzeri ücretsiz kargo · 14 gün iade",
         "color_scheme": "accent-1",
         "padding": 40
       }
@@ -735,13 +735,13 @@
       "settings": {
         "kicker": "Son adım",
         "heading": "Setle al, maske başına daha az öde",
-        "text": "<p>3'lü ve 5'li setlerde kargo ücretsiz, maske başı 85,98 TL'ye kadar düşer.</p>",
+        "text": "<p>5'li Kür Paketi'nde kargo ücretsiz, maske başı 85,98 TL'ye kadar düşer.</p>",
         "product": "dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi",
         "link": "",
         "button_label": "Seti seç ve tasarruf et",
         "show_price": true,
         "show_wheel": true,
-        "trust": "Orijinal ürün · 250 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · 300 TL üzeri ücretsiz kargo · 14 gün iade",
         "color_scheme": "background-2",
         "padding": 40
       }
@@ -757,7 +757,7 @@
         "button_label": "Hemen sipariş ver",
         "show_price": true,
         "show_wheel": true,
-        "trust": "Orijinal ürün · 250 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · 300 TL üzeri ücretsiz kargo · 14 gün iade",
         "color_scheme": "accent-1",
         "padding": 40
       }

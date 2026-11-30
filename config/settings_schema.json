@@ -2895,13 +2895,13 @@
         "type": "text",
         "id": "kargo_ucreti",
         "label": "Kargo ücreti",
-        "default": "69,90 TL"
+        "default": "100 TL"
       },
       {
         "type": "text",
         "id": "ucretsiz_kargo_limiti",
         "label": "Ücretsiz kargo limiti",
-        "default": "250 TL"
+        "default": "300 TL"
       },
       {
         "type": "text",

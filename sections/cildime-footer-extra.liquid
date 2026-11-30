@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- liquid
   assign eposta = settings.satici_eposta | default: shop.email
-  assign limit = settings.ucretsiz_kargo_limiti | default: '250 TL'
+  assign limit = settings.ucretsiz_kargo_limiti | default: '300 TL'
   assign kargoya = settings.kargoya_verme_suresi | default: '1-2 iş günü'
 -%}
 
