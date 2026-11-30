@@ -46,7 +46,7 @@
             "heading": "Kargo ücreti ne kadar?",
             "icon": "help",
             "filled_icon": false,
-            "row_content": "<p>750 TL ve üzeri siparişlerde kargo ücretsizdir. Diğer siparişlerde kargo ücreti ödeme adımında gösterilir.</p>",
+            "row_content": "<p>250 TL ve üzeri siparişlerde kargo ücretsizdir. Diğer siparişlerde kargo ücreti ödeme adımında gösterilir.</p>",
             "page": ""
           }
         },

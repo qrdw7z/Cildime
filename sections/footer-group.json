@@ -23,15 +23,6 @@
             "width_mobile": "2"
           }
         },
-        "kategoriler": {
-          "type": "link_list",
-          "settings": {
-            "heading": "Kategoriler",
-            "menu": "kategoriler",
-            "width_desktop": 3,
-            "width_mobile": "1"
-          }
-        },
         "hizmet": {
           "type": "link_list",
           "settings": {
@@ -56,7 +47,6 @@
       },
       "block_order": [
         "marka",
-        "kategoriler",
         "hizmet",
         "bulten"
       ],
