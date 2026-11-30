@@ -151,8 +151,8 @@
             "breaks_badges": "[empty], En avantajlı",
             "breaks_badge_style": "1",
             "breaks_badge_color": "accent-1",
-            "breaks_displayed_images": "none",
-            "breaks_custom_images": "",
+            "breaks_displayed_images": "custom",
+            "breaks_custom_images": "//mg1yr1-rg.myshopify.com/cdn/shop/t/2/assets/cildime-bundle-dp-1.jpg,//mg1yr1-rg.myshopify.com/cdn/shop/t/2/assets/cildime-bundle-dp-2.jpg",
             "breaks_image_width": 70,
             "breaks_space_images": true,
             "breaks_vertical_images_position": "top",
@@ -191,7 +191,7 @@
         "cark_link": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<a href=\"#\" data-cw-trigger class=\"cp-cark\">🎁 Önce çarkı çevir, %15'e varan indirim kazan →</a>\n<style>.cp-cark{display:block;text-align:center;font-weight:700;font-size:1.5rem;padding:1.1rem;border:2px dashed rgb(var(--color-button));border-radius:1rem;color:rgb(var(--color-button));text-decoration:none;margin:-.8rem 0 1.6rem}</style>"
+            "custom_liquid": "<a href=\"#\" data-cw-trigger class=\"cp-cark\">🎁 Önce çarkı çevir, %10'a varan indirim kazan →</a>\n<style>.cp-cark{display:block;text-align:center;font-weight:700;font-size:1.5rem;padding:1.1rem;border:2px dashed rgb(var(--color-button));border-radius:1rem;color:rgb(var(--color-button));text-decoration:none;margin:-.8rem 0 1.6rem}</style>"
           }
         },
         "maske_ekle": {
@@ -734,7 +734,8 @@
         "show_wheel": true,
         "trust": "Orijinal ürün · 300 TL üzeri ücretsiz kargo · 14 gün iade",
         "color_scheme": "accent-1",
-        "padding": 40
+        "padding": 40,
+        "image_file": "cildime-bundle-dp-1.jpg"
       }
     },
     "cta2": {
@@ -750,7 +751,8 @@
         "show_wheel": true,
         "trust": "Orijinal ürün · 300 TL üzeri ücretsiz kargo · 14 gün iade",
         "color_scheme": "background-2",
-        "padding": 40
+        "padding": 40,
+        "image_file": "cildime-bundle-dp-2.jpg"
       }
     },
     "cta3": {
@@ -768,6 +770,74 @@
         "color_scheme": "accent-1",
         "padding": 40
       }
+    },
+    "kanit": {
+      "type": "cildime-proof",
+      "blocks": {
+        "img0": {
+          "type": "image",
+          "settings": {
+            "file": "cildime-proof-dpi4.jpg",
+            "caption": "72 saat nem desteği · Vegan formül"
+          }
+        },
+        "img1": {
+          "type": "image",
+          "settings": {
+            "file": "cildime-proof-dpi3.jpg",
+            "caption": "Çocuk ve yetişkin · tüm vücut · tüm cilt tipleri"
+          }
+        },
+        "fact0": {
+          "type": "fact",
+          "settings": {
+            "icon": "verified",
+            "title": "Orijinal Dermokil",
+            "text": "Faturalı, barkodlu ürün"
+          }
+        },
+        "fact1": {
+          "type": "fact",
+          "settings": {
+            "icon": "payments",
+            "title": "Kapıda ödeme",
+            "text": "Ödemeyi teslimatta yap"
+          }
+        },
+        "fact2": {
+          "type": "fact",
+          "settings": {
+            "icon": "undo",
+            "title": "14 gün iade",
+            "text": "Açılmamış üründe koşulsuz"
+          }
+        },
+        "fact3": {
+          "type": "fact",
+          "settings": {
+            "icon": "local_shipping",
+            "title": "1-2 iş günü",
+            "text": "İçinde kargoda"
+          }
+        }
+      },
+      "block_order": [
+        "img0",
+        "img1",
+        "fact0",
+        "fact1",
+        "fact2",
+        "fact3"
+      ],
+      "settings": {
+        "heading": "Markanın verdiği bilgiler",
+        "subheading": "Dermokil'in resmi ürün görselleri; iddialar ürün ambalajı ve marka açıklamasından alınmıştır.",
+        "columns": 2,
+        "button_label": "Kremi sepete ekle",
+        "button_link": "/products/dermokil-d-panthenol-yogun-nemlendirici-onarici-krem-250-ml",
+        "color_scheme": "background-2",
+        "padding": 48
+      }
     }
   },
   "order": [
@@ -775,6 +845,7 @@
     "urun",
     "benefits",
     "cta1",
+    "kanit",
     "ritual",
     "tips",
     "cta2",

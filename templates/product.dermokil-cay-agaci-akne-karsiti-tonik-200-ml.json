@@ -472,62 +472,6 @@
         "padding_bottom": 24
       }
     },
-    "ticker": {
-      "type": "horizontal-ticker",
-      "blocks": {
-        "t1": {
-          "type": "text",
-          "settings": {
-            "title": "✦ Temiz cilt, sağlıklı rutinin ilk adımı"
-          }
-        },
-        "t2": {
-          "type": "text",
-          "settings": {
-            "title": "✦ Sabah & akşam kullanım"
-          }
-        },
-        "t3": {
-          "type": "text",
-          "settings": {
-            "title": "✦ Orijinal Dermokil ürünü"
-          }
-        },
-        "t4": {
-          "type": "text",
-          "settings": {
-            "title": "✦ 1-2 iş gününde kargoda"
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4"
-      ],
-      "settings": {
-        "visibility": "always-display",
-        "speed": 3,
-        "direction": "normal",
-        "stop_on_hover": false,
-        "mobile_spacing": 48,
-        "desktop_spacing": 80,
-        "color_scheme": "custom",
-        "mobile_text_size": 14,
-        "desktop_text_size": 16,
-        "italic_text": false,
-        "uppercase_text": true,
-        "bold_text": true,
-        "mobile_padding_top": 12,
-        "mobile_padding_bottom": 12,
-        "desktop_padding_top": 12,
-        "desktop_padding_bottom": 12,
-        "custom_colors_background": "#2F6F66",
-        "custom_gradient_background": "",
-        "custom_colors_text": "#FFFFFF"
-      }
-    },
     "ritual": {
       "type": "multicolumn",
       "blocks": {
@@ -664,7 +608,6 @@
     }
   },
   "order": [
-    "ticker",
     "main",
     "ritual",
     "benefits",

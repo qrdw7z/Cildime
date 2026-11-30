@@ -1,0 +1,95 @@
+{%- comment -%}
+  Görsel kanıt: markanın resmi ürün görselleri (tema assets) + kısa doğrulanabilir iddialar + güven rozetleri.
+  Görsel dosya adları bloklarda (assets/ içindeki dosya); iddialar yalnızca marka/ambalaj bilgisinden yazılmalı.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="cpf color-{{ s.color_scheme }} gradient">
+  <div class="page-width">
+    {%- if s.heading != blank -%}<h2 class="cpf__title">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.subheading != blank -%}<p class="cpf__sub">{{ s.subheading }}</p>{%- endif -%}
+    <div class="cpf__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'image' -%}
+          <figure class="cpf__card" {{ block.shopify_attributes }}>
+            <img src="{{ block.settings.file | asset_url }}" alt="{{ block.settings.caption | escape }}" loading="lazy" width="1000" height="1000">
+            {%- if block.settings.caption != blank -%}<figcaption>{{ block.settings.caption }}</figcaption>{%- endif -%}
+          </figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <ul class="cpf__facts">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'fact' -%}
+          <li {{ block.shopify_attributes }}><span class="material-symbols-outlined" aria-hidden="true">{{ block.settings.icon }}</span><div><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></div></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    {%- if s.button_label != blank -%}
+      <div class="cpf__cta"><a class="button button--primary" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a></div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .cpf{padding:{{ s.padding }}px 0}
+  .cpf__title{text-align:center;margin:0 0 .6rem;font-size:clamp(2.4rem,3.2vw,3.4rem)}
+  .cpf__sub{text-align:center;margin:0 auto 2.4rem;max-width:60rem;opacity:.85;font-size:1.5rem}
+  #shopify-section-{{ section.id }} .cpf__grid{display:grid;grid-template-columns:repeat({{ s.columns }},1fr);gap:1.6rem}
+  .cpf__card{margin:0;border-radius:1.6rem;overflow:hidden;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.07)}
+  .cpf__card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .cpf__card figcaption{padding:1.1rem 1.4rem;font-size:1.35rem;font-weight:600;line-height:1.35}
+  .cpf__facts{list-style:none;margin:2.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+  .cpf__facts:empty{display:none}
+  .cpf__facts li{display:flex;gap:1rem;align-items:flex-start;padding:1.4rem;border-radius:1.2rem;background:rgba(var(--color-foreground),.04)}
+  .cpf__facts .material-symbols-outlined{font-size:2.8rem;color:rgb(var(--color-button));flex-shrink:0}
+  .cpf__facts div{display:flex;flex-direction:column;line-height:1.35}
+  .cpf__facts strong{font-size:1.45rem}.cpf__facts div span{font-size:1.25rem;opacity:.8}
+  .cpf__cta{text-align:center;margin-top:2.4rem}.cpf__cta .button{min-width:28rem;min-height:5.2rem;font-size:1.6rem}
+  @media (max-width:749px){
+    #shopify-section-{{ section.id }} .cpf__grid{grid-template-columns:1fr 1fr;gap:1rem}
+    .cpf__facts{grid-template-columns:1fr 1fr;gap:1rem}
+    .cpf__cta .button{width:100%;min-width:0}
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Görsel kanıt",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Başlık", "default": "Neden bu ürün?" },
+    { "type": "text", "id": "subheading", "label": "Alt başlık" },
+    { "type": "range", "id": "columns", "label": "Sütun", "min": 2, "max": 4, "step": 1, "default": 2 },
+    { "type": "text", "id": "button_label", "label": "Buton yazısı" },
+    { "type": "url", "id": "button_link", "label": "Buton linki" },
+    {
+      "type": "select", "id": "color_scheme", "label": "Renk şeması",
+      "options": [
+        { "value": "background-1", "label": "Arka plan 1" },
+        { "value": "background-2", "label": "Arka plan 2" },
+        { "value": "accent-1", "label": "Vurgu 1" }
+      ],
+      "default": "background-1"
+    },
+    { "type": "range", "id": "padding", "label": "Dikey boşluk", "min": 8, "max": 80, "step": 4, "default": 48, "unit": "px" }
+  ],
+  "blocks": [
+    {
+      "type": "image", "name": "Görsel",
+      "settings": [
+        { "type": "text", "id": "file", "label": "Tema dosyası (assets/)", "default": "cildime-proof-dpi4.jpg" },
+        { "type": "text", "id": "caption", "label": "Açıklama" }
+      ]
+    },
+    {
+      "type": "fact", "name": "Kanıt maddesi",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Material ikon adı", "default": "verified" },
+        { "type": "text", "id": "title", "label": "Başlık", "default": "Orijinal ürün" },
+        { "type": "text", "id": "text", "label": "Metin" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Görsel kanıt" }]
+}
+{% endschema %}

@@ -8,9 +8,11 @@
 -%}
 {%- if s.enabled -%}
 <div id="cw" class="cw" hidden data-delay="{{ s.delay_seconds }}" data-redirect="{{ hedef }}">
+  {%- if s.show_fab -%}
   <button type="button" class="cw-fab" data-cw-open aria-haspopup="dialog">
     <span aria-hidden="true">🎁</span> {{ s.fab_label }}
   </button>
+  {%- endif -%}
   <div class="cw-modal" role="dialog" aria-modal="true" aria-labelledby="cw-title" hidden>
     <div class="cw-backdrop" data-cw-close></div>
     <div class="cw-box">
@@ -63,17 +65,18 @@
   var prizes = JSON.parse(document.getElementById('cw-prizes').textContent).filter(function (p) { return p.code && p.weight > 0; });
   if (!prizes.length) return;
   // 8 dilim: ödüller sırayla tekrar eder
-  var seg = []; for (var i = 0; i < 8; i++) seg.push(i % prizes.length);
+  var N = prizes.length <= 3 ? prizes.length * 2 : 8, A = 360 / N;
+  var seg = []; for (var i = 0; i < N; i++) seg.push(i % prizes.length);
   var modal = root.querySelector('.cw-modal');
   var wheel = root.querySelector('.cw-wheel');
   var colors = ['#0F4C3A', '#DDE8DF'];
-  var stops = seg.map(function (p, i) { return colors[i % 2] + ' ' + (i * 45) + 'deg ' + ((i + 1) * 45) + 'deg'; });
+  var stops = seg.map(function (p, i) { return colors[i % 2] + ' ' + (i * A) + 'deg ' + ((i + 1) * A) + 'deg'; });
   wheel.style.background = 'conic-gradient(' + stops.join(',') + ')';
   seg.forEach(function (p, i) {
     var el = document.createElement('span');
     el.className = 'cw-label' + (i % 2 ? ' cw-label--dark' : '');
     el.textContent = prizes[p].label;
-    el.style.transform = 'rotate(' + (i * 45 + 22.5) + 'deg)';
+    el.style.transform = 'rotate(' + (i * A + A / 2) + 'deg)';
     wheel.appendChild(el);
   });
 
@@ -126,7 +129,7 @@
     pi = Math.min(pi, prizes.length - 1);
     var slots = seg.map(function (p, i) { return p === pi ? i : -1; }).filter(function (i) { return i >= 0; });
     var slot = slots[Math.floor(Math.random() * slots.length)];
-    var deg = 360 * 6 - (slot * 45 + 22.5) + (Math.random() * 24 - 12);
+    var deg = 360 * 6 - (slot * A + A / 2) + (Math.random() * A * .5 - A * .25);
     wheel.style.transform = 'rotate(' + deg + 'deg)';
     setTimeout(function () { store({ seen: 1, code: prizes[pi].code }); showResult(prizes[pi]); }, 4300);
   });
@@ -175,26 +178,27 @@
   "name": "Çarkıfelek",
   "settings": [
     { "type": "checkbox", "id": "enabled", "label": "Çarkı göster", "default": true },
-    { "type": "range", "id": "delay_seconds", "label": "Otomatik açılma (sn, 0 = kapalı)", "min": 0, "max": 60, "step": 1, "default": 8 },
+    { "type": "range", "id": "delay_seconds", "label": "Otomatik açılma (sn, 0 = kapalı)", "min": 0, "max": 60, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "show_fab", "label": "Yüzen çark butonunu göster", "default": false },
     { "type": "text", "id": "fab_label", "label": "Yüzen buton yazısı", "default": "Çarkı çevir, indirim kazan" },
     { "type": "text", "id": "heading", "label": "Başlık", "default": "Çarkı çevir, indirimini kap!" },
-    { "type": "text", "id": "text", "label": "Açıklama", "default": "E-postanı bırak, çarkı çevir; %15'e varan indirim kodunu hemen kullan." },
+    { "type": "text", "id": "text", "label": "Açıklama", "default": "E-postanı bırak, çarkı çevir; %10'a varan indirim kodunu hemen kullan." },
     { "type": "text", "id": "spin_label", "label": "Çevir butonu", "default": "Çarkı çevir" },
     { "type": "text", "id": "note", "label": "Sonuç notu", "default": "Kod tek kullanımlıktır ve ödeme sayfasında otomatik uygulanır." },
     { "type": "text", "id": "redirect", "label": "Kod uygulandıktan sonra gidilecek sayfa", "default": "/products/dermokil-d-panthenol-yogun-nemlendirici-onarici-krem-250-ml" },
     { "type": "header", "content": "Ödüller (kodlar İndirimler'de tanımlı olmalı)" },
     { "type": "text", "id": "prize_1_label", "label": "Ödül 1", "default": "%5 İndirim" },
     { "type": "text", "id": "prize_1_code", "label": "Ödül 1 kodu", "default": "CARK5" },
-    { "type": "range", "id": "prize_1_weight", "label": "Ödül 1 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 35 },
-    { "type": "text", "id": "prize_2_label", "label": "Ödül 2", "default": "%10 İndirim" },
-    { "type": "text", "id": "prize_2_code", "label": "Ödül 2 kodu", "default": "CARK10" },
+    { "type": "range", "id": "prize_1_weight", "label": "Ödül 1 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 45 },
+    { "type": "text", "id": "prize_2_label", "label": "Ödül 2", "default": "%7 İndirim" },
+    { "type": "text", "id": "prize_2_code", "label": "Ödül 2 kodu", "default": "CARK7" },
     { "type": "range", "id": "prize_2_weight", "label": "Ödül 2 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 35 },
-    { "type": "text", "id": "prize_3_label", "label": "Ödül 3", "default": "%15 İndirim" },
-    { "type": "text", "id": "prize_3_code", "label": "Ödül 3 kodu", "default": "CARK15" },
-    { "type": "range", "id": "prize_3_weight", "label": "Ödül 3 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 10 },
+    { "type": "text", "id": "prize_3_label", "label": "Ödül 3", "default": "%10 İndirim" },
+    { "type": "text", "id": "prize_3_code", "label": "Ödül 3 kodu", "default": "CARK10" },
+    { "type": "range", "id": "prize_3_weight", "label": "Ödül 3 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 20 },
     { "type": "text", "id": "prize_4_label", "label": "Ödül 4", "default": "Sette %20" },
     { "type": "text", "id": "prize_4_code", "label": "Ödül 4 kodu", "default": "SET20" },
-    { "type": "range", "id": "prize_4_weight", "label": "Ödül 4 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 20 }
+    { "type": "range", "id": "prize_4_weight", "label": "Ödül 4 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 0 }
   ]
 }
 {% endschema %}
