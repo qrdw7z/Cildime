@@ -1,0 +1,32 @@
+{%- comment -%}
+  Kapıda ödeme yönlendirmesi: Releasit COD butonu sayfadaysa temanın "Ödeme" (name="checkout") butonları gizlenir
+  ve tıklamaları Releasit formuna aktarılır. Releasit yüklenmezse tema butonu görünür kalır.
+{%- endcomment -%}
+<style>
+  html.cod-active button[name="checkout"],
+  html.cod-active input[name="checkout"],
+  html.cod-active .additional-checkout-buttons { display: none !important; }
+</style>
+<script>
+  (function () {
+    function codButton(scope) {
+      return (scope && scope.querySelector('#rsi_buy_now_button')) || document.querySelector('#rsi_buy_now_button');
+    }
+    function sync() {
+      document.documentElement.classList.toggle('cod-active', !!document.querySelector('#rsi_buy_now_button'));
+    }
+    new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', sync);
+    sync();
+    // Gizli butona yine de ulaşılırsa (Enter, eski önbellek vb.) formu aç
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[name="checkout"]');
+      if (!b) return;
+      var cod = codButton(b.closest('cart-drawer, form, .cart__footer, #main-cart-footer'));
+      if (!cod) return;
+      e.preventDefault();
+      e.stopPropagation();
+      cod.click();
+    }, true);
+  })();
+</script>
