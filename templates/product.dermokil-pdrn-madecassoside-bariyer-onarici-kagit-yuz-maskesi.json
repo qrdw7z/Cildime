@@ -69,7 +69,7 @@
             "breaks_benefit_position": "top",
             "breaks_benefit_style": "outlined",
             "breaks_benefit_color": "accent-1",
-            "breaks_captions": "Deneme için ideal, Tek tek alıma göre %11 tasarruf, Tek tek alıma göre %16 tasarruf · tanesi 100 TL'nin altında",
+            "breaks_captions": "Deneme için ideal, Tek tek alıma göre %11 tasarruf, Tek tek alıma göre %16 tasarruf",
             "breaks_price_texts": "[price], [price], [price]",
             "breaks_compare_price_texts": "[empty], [compare_price], [compare_price]",
             "margin_top": 15,
