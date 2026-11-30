@@ -1,0 +1,198 @@
+{%- comment -%}
+  Çarkıfelek: e-posta + ticari ileti onayı alınır, ağırlıklı ödüle göre çark döner, kazanılan kod gösterilir.
+  Kodlar Shopify > İndirimler'de aynı adla tanımlı olmalı. Bir ziyaretçi bir kez çevirir (localStorage).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign hedef = s.redirect | default: '/'
+-%}
+{%- if s.enabled -%}
+<div id="cw" class="cw" hidden data-delay="{{ s.delay_seconds }}" data-redirect="{{ hedef }}">
+  <button type="button" class="cw-fab" data-cw-open aria-haspopup="dialog">
+    <span aria-hidden="true">🎁</span> {{ s.fab_label }}
+  </button>
+  <div class="cw-modal" role="dialog" aria-modal="true" aria-labelledby="cw-title" hidden>
+    <div class="cw-backdrop" data-cw-close></div>
+    <div class="cw-box">
+      <button type="button" class="cw-x" data-cw-close aria-label="Kapat">×</button>
+      <div class="cw-wheel-wrap">
+        <div class="cw-pointer" aria-hidden="true"></div>
+        <div class="cw-wheel" aria-hidden="true"></div>
+      </div>
+      <div class="cw-panel" data-step="form">
+        <h2 id="cw-title" class="cw-title">{{ s.heading }}</h2>
+        <p class="cw-text">{{ s.text }}</p>
+        <form class="cw-form" novalidate>
+          <input type="email" name="email" required autocomplete="email" placeholder="E-posta adresin" aria-label="E-posta adresin">
+          <label class="cw-check"><input type="checkbox" name="iys" required> <span>Kampanya ve fırsatlarla ilgili e-posta almayı kabul ediyorum (ticari elektronik ileti onayı). <a href="/pages/kvkk" target="_blank">KVKK Aydınlatma Metni</a></span></label>
+          <p class="cw-err" hidden>Lütfen geçerli bir e-posta gir ve onay kutusunu işaretle.</p>
+          <button type="submit" class="button cw-spin">{{ s.spin_label }}</button>
+        </form>
+        <button type="button" class="cw-later" data-cw-close>Şimdi değil</button>
+      </div>
+      <div class="cw-panel" data-step="result" hidden>
+        <p class="cw-kicker">Tebrikler! 🎉</p>
+        <h2 class="cw-title"><span data-cw-prize></span> kazandın</h2>
+        <p class="cw-text">İndirim kodun:</p>
+        <button type="button" class="cw-code" data-cw-copy><span data-cw-code></span> <small>Kopyala</small></button>
+        <a class="button cw-apply" data-cw-apply href="#">Kodu uygula ve alışverişe başla</a>
+        <p class="cw-note">{{ s.note }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="cw-prizes">
+  [
+    {%- for i in (1..4) -%}
+      {%- assign l = 'prize_' | append: i | append: '_label' -%}
+      {%- assign c = 'prize_' | append: i | append: '_code' -%}
+      {%- assign w = 'prize_' | append: i | append: '_weight' -%}
+      {"label": {{ s[l] | json }}, "code": {{ s[c] | json }}, "weight": {{ s[w] | default: 0 }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('cw');
+  if (!root) return;
+  var KEY = 'cildime_cark';
+  var prizes = JSON.parse(document.getElementById('cw-prizes').textContent).filter(function (p) { return p.code && p.weight > 0; });
+  if (!prizes.length) return;
+  // 8 dilim: ödüller sırayla tekrar eder
+  var seg = []; for (var i = 0; i < 8; i++) seg.push(i % prizes.length);
+  var modal = root.querySelector('.cw-modal');
+  var wheel = root.querySelector('.cw-wheel');
+  var colors = ['#0F4C3A', '#DDE8DF'];
+  var stops = seg.map(function (p, i) { return colors[i % 2] + ' ' + (i * 45) + 'deg ' + ((i + 1) * 45) + 'deg'; });
+  wheel.style.background = 'conic-gradient(' + stops.join(',') + ')';
+  seg.forEach(function (p, i) {
+    var el = document.createElement('span');
+    el.className = 'cw-label' + (i % 2 ? ' cw-label--dark' : '');
+    el.textContent = prizes[p].label;
+    el.style.transform = 'rotate(' + (i * 45 + 22.5) + 'deg)';
+    wheel.appendChild(el);
+  });
+
+  function store(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function open() { modal.hidden = false; document.documentElement.classList.add('cw-lock'); var st = load() || {}; st.seen = 1; store(st); }
+  function close() { modal.hidden = true; document.documentElement.classList.remove('cw-lock'); }
+  function showResult(p) {
+    root.querySelector('[data-step="form"]').hidden = true;
+    root.querySelector('[data-step="result"]').hidden = false;
+    root.querySelector('[data-cw-prize]').textContent = p.label;
+    root.querySelector('[data-cw-code]').textContent = p.code;
+    root.querySelector('[data-cw-apply]').href = '/discount/' + encodeURIComponent(p.code) + '?redirect=' + encodeURIComponent(root.dataset.redirect);
+  }
+
+  root.hidden = false;
+  var saved = load();
+  if (saved && saved.code) {
+    var won = prizes.filter(function (p) { return p.code === saved.code; })[0];
+    if (won) showResult(won);
+  }
+  root.querySelectorAll('[data-cw-open]').forEach(function (b) { b.addEventListener('click', open); });
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-cw-trigger]')) { e.preventDefault(); open(); } });
+  root.querySelectorAll('[data-cw-close]').forEach(function (b) { b.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+  var delay = parseInt(root.dataset.delay, 10);
+  if (delay > 0 && !(saved && saved.seen) && !/\/(cart|checkout)/.test(location.pathname)) setTimeout(open, delay * 1000);
+
+  root.querySelector('[data-cw-copy]').addEventListener('click', function () {
+    var c = root.querySelector('[data-cw-code]').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(c);
+    this.querySelector('small').textContent = 'Kopyalandı';
+  });
+
+  root.querySelector('.cw-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, err = f.querySelector('.cw-err');
+    var email = f.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !f.iys.checked) { err.hidden = false; return; }
+    err.hidden = true;
+    f.querySelector('.cw-spin').disabled = true;
+    // Bülten kaydı (Shopify müşteri formu); sonuç beklenmeden çark döner
+    var fd = new FormData();
+    fd.append('form_type', 'customer'); fd.append('utf8', '✓');
+    fd.append('contact[email]', email); fd.append('contact[tags]', 'newsletter,cark');
+    fetch('/contact', { method: 'POST', body: fd, credentials: 'same-origin' }).catch(function () {});
+    // ağırlıklı ödül seçimi
+    var total = prizes.reduce(function (a, p) { return a + p.weight; }, 0), r = Math.random() * total, pi = 0;
+    for (; pi < prizes.length; pi++) { r -= prizes[pi].weight; if (r < 0) break; }
+    pi = Math.min(pi, prizes.length - 1);
+    var slots = seg.map(function (p, i) { return p === pi ? i : -1; }).filter(function (i) { return i >= 0; });
+    var slot = slots[Math.floor(Math.random() * slots.length)];
+    var deg = 360 * 6 - (slot * 45 + 22.5) + (Math.random() * 24 - 12);
+    wheel.style.transform = 'rotate(' + deg + 'deg)';
+    setTimeout(function () { store({ seen: 1, code: prizes[pi].code }); showResult(prizes[pi]); }, 4300);
+  });
+})();
+</script>
+
+{%- style -%}
+  .cw-fab{position:fixed;left:1.6rem;bottom:1.6rem;z-index:60;border:0;border-radius:99rem;padding:1.1rem 1.8rem;background:#0F4C3A;color:#fff;font:inherit;font-weight:700;font-size:1.4rem;box-shadow:0 6px 20px rgba(0,0,0,.2);cursor:pointer;animation:cw-pulse 2.4s infinite}
+  @keyframes cw-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .cw-lock{overflow:hidden}
+  .cw-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1.6rem}
+  .cw-modal[hidden]{display:none}
+  .cw-backdrop{position:absolute;inset:0;background:rgba(15,25,20,.6)}
+  .cw-box{position:relative;background:#F7F4EE;color:#222B26;border-radius:2rem;max-width:84rem;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;padding:3.2rem}
+  .cw-x{position:absolute;top:1rem;right:1.4rem;border:0;background:none;font-size:3rem;line-height:1;cursor:pointer;color:inherit}
+  .cw-wheel-wrap{position:relative;aspect-ratio:1;width:100%;max-width:36rem;margin:0 auto}
+  .cw-wheel{position:absolute;inset:0;border-radius:50%;border:8px solid #0F4C3A;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform 4.2s cubic-bezier(.12,.8,.12,1)}
+  .cw-label{position:absolute;left:50%;top:0;height:50%;width:8rem;margin-left:-4rem;transform-origin:50% 100%;display:flex;justify-content:center;padding-top:1.4rem;color:#fff;font-weight:800;font-size:1.45rem;text-align:center;line-height:1.15}
+  .cw-label--dark{color:#0F4C3A}
+  .cw-pointer{position:absolute;top:-1.2rem;left:50%;margin-left:-1.4rem;z-index:2;width:0;height:0;border-left:1.4rem solid transparent;border-right:1.4rem solid transparent;border-top:2.6rem solid #E0A526;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+  .cw-kicker{margin:0;font-weight:700;color:#0F4C3A}
+  .cw-title{margin:.4rem 0 .8rem;font-size:2.8rem;line-height:1.15}
+  .cw-text{margin:0 0 1.6rem;font-size:1.5rem}
+  .cw-form{display:grid;gap:1.2rem}
+  .cw-form input[type=email]{font:inherit;font-size:1.6rem;padding:1.3rem 1.4rem;border:1px solid rgba(0,0,0,.25);border-radius:1rem;background:#fff}
+  .cw-check{display:flex;gap:.8rem;font-size:1.2rem;line-height:1.4;align-items:flex-start}
+  .cw-check input{margin-top:.3rem;flex-shrink:0}
+  .cw-err{color:#b00020;font-size:1.3rem;margin:0}
+  .cw-spin,.cw-apply{width:100%;font-size:1.6rem}
+  .cw-later{border:0;background:none;text-decoration:underline;cursor:pointer;margin-top:1rem;font:inherit;font-size:1.3rem;color:inherit;opacity:.7}
+  .cw-code{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:1.2rem;padding:1.3rem 1.6rem;border:2px dashed #0F4C3A;border-radius:1rem;background:#fff;font:inherit;font-size:2rem;font-weight:800;letter-spacing:.1rem;cursor:pointer;color:#0F4C3A}
+  .cw-code small{font-size:1.2rem;font-weight:600}
+  .cw-note{font-size:1.2rem;opacity:.75;margin:1.2rem 0 0}
+  @media (max-width:749px){
+    .cw-box{grid-template-columns:1fr;padding:2.4rem 1.8rem;gap:1.6rem}
+    .cw-wheel-wrap{max-width:24rem}
+    .cw-label{font-size:1.15rem;width:6.4rem;margin-left:-3.2rem;padding-top:1rem}
+    .cw-title{font-size:2.2rem}
+    .cw-fab{font-size:1.3rem;padding:1rem 1.4rem;bottom:8rem}
+  }
+{%- endstyle -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Çarkıfelek",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Çarkı göster", "default": true },
+    { "type": "range", "id": "delay_seconds", "label": "Otomatik açılma (sn, 0 = kapalı)", "min": 0, "max": 60, "step": 1, "default": 8 },
+    { "type": "text", "id": "fab_label", "label": "Yüzen buton yazısı", "default": "Çarkı çevir, indirim kazan" },
+    { "type": "text", "id": "heading", "label": "Başlık", "default": "Çarkı çevir, indirimini kap!" },
+    { "type": "text", "id": "text", "label": "Açıklama", "default": "E-postanı bırak, çarkı çevir; %15'e varan indirim kodunu hemen kullan." },
+    { "type": "text", "id": "spin_label", "label": "Çevir butonu", "default": "Çarkı çevir" },
+    { "type": "text", "id": "note", "label": "Sonuç notu", "default": "Kod tek kullanımlıktır ve ödeme sayfasında otomatik uygulanır." },
+    { "type": "text", "id": "redirect", "label": "Kod uygulandıktan sonra gidilecek sayfa", "default": "/products/dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi" },
+    { "type": "header", "content": "Ödüller (kodlar İndirimler'de tanımlı olmalı)" },
+    { "type": "text", "id": "prize_1_label", "label": "Ödül 1", "default": "%5 İndirim" },
+    { "type": "text", "id": "prize_1_code", "label": "Ödül 1 kodu", "default": "CARK5" },
+    { "type": "range", "id": "prize_1_weight", "label": "Ödül 1 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 35 },
+    { "type": "text", "id": "prize_2_label", "label": "Ödül 2", "default": "%10 İndirim" },
+    { "type": "text", "id": "prize_2_code", "label": "Ödül 2 kodu", "default": "CARK10" },
+    { "type": "range", "id": "prize_2_weight", "label": "Ödül 2 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 35 },
+    { "type": "text", "id": "prize_3_label", "label": "Ödül 3", "default": "%15 İndirim" },
+    { "type": "text", "id": "prize_3_code", "label": "Ödül 3 kodu", "default": "CARK15" },
+    { "type": "range", "id": "prize_3_weight", "label": "Ödül 3 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 10 },
+    { "type": "text", "id": "prize_4_label", "label": "Ödül 4", "default": "Sette %20" },
+    { "type": "text", "id": "prize_4_code", "label": "Ödül 4 kodu", "default": "SET20" },
+    { "type": "range", "id": "prize_4_weight", "label": "Ödül 4 olasılık ağırlığı", "min": 0, "max": 100, "step": 1, "default": 20 }
+  ]
+}
+{% endschema %}

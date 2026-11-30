@@ -137,34 +137,34 @@
         "5fcc0428-e768-4cb7-bea3-eb0274198dd1": {
           "type": "variant_picker",
           "settings": {
-            "picker_types": "pills, dropdown, dropdown",
+            "picker_types": "quantity breaks",
             "custom_labels": "[name]: [selected]",
             "swatches_size": "medium",
             "swatches_custom_colors": "disabled",
             "swatches_custom_colors_list": "#000000, #6D388B, #0000FF, #FFCC00",
             "breaks_style": "normal",
-            "breaks_headline": "SETLE KAZAN",
+            "breaks_headline": "SETLE AL, KAZAN",
             "breaks_display_selected_indicator": true,
             "breaks_border_radius": 10,
             "breaks_border_width": 2,
             "breaks_color_scheme": "accent-1",
-            "breaks_badges": "[empty], Most popular, [empty]",
+            "breaks_badges": "[empty], En çok tercih edilen, En avantajlı",
             "breaks_badge_style": "1",
             "breaks_badge_color": "accent-1",
-            "breaks_displayed_images": "variant_images",
+            "breaks_displayed_images": "none",
             "breaks_custom_images": "",
             "breaks_image_width": 70,
             "breaks_space_images": true,
             "breaks_vertical_images_position": "top",
             "breaks_vertical_prices_layout": "vertical",
-            "breaks_labels": "[name], [name], [name]",
-            "breaks_benefits": "[empty], Free Shipping, Free Shipping",
+            "breaks_labels": "1 Maske, 3 Maske, 5 Maske (Kür)",
+            "breaks_benefits": "[empty], Ücretsiz Kargo, Ücretsiz Kargo",
             "breaks_benefit_position": "top",
             "breaks_benefit_style": "outlined",
             "breaks_benefit_color": "accent-1",
-            "breaks_captions": "Variant 1 caption, Variant 2 caption, Variant 3 caption",
+            "breaks_captions": "Deneme için ideal, Maske başı 89,97 TL · 59,80 TL tasarruf, Maske başı 85,98 TL · 119,60 TL tasarruf",
             "breaks_price_texts": "[price], [price], [price]",
-            "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
+            "breaks_compare_price_texts": "[empty], [empty], [empty]",
             "margin_top": 15,
             "margin_bottom": 15
           }
@@ -177,7 +177,7 @@
             "uppercase_text": true,
             "icon_scale": 120,
             "icon_spacing": 10,
-            "display_price": false,
+            "display_price": true,
             "enable_custom_color": false,
             "custom_color": "#53af01",
             "enable_secondary_btn": false,
@@ -186,6 +186,12 @@
             "secondary_btn_custom_color": "#dd1d1d",
             "margin_top": 24,
             "margin_bottom": 24
+          }
+        },
+        "cark_link": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<a href=\"#\" data-cw-trigger class=\"cp-cark\">🎁 Önce çarkı çevir, %15'e varan indirim kazan →</a>\n<style>.cp-cark{display:block;text-align:center;font-weight:700;font-size:1.5rem;padding:1.1rem;border:2px dashed rgb(var(--color-button));border-radius:1rem;color:rgb(var(--color-button));text-decoration:none;margin:-.8rem 0 1.6rem}</style>"
           }
         },
         "trust": {
@@ -270,6 +276,7 @@
         "pitch",
         "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
         "buy_buttons",
+        "cark_link",
         "trust",
         "proof",
         "e0a0b690-50df-4ca4-acfd-ce2980696cce",
@@ -706,16 +713,67 @@
         "custom_colors_solid_button_text": "#ffffff",
         "custom_colors_outline_button": "#dd1d1d"
       }
+    },
+    "cta1": {
+      "type": "cildime-cta",
+      "settings": {
+        "kicker": "Bugün başla",
+        "heading": "Cildinin bariyerini bu akşam onarmaya başla",
+        "text": "<p>Somon DNA'sından PDRN ve Centella'dan Madecassoside, tek maskede.</p>",
+        "product": "dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi",
+        "link": "",
+        "button_label": "Maskeyi sepete ekle",
+        "show_price": true,
+        "show_wheel": true,
+        "trust": "Orijinal ürün · 250 TL üzeri ücretsiz kargo · 14 gün iade",
+        "color_scheme": "accent-1",
+        "padding": 40
+      }
+    },
+    "cta2": {
+      "type": "cildime-cta",
+      "settings": {
+        "kicker": "Son adım",
+        "heading": "Setle al, maske başına daha az öde",
+        "text": "<p>3'lü ve 5'li setlerde kargo ücretsiz, maske başı 85,98 TL'ye kadar düşer.</p>",
+        "product": "dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi",
+        "link": "",
+        "button_label": "Seti seç ve tasarruf et",
+        "show_price": true,
+        "show_wheel": true,
+        "trust": "Orijinal ürün · 250 TL üzeri ücretsiz kargo · 14 gün iade",
+        "color_scheme": "background-2",
+        "padding": 40
+      }
+    },
+    "cta3": {
+      "type": "cildime-cta",
+      "settings": {
+        "kicker": "Sorun kalmadıysa",
+        "heading": "Sıra cildinde",
+        "text": "<p>14 gün iade güvencesiyle, orijinal ve faturalı Dermokil.</p>",
+        "product": "dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi",
+        "link": "",
+        "button_label": "Hemen sipariş ver",
+        "show_price": true,
+        "show_wheel": true,
+        "trust": "Orijinal ürün · 250 TL üzeri ücretsiz kargo · 14 gün iade",
+        "color_scheme": "accent-1",
+        "padding": 40
+      }
     }
   },
   "order": [
     "cfca4268-6358-426c-98ab-d292aeef11e5",
     "urun",
     "benefits",
+    "cta1",
     "ritual",
     "tips",
+    "cta2",
     "6aa09428-a417-429d-9159-a4e8afd49590",
     "faq",
+    "cta3",
     "marka"
   ]
 }

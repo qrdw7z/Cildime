@@ -280,7 +280,8 @@
               "color_scheme": "inverse",
               "margin_top": 0,
               "margin_bottom": 15
-            }
+            },
+            "disabled": true
           },
           "926ea95f-fd8a-43e7-b215-de4f6cbc19f9": {
             "type": "checkpoints_bar",
@@ -316,12 +317,11 @@
           },
           "058d6d0a-ba0d-48cb-9432-de85da1e5aef": {
             "type": "progress_bar",
-            "disabled": true,
             "settings": {
               "goal_type": "subtotal",
-              "goal": 50,
-              "progress_message": "Spend [amount] more to get FREE shipping!",
-              "success_message": "Congrats! You get FREE shipping!",
+              "goal": 250,
+              "progress_message": "Ücretsiz kargo için [amount] daha ekle!",
+              "success_message": "Tebrikler! Kargon ücretsiz 🎉",
               "icon": "local_shipping",
               "icon_filled": false,
               "accent_color": "accent-1",
@@ -343,7 +343,7 @@
               "compare_price_color": "text",
               "display_single_item_prices": true,
               "enable_savings": true,
-              "savings_text": "<strong>(You save [amount])</strong>",
+              "savings_text": "<strong>([amount] tasarruf)</strong>",
               "savings_color": "text",
               "quantity_font_size": 14,
               "quantity_container_padding": 0,
@@ -364,12 +364,11 @@
           },
           "631b0e34-4299-400e-9f4d-c107c08cce01": {
             "type": "discount_field",
-            "disabled": true,
             "settings": {
               "bottom_separator": true,
-              "placeholder": "Enter discount code",
-              "btn_label": "ADD",
-              "error_msg": "Please enter a discount code!",
+              "placeholder": "Çark / indirim kodun",
+              "btn_label": "UYGULA",
+              "error_msg": "Lütfen bir indirim kodu gir!",
               "margin_top": 15,
               "margin_bottom": 15
             }
@@ -378,7 +377,7 @@
             "type": "subtotals",
             "settings": {
               "display_total_savings": true,
-              "savings_left_text": "<strong>Savings</strong>",
+              "savings_left_text": "<strong>Tasarrufun</strong>",
               "savings_right_text": "<strong>-[savings]</strong>",
               "savings_alignment": "spaced",
               "savings_text_color": "accent-1",
@@ -386,7 +385,7 @@
               "savings_position": "above",
               "savings_spacing": 10,
               "display_subtotal": true,
-              "subtotal_left_text": "<strong>Subtotal</strong>",
+              "subtotal_left_text": "<strong>Ara toplam</strong>",
               "subtotal_right_text": "<strong>[subtotal]</strong>",
               "subtotal_alignment": "spaced",
               "subtotal_text_color": "text",
@@ -418,6 +417,13 @@
               "margin_top": 12,
               "margin_bottom": 12
             }
+          },
+          "cildime_upsell": {
+            "type": "custom_liquid",
+            "settings": {
+              "position": "body",
+              "custom_liquid": "{%- liquid\n  assign up_item = nil\n  for item in cart.items\n    if item.variant.title == 'Tekli'\n      for v in item.product.variants\n        if v.title contains \"3'lü\"\n          assign up_item = item\n          assign up_variant = v\n        endif\n      endfor\n    endif\n  endfor\n-%}\n{%- if up_item -%}\n  {%- assign tasarruf = up_item.variant.price | times: 3 | minus: up_variant.price -%}\n  <div class=\"cd-up\">\n    <p class=\"cd-up__t\">💡 <strong>3'lü sete yükselt</strong>, {{ tasarruf | money }} tasarruf et + kargo ücretsiz</p>\n    <p class=\"cd-up__s\">Maske başı {{ up_variant.price | divided_by: 3 | money }} · Set fiyatı {{ up_variant.price | money }}</p>\n    <button type=\"button\" class=\"button cd-up__b\" data-line=\"{{ up_item.key }}\" data-set=\"{{ up_variant.id }}\">Sete yükselt</button>\n  </div>\n  <script>\n    document.querySelectorAll('.cd-up__b').forEach(function (b) {\n      if (b.dataset.bound) return; b.dataset.bound = 1;\n      b.addEventListener('click', function () {\n        b.disabled = true; b.textContent = 'Güncelleniyor…';\n        fetch('/cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: b.dataset.line, quantity: 0 }) })\n          .then(function () { return fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: Number(b.dataset.set), quantity: 1 }) }); })\n          .then(function () { location.reload(); });\n      });\n    });\n  </script>\n  <style>\n    .cd-up{border:2px dashed rgb(var(--color-button));border-radius:1.2rem;padding:1.2rem 1.4rem;margin:1.2rem 0;text-align:center}\n    .cd-up__t{margin:0;font-size:1.4rem}.cd-up__s{margin:.4rem 0 1rem;font-size:1.2rem;opacity:.8}.cd-up__b{width:100%;min-height:4.4rem}\n  </style>\n{%- endif -%}"
+            }
           }
         },
         "block_order": [
@@ -425,6 +431,7 @@
           "926ea95f-fd8a-43e7-b215-de4f6cbc19f9",
           "058d6d0a-ba0d-48cb-9432-de85da1e5aef",
           "097b7b4f-c0b8-4073-a06b-e6d49a5aad20",
+          "cildime_upsell",
           "631b0e34-4299-400e-9f4d-c107c08cce01",
           "4f3e2a5f-006d-40ed-8370-49b15e0e427d",
           "0935e47c-9604-4faa-b47a-d61ca49c0c16",
@@ -432,7 +439,7 @@
         ],
         "settings": {
           "test_mode": false,
-          "heading_text": "Cart • [count] items",
+          "heading_text": "Sepetin • [count] ürün",
           "heading_alignment": "flex-start",
           "desktop_width": "normal",
           "mobile_width": "full",
