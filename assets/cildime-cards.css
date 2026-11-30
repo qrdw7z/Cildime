@@ -46,3 +46,10 @@ html:root {
   --jdgm-reviewer-name-color: #0F4C3A !important;
   --jdgm-border-radius: 8px !important;
 }
+/* Yeni nesil Judge.me widget'ı renkleri satır içi değişkenlerle verir; burada eziyoruz. */
+.jm-review-widget {
+  --jm-review-widget-star-and-histogram-color: #E0A526 !important;
+  --jm-review-widget-button-color: #0F4C3A !important;
+  --jm-widget-primary-color: #0F4C3A !important;
+  --jm-review-widget-form-button-color: #0F4C3A !important;
+}
