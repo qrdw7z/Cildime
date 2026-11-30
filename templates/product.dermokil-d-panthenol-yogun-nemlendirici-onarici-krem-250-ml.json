@@ -42,7 +42,7 @@
         "5fcc0428-e768-4cb7-bea3-eb0274198dd1": {
           "type": "variant_picker",
           "settings": {
-            "picker_types": "pills, dropdown, dropdown",
+            "picker_types": "quantity breaks",
             "custom_labels": "[name]: [selected]",
             "skip_unavailable": false,
             "swatches_size": "medium",
@@ -50,28 +50,28 @@
             "swatches_custom_colors_list": "#000000, #6D388B, #0000FF, #FFCC00",
             "full_width_dropdowns": false,
             "breaks_style": "normal",
-            "breaks_headline": "SETLE KAZAN",
+            "breaks_headline": "KIŞ BOYU BAKIM",
             "breaks_display_selected_indicator": true,
             "breaks_border_radius": 10,
             "breaks_border_width": 2,
             "breaks_color_scheme": "accent-1",
-            "breaks_badges": "[empty], Most popular, [empty]",
+            "breaks_badges": "[empty], En avantajlı",
             "breaks_badge_style": "1",
             "breaks_badge_color": "accent-1",
-            "breaks_displayed_images": "variant_images",
+            "breaks_displayed_images": "none",
             "breaks_custom_images": "",
             "breaks_image_width": 70,
             "breaks_space_images": true,
             "breaks_vertical_images_position": "top",
             "breaks_vertical_prices_layout": "vertical",
-            "breaks_labels": "[name], [name], [name]",
-            "breaks_benefits": "[empty], Free Shipping, Free Shipping",
+            "breaks_labels": "1 Krem (250 ml), 2 Krem (500 ml)",
+            "breaks_benefits": "[empty], Ücretsiz Kargo",
             "breaks_benefit_position": "top",
             "breaks_benefit_style": "outlined",
             "breaks_benefit_color": "accent-1",
-            "breaks_captions": "Variant 1 caption, Variant 2 caption, Variant 3 caption",
-            "breaks_price_texts": "[price], [price], [price]",
-            "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
+            "breaks_captions": "1-2 ay kullanım, %10 tasarruf · 2-4 ay kullanım",
+            "breaks_price_texts": "[price], [price]",
+            "breaks_compare_price_texts": "[empty], [empty]",
             "margin_top": 15,
             "margin_bottom": 15
           }
@@ -84,7 +84,7 @@
             "uppercase_text": true,
             "icon_scale": 120,
             "icon_spacing": 10,
-            "display_price": false,
+            "display_price": true,
             "enable_custom_color": false,
             "custom_color": "#53af01",
             "enable_secondary_btn": false,
@@ -133,7 +133,7 @@
           "settings": {
             "function": "add_to_cart",
             "display_when": "after_scroll",
-            "button_label": "Sepete ekle",
+            "button_label": "Hemen sepete ekle",
             "enable_custom_btn_color": false,
             "custom_btn_color": "#dd1d1d",
             "color_scheme": "background-1",
@@ -154,7 +154,7 @@
             "mobile_rating_stars": false,
             "mobile_show_price": true,
             "mobile_show_sale_badge": false,
-            "mobile_variant_picker": false,
+            "mobile_variant_picker": true,
             "mobile_full_button_width": false,
             "mobile_show_price_in_button": false,
             "mobile_transparent_bg": false
@@ -256,6 +256,18 @@
           "settings": {
             "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '300'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal {{ product.vendor }} ürünü</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
           }
+        },
+        "cark_link": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<a href=\"#\" data-cw-trigger class=\"cp-cark\">🎁 Önce çarkı çevir, %15'e varan indirim kazan →</a>\n<style>.cp-cark{display:block;text-align:center;font-weight:700;font-size:1.5rem;padding:1.1rem;border:2px dashed rgb(var(--color-button));border-radius:1rem;color:rgb(var(--color-button));text-decoration:none;margin:-.8rem 0 1.6rem}</style>"
+          }
+        },
+        "maske_ekle": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- assign mask = all_products['dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi'] -%}\n{%- if mask != blank and mask.available -%}\n<div class=\"cp-addon\">\n  <img src=\"{{ mask.featured_image | image_url: width: 120 }}\" alt=\"{{ mask.title | escape }}\" width=\"60\" height=\"60\" loading=\"lazy\">\n  <div class=\"cp-addon__txt\"><strong>Yanına PDRN bariyer maskesi ekle</strong><span>+{{ mask.price | money }} · krem + maske ile sepet 300 TL'yi geçer, kargo bedava</span></div>\n  <button type=\"button\" class=\"button button--secondary cp-addon__btn\" data-variant=\"{{ mask.first_available_variant.id }}\">Ekle</button>\n</div>\n<script>\n  document.querySelectorAll('.cp-addon__btn').forEach(function (b) {\n    if (b.dataset.bound) return; b.dataset.bound = 1;\n    b.addEventListener('click', function () {\n      b.disabled = true; b.textContent = 'Eklendi ✓';\n      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: Number(b.dataset.variant), quantity: 1 }) })\n        .then(function () { document.dispatchEvent(new CustomEvent('cart:refresh')); var d = document.querySelector('cart-drawer'); if (d && d.open) { d.open(); } });\n    });\n  });\n</script>\n<style>.cp-addon{display:flex;align-items:center;gap:1.2rem;padding:1.2rem;border:1px solid rgba(var(--color-foreground),.15);border-radius:1.2rem;margin:0 0 1.6rem}.cp-addon img{border-radius:.8rem;object-fit:contain;background:#fff}.cp-addon__txt{display:flex;flex-direction:column;font-size:1.35rem;line-height:1.35;flex:1}.cp-addon__txt span{opacity:.8;font-size:1.2rem}.cp-addon__btn{min-width:7rem;min-height:4rem;padding:0 1.4rem}</style>\n{%- endif -%}"
+          }
         }
       },
       "block_order": [
@@ -265,6 +277,8 @@
         "pitch",
         "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
         "buy_buttons",
+        "cark_link",
+        "maske_ekle",
         "trust",
         "proof",
         "e0a0b690-50df-4ca4-acfd-ce2980696cce",
@@ -549,7 +563,7 @@
           "type": "column",
           "settings": {
             "title": "Haftalık",
-            "text": "<p>Maske ve peeling ile kremin etkisini destekleyin.</p>"
+            "text": "<p>Haftada 2-3 kez <a href=\"/products/dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi\">PDRN bariyer maskesi</a> ile kremin etkisini destekleyin.</p>"
           }
         }
       },
@@ -661,15 +675,49 @@
         "display_id": false,
         "include_margins": true
       }
+    },
+    "cta1": {
+      "type": "cildime-cta",
+      "settings": {
+        "kicker": "Kış kuruluğuna son",
+        "heading": "Gerilen, pul pul dökülen cilde yoğun onarım",
+        "text": "<p>D-Panthenol ile yüz, el ve vücutta; tüm aile için tek krem.</p>",
+        "product": "dermokil-d-panthenol-yogun-nemlendirici-onarici-krem-250-ml",
+        "link": "",
+        "button_label": "Hemen sepete ekle",
+        "show_price": true,
+        "show_wheel": true,
+        "trust": "Orijinal ürün · 300 TL üzeri ücretsiz kargo · 14 gün iade",
+        "color_scheme": "accent-1",
+        "padding": 40
+      }
+    },
+    "cta2": {
+      "type": "cildime-cta",
+      "settings": {
+        "kicker": "Avantajlı paket",
+        "heading": "2 krem al, kış boyu yetsin",
+        "text": "<p>2'li pakette %10 tasarruf ve ücretsiz kargo.</p>",
+        "product": "dermokil-d-panthenol-yogun-nemlendirici-onarici-krem-250-ml",
+        "link": "",
+        "button_label": "2'li paketi seç",
+        "show_price": true,
+        "show_wheel": true,
+        "trust": "Orijinal ürün · 300 TL üzeri ücretsiz kargo · 14 gün iade",
+        "color_scheme": "background-2",
+        "padding": 40
+      }
     }
   },
   "order": [
     "ticker",
     "main",
     "benefits",
+    "cta1",
     "ritual",
     "tips",
     "faq",
+    "cta2",
     "yorumlar",
     "related-products"
   ]
