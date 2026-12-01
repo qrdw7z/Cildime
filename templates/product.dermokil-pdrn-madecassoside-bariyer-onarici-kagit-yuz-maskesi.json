@@ -792,8 +792,8 @@
         "button_label": "Hemen sepete ekle",
         "link": "shopify://products/dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi",
         "number_of_competitors": 2,
-        "us_label": "PDRN Maske",
-        "others_label": "Sıradan serum",
+        "us_label": "Maske",
+        "others_label": "Serum",
         "checkmark_color": "#0F4C3A",
         "checkmark_bg_color": "#0F4C3A",
         "x_color": "#B00020",
@@ -802,7 +802,11 @@
         "color_scheme": "background-1",
         "padding_top": 40,
         "padding_bottom": 40,
-        "others_2_label": "Ev yapımı maske"
+        "others_2_label": "Ev maskesi",
+        "us_label_size": 14,
+        "others_label_size": 14,
+        "others_2_label_size": 14,
+        "others_3_label_size": 14
       }
     },
     "garanti": {

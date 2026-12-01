@@ -877,7 +877,7 @@
         "button_label": "Hemen sepete ekle",
         "link": "shopify://products/dermokil-d-panthenol-yogun-nemlendirici-onarici-krem-250-ml",
         "number_of_competitors": 3,
-        "us_label": "D-Panthenol Krem",
+        "us_label": "Krem",
         "others_label": "Vazelin",
         "checkmark_color": "#0F4C3A",
         "checkmark_bg_color": "#0F4C3A",
@@ -887,8 +887,12 @@
         "color_scheme": "background-1",
         "padding_top": 40,
         "padding_bottom": 40,
-        "others_2_label": "Doğal yağlar",
-        "others_3_label": "Sıradan losyon"
+        "others_2_label": "Yağlar",
+        "others_3_label": "Losyon",
+        "us_label_size": 14,
+        "others_label_size": 14,
+        "others_2_label_size": 14,
+        "others_3_label_size": 14
       }
     },
     "garanti": {
