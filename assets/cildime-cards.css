@@ -58,3 +58,7 @@ html:root {
 .product-form__quantity-and-btn:has(.rsi-homepage-container) { flex-wrap: wrap; }
 .product-form__quantity-and-btn .rsi-homepage-container { flex: 1 1 100%; order: 2; }
 .product-form__quantity-and-btn .rsi-homepage-container #rsi_buy_now_button { width: 100%; }
+
+/* Video kriteri 6: büyük, belirgin satın alma butonları */
+.product-form__submit, #rsi_buy_now_button { min-height: 5.8rem !important; font-size: 1.7rem !important; }
+.product-form__submit { box-shadow: 0 6px 18px rgba(15, 76, 58, .25); }

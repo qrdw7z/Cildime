@@ -49,7 +49,7 @@
         "pitch": {
           "type": "emoji_benefits",
           "settings": {
-            "benefits": "<p>✓ <strong>D-Panthenol</strong>: Yıpranmış ve kuru cildin onarım sürecini destekler.</p><p>✓ <strong>Yoğun Nem</strong>: Kuruluk ve gerginlik hissini azaltır.</p><p>✓ <strong>Tüm Aile</strong>: El, yüz ve vücutta; tüm aile için kullanılabilir.</p>",
+            "benefits": "<p>✓ <strong>Çatlayan eller ve kuru dirsekler</strong> için yoğun onarım desteği</p><p>✓ <strong>Yağlı his bırakmadan</strong> hızla emilir</p><p>✓ <strong>Tüm aileye tek kavanoz</strong>: 250 ml ile 1-2 ay el, yüz ve vücut</p>",
             "margin_top": 6,
             "margin_bottom": 15
           }
@@ -271,12 +271,19 @@
             "margin_top": 0,
             "margin_bottom": 24
           }
+        },
+        "promise": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<p class=\"cp-promise\">Kış kuruluğunda gerilen, çatlayan cilde 72 saate kadar nem desteği*. <small>*Marka beyanı</small></p>\n<style>.cp-promise{margin:.2rem 0 1.2rem;font-size:1.75rem;line-height:1.4;font-weight:600;color:rgb(var(--color-foreground))}.cp-promise small{font-size:1.15rem;font-weight:400;opacity:.65}</style>"
+          }
         }
       },
       "block_order": [
         "title",
         "rating",
         "price",
+        "promise",
         "pitch",
         "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
         "buy_buttons",
@@ -351,8 +358,8 @@
           "settings": {
             "icon": "healing",
             "filled_icon": false,
-            "title": "D-Panthenol",
-            "text": "<p>Yıpranmış ve kuru cildin onarım sürecini destekler.</p>"
+            "title": "Çatlayan ellere rahatlama",
+            "text": "<p>Soğuk, rüzgâr ve sık el yıkamayla yıpranan cildin onarım sürecini D-Panthenol ile destekler.</p>"
           }
         },
         "icon-2": {
@@ -360,8 +367,8 @@
           "settings": {
             "icon": "water_drop",
             "filled_icon": false,
-            "title": "Yoğun Nem",
-            "text": "<p>Kuruluk ve gerginlik hissini azaltır.</p>"
+            "title": "Gün boyu gerilmeyen cilt",
+            "text": "<p>Yoğun nem formülü kuruluk ve gerginlik hissinin azalmasına yardımcı olur.</p>"
           }
         },
         "icon-3": {
@@ -369,8 +376,8 @@
           "settings": {
             "icon": "family_restroom",
             "filled_icon": false,
-            "title": "Tüm Aile",
-            "text": "<p>El, yüz ve vücutta; tüm aile için kullanılabilir.</p>"
+            "title": "Tüm aileye tek kavanoz",
+            "text": "<p>El, yüz, vücut, dirsek ve diz gibi kuru bölgelerde; çocuk ve yetişkinler için.</p>"
           }
         },
         "heading": {
@@ -804,18 +811,133 @@
         "padding_top": 36,
         "padding_bottom": 24
       }
+    },
+    "karsilastirma": {
+      "type": "comparison-table",
+      "blocks": {
+        "r0": {
+          "type": "row",
+          "settings": {
+            "benefit": "<strong>Yağlı his bırakmaz</strong>, hızla emilir",
+            "us": true,
+            "others": false,
+            "others_2": false,
+            "others_3": true
+          }
+        },
+        "r1": {
+          "type": "row",
+          "settings": {
+            "benefit": "<strong>D-Panthenol</strong> ile onarım desteği",
+            "us": true,
+            "others": false,
+            "others_2": false,
+            "others_3": false
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "benefit": "<strong>Yüz, el ve vücut</strong> için tek ürün",
+            "us": true,
+            "others": true,
+            "others_2": true,
+            "others_3": false
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "settings": {
+        "title": "Kış kuruluğuna <em>hangisi?</em>",
+        "title_highlight_color": "#0F4C3A",
+        "heading_size": "h1",
+        "text": "<p>Çoğu kişinin denediği çözümlerle karşılaştırma.</p>",
+        "button_label": "Hemen sepete ekle",
+        "link": "shopify://products/dermokil-d-panthenol-yogun-nemlendirici-onarici-krem-250-ml",
+        "number_of_competitors": 3,
+        "us_label": "D-Panthenol Krem",
+        "others_label": "Vazelin",
+        "checkmark_color": "#0F4C3A",
+        "checkmark_bg_color": "#0F4C3A",
+        "x_color": "#B00020",
+        "x_bg_color": "#F3DCDC",
+        "highlighted_color_scheme": "background-2",
+        "color_scheme": "background-1",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "others_2_label": "Doğal yağlar",
+        "others_3_label": "Sıradan losyon"
+      }
+    },
+    "garanti": {
+      "type": "cildime-proof",
+      "blocks": {
+        "f0": {
+          "type": "fact",
+          "settings": {
+            "icon": "payments",
+            "title": "Ürünü görmeden ödeme yok",
+            "text": "Kapıda ödeme: ödemeyi teslimatta yap"
+          }
+        },
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "icon": "undo",
+            "title": "14 gün iade",
+            "text": "Açılmamış ürünü 14 gün içinde iade et"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "icon": "verified",
+            "title": "Orijinal ve faturalı",
+            "text": "Barkodlu orijinal Dermokil ürünü"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "icon": "local_shipping",
+            "title": "300 TL üzeri ücretsiz kargo",
+            "text": "1-2 iş günü içinde kargoda"
+          }
+        }
+      },
+      "block_order": [
+        "f0",
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {
+        "heading": "Sıfır riskle dene",
+        "subheading": "Ödemeyi ürün eline ulaşınca yaparsın; açılmamış ürünü 14 gün içinde iade edebilirsin.",
+        "columns": 2,
+        "button_label": "Kremi sepete ekle",
+        "button_link": "/products/dermokil-d-panthenol-yogun-nemlendirici-onarici-krem-250-ml",
+        "color_scheme": "background-1",
+        "padding": 48
+      }
     }
   },
   "order": [
     "main",
-    "benefits",
-    "cta1",
     "kanit",
+    "benefits",
+    "karsilastirma",
+    "cta1",
     "ritual",
     "tips",
-    "faq",
-    "cta2",
     "yorumlar",
+    "faq",
+    "garanti",
+    "cta2",
     "related-products"
   ]
 }

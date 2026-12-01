@@ -170,7 +170,7 @@
         "pitch": {
           "type": "emoji_benefits",
           "settings": {
-            "benefits": "<p>✓ <strong>Bariyer Desteği</strong>: Madecassoside, dış etkenlerle yıpranmış cildin bariyerini destekler.</p><p>✓ <strong>PDRN</strong>: Cildin daha sağlıklı ve dolgun görünmesine yardımcı olur.</p><p>✓ <strong>Yoğun Nem</strong>: Serumla doyurulmuş kağıt maske cilde anında nem verir.</p>",
+            "benefits": "<p>✓ <strong>Hassas ciltte</strong> daha rahat ve dengeli his</p><p>✓ <strong>Kuruluk kaynaklı gerginliğe</strong> 15-20 dakikada yoğun nem</p><p>✓ <strong>Düzenli kullanımda</strong> daha pürüzsüz ve canlı görünüm</p>",
             "margin_top": 6,
             "margin_bottom": 15
           }
@@ -262,12 +262,19 @@
           "settings": {
             "custom_liquid": "<a href=\"#\" data-cw-trigger class=\"cp-cark\">🎁 Önce çarkı çevir, %10'a varan indirim kazan →</a>\n<style>.cp-cark{display:block;text-align:center;font-weight:700;font-size:1.5rem;padding:1.1rem;border:2px dashed rgb(var(--color-button));border-radius:1rem;color:rgb(var(--color-button));text-decoration:none;margin:-.8rem 0 1.6rem}</style>"
           }
+        },
+        "promise": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<p class=\"cp-promise\">15-20 dakikada yıpranmış ve hassas cilde bariyer desteği; 1 maske = 1 şişe serum*. <small>*Marka beyanı</small></p>\n<style>.cp-promise{margin:.2rem 0 1.2rem;font-size:1.75rem;line-height:1.4;font-weight:600;color:rgb(var(--color-foreground))}.cp-promise small{font-size:1.15rem;font-weight:400;opacity:.65}</style>"
+          }
         }
       },
       "block_order": [
         "title",
         "rating",
         "price",
+        "promise",
         "pitch",
         "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
         "buy_buttons",
@@ -339,28 +346,28 @@
         "icon-1": {
           "type": "icon",
           "settings": {
-            "icon": "shield",
+            "icon": "spa",
             "filled_icon": false,
-            "title": "Bariyer Desteği",
-            "text": "<p>Madecassoside, dış etkenlerle yıpranmış cildin bariyerini destekler.</p>"
+            "title": "Rahatlayan hassas cilt",
+            "text": "<p>Madecassoside ve Panthenol, cildin daha rahat ve dengeli hissetmesine yardımcı olur.</p>"
           }
         },
         "icon-2": {
           "type": "icon",
           "settings": {
-            "icon": "science",
+            "icon": "water_drop",
             "filled_icon": false,
-            "title": "PDRN",
-            "text": "<p>Cildin daha sağlıklı ve dolgun görünmesine yardımcı olur.</p>"
+            "title": "Gerginliğe hızlı nem",
+            "text": "<p>Serumla doyurulmuş maske, kuruluk kaynaklı gerginlik hissinin azalmasına katkı sağlar.</p>"
           }
         },
         "icon-3": {
           "type": "icon",
           "settings": {
-            "icon": "water_drop",
+            "icon": "auto_awesome",
             "filled_icon": false,
-            "title": "Yoğun Nem",
-            "text": "<p>Serumla doyurulmuş kağıt maske cilde anında nem verir.</p>"
+            "title": "Daha canlı görünüm",
+            "text": "<p>%99 saflıkta PDRN ile düzenli kullanımda daha pürüzsüz ve taze bir görünüm.</p>"
           }
         },
         "heading": {
@@ -730,18 +737,139 @@
         "color_scheme": "background-2",
         "padding": 48
       }
+    },
+    "karsilastirma": {
+      "type": "comparison-table",
+      "blocks": {
+        "r0": {
+          "type": "row",
+          "settings": {
+            "benefit": "<strong>%99 saflıkta PDRN</strong>",
+            "us": true,
+            "others": false,
+            "others_2": false
+          }
+        },
+        "r1": {
+          "type": "row",
+          "settings": {
+            "benefit": "<strong>Hazırlık gerektirmez</strong>, aç ve kullan",
+            "us": true,
+            "others": true,
+            "others_2": false
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "benefit": "<strong>Hijyenik</strong> tek kullanımlık paket",
+            "us": true,
+            "others": false,
+            "others_2": false
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "benefit": "<strong>Madecassoside + Panthenol</strong> bariyer desteği",
+            "us": true,
+            "others": false,
+            "others_2": false
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "title": "Bakım rutininde <em>neden maske?</em>",
+        "title_highlight_color": "#0F4C3A",
+        "heading_size": "h1",
+        "text": "<p>Evde denenen alternatiflerle karşılaştırma.</p>",
+        "button_label": "Hemen sepete ekle",
+        "link": "shopify://products/dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi",
+        "number_of_competitors": 2,
+        "us_label": "PDRN Maske",
+        "others_label": "Sıradan serum",
+        "checkmark_color": "#0F4C3A",
+        "checkmark_bg_color": "#0F4C3A",
+        "x_color": "#B00020",
+        "x_bg_color": "#F3DCDC",
+        "highlighted_color_scheme": "background-2",
+        "color_scheme": "background-1",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "others_2_label": "Ev yapımı maske"
+      }
+    },
+    "garanti": {
+      "type": "cildime-proof",
+      "blocks": {
+        "f0": {
+          "type": "fact",
+          "settings": {
+            "icon": "payments",
+            "title": "Ürünü görmeden ödeme yok",
+            "text": "Kapıda ödeme: ödemeyi teslimatta yap"
+          }
+        },
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "icon": "undo",
+            "title": "14 gün iade",
+            "text": "Açılmamış ürünü 14 gün içinde iade et"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "icon": "verified",
+            "title": "Orijinal ve faturalı",
+            "text": "Barkodlu orijinal Dermokil ürünü"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "icon": "local_shipping",
+            "title": "300 TL üzeri ücretsiz kargo",
+            "text": "1-2 iş günü içinde kargoda"
+          }
+        }
+      },
+      "block_order": [
+        "f0",
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {
+        "heading": "Sıfır riskle dene",
+        "subheading": "Ödemeyi ürün eline ulaşınca yaparsın; açılmamış ürünü 14 gün içinde iade edebilirsin.",
+        "columns": 2,
+        "button_label": "Maskeyi sepete ekle",
+        "button_link": "/products/dermokil-pdrn-madecassoside-bariyer-onarici-kagit-yuz-maskesi",
+        "color_scheme": "background-1",
+        "padding": 48
+      }
     }
   },
   "order": [
     "main",
-    "benefits",
-    "cta1",
     "kanit",
+    "benefits",
+    "karsilastirma",
+    "cta1",
     "ritual",
     "tips",
-    "faq",
-    "cta2",
     "yorumlar",
+    "faq",
+    "garanti",
+    "cta2",
     "related-products"
   ]
 }
