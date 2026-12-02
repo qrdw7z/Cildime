@@ -91,7 +91,7 @@
     </small>
   </div>
   {%- if show_badges -%}
-    {% assign percentage_saved = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | floor | append: '%' %}
+    {% assign percentage_saved = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | floor | prepend: '%' %}
     {% capture money_saved %}
       {{ compare_at_price | minus: price | money_without_trailing_zeros }}
     {% endcapture %}
