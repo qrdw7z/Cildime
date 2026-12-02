@@ -21,12 +21,14 @@
       "type": "track-order",
       "settings": {
         "heading_size": "h1",
-        "text": "<p>Siparişinizin durumunu, onay e-postanızda paylaştığımız takip numarasını girerek kolayca öğrenebilirsiniz. Sorularınız için bize her zaman ulaşabilirsiniz.</p>",
+        "text": "<p>Siparişiniz kargoya verildiğinde e-posta/SMS ile paylaştığımız takip numarasını girerek kargonuzun nerede olduğunu görebilirsiniz.</p>",
         "button_label": "TAKİP ET",
         "button_full_width": true,
         "color_scheme": "background-1",
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 36,
+        "title": "Kargo Takip",
+        "input_label": "Takip numarası"
       }
     },
     "fd57cce8-d801-473c-9554-025221fb7723": {
