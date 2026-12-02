@@ -70,5 +70,8 @@ html:root {
 @media screen and (max-width: 749px) {
   .quantity-break__content { gap: .8rem; }
   .quantity-break__right { flex-shrink: 0; }
+  .quantity-break__label { flex-wrap: wrap; row-gap: .4rem; }
+  .quantity-break__label .quantity-break__benefit { flex-basis: auto; }
+  .quantity-break__label-text, .quantity-break__label > span:first-child { white-space: nowrap; }
   .cf-legal { padding-bottom: 9rem; }
 }
