@@ -63,7 +63,7 @@ html:root {
 .product-form__submit, #rsi_buy_now_button { min-height: 5.8rem !important; font-size: 1.7rem !important; }
 .product-form__submit { box-shadow: 0 6px 18px rgba(15, 76, 58, .25); }
 
-/* Mobil: paket seçicide fiyat bölünmesin, alt sabit "Kapıda ödeme" butonu footer'ı kapatmasın */
+/* Mobil: paket seçicide fiyat ve paket adı bölünmesin, alt sabit "Kapıda ödeme" butonu footer'ı kapatmasın */
 .quantity-break__price,
 .quantity-break__compare-price,
 .quantity-break__right { white-space: nowrap; }
