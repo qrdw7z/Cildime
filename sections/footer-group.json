@@ -26,7 +26,7 @@
           "settings": {
             "heading": "Cildime",
             "subtext": "<p>Orijinal WOO Skin Expert serumlarıyla cildine iyi gelen bakım. Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p>",
-            "width_desktop": 3,
+            "width_desktop": 4,
             "width_mobile": "2"
           }
         },
@@ -35,7 +35,7 @@
           "settings": {
             "heading": "Müşteri Hizmetleri",
             "menu": "footer",
-            "width_desktop": 3,
+            "width_desktop": 4,
             "width_mobile": "1"
           }
         },
@@ -47,7 +47,7 @@
             "button_type": "solid",
             "button_label": "Abone ol",
             "button_style_secondary": false,
-            "width_desktop": 3,
+            "width_desktop": 4,
             "width_mobile": "2"
           }
         }
