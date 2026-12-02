@@ -62,3 +62,13 @@ html:root {
 /* Video kriteri 6: büyük, belirgin satın alma butonları */
 .product-form__submit, #rsi_buy_now_button { min-height: 5.8rem !important; font-size: 1.7rem !important; }
 .product-form__submit { box-shadow: 0 6px 18px rgba(15, 76, 58, .25); }
+
+/* Mobil: paket seçicide fiyat bölünmesin, alt sabit "Kapıda ödeme" butonu footer'ı kapatmasın */
+.quantity-break__price,
+.quantity-break__compare-price,
+.quantity-break__right { white-space: nowrap; }
+@media screen and (max-width: 749px) {
+  .quantity-break__content { gap: .8rem; }
+  .quantity-break__right { flex-shrink: 0; }
+  .cf-legal { padding-bottom: 9rem; }
+}
