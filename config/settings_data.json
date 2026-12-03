@@ -320,8 +320,8 @@
             "type": "progress_bar",
             "settings": {
               "goal_type": "subtotal",
-              "goal": 300,
-              "progress_message": "Ücretsiz kargo için [amount] daha ekle!",
+              "goal": 500,
+              "progress_message": "Ücretsiz kargo için [amount] daha ekle! 2 serum alana kargo bedava.",
               "success_message": "Tebrikler! Kargon ücretsiz 🎉",
               "icon": "local_shipping",
               "icon_filled": false,
