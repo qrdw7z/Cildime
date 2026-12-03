@@ -268,6 +268,21 @@
           "settings": {
             "custom_liquid": "<p class=\"cp-promise\">Gün içinde parlayan, gözenekli görünen cilde salisilik asit ve çay ağacı özüyle arınmış, mat görünüm.</p>\n<style>.cp-promise{margin:.2rem 0 1.2rem;font-size:1.75rem;line-height:1.4;font-weight:600;color:rgb(var(--color-foreground))}.cp-promise small{font-size:1.15rem;font-weight:400;opacity:.65}</style>"
           }
+        },
+        "tab_inci": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "İçindekiler",
+            "heading_size": "medium",
+            "icon": "science",
+            "filled_icon": false,
+            "collapse_icon": "carret",
+            "display_top_border": true,
+            "open": false,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "content": "<p><strong>Ana etken maddeler:</strong> Salicylic Acid + Tea Tree Complex + Pentylene Glycol + Citric Acid</p><p><strong>Tam içerik (INCI):</strong> Aqua, Glycerin, Pentylene Glycol, Melaleuca alternifolia Leaf Extract, Pyrus malus Fruit Extract, Citrus aurantium Dulcis Fruit Extract, Citrus limon Fruit Extract, Camellia sinensis Leaf Extract, Glycyrrhiza glabra Root Extract, Saccharum officinarum Extract, Fructose, Urea, Maltose, Sodium PCA, Sodium Lactate, Trehalose, Allantoin, Sodium Hyaluronate, Glucose, Salicylic Acid, Hydroxyethylcellulose, EDTA, Phenoxyethanol, Ethylhexylglycerin, Sodium Chloride, Citric Acid, Sodium Hydroxide.</p>"
+          }
         }
       },
       "block_order": [
@@ -285,6 +300,7 @@
         "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
         "description",
         "tab_usage",
+        "tab_inci",
         "tab_warn",
         "tab_ship"
       ],
@@ -456,13 +472,33 @@
             "filled_icon": false,
             "row_content": "<p>Marka tüm cilt tipleri için uygun beyan eder; kuru ciltte gün aşırı kullanım ve iyi bir nemlendirici öneririz.</p>"
           }
+        },
+        "row-5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Günde kaç kez kullanmalıyım?",
+            "icon": "help",
+            "filled_icon": false,
+            "row_content": "<p>Günde bir veya iki kez kullanılabilir. İlk haftalarda günde bir kez, akşamları başlamanızı öneririz.</p>"
+          }
+        },
+        "row-6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Akne izlerinin görünümüne yardımcı olur mu?",
+            "icon": "help",
+            "filled_icon": false,
+            "row_content": "<p>Düzenli kullanımda iz ve leke görünümünün azalmasına yardımcı olabilir; sonuç cilt tipine göre kişiden kişiye değişir.</p>"
+          }
         }
       },
       "block_order": [
         "row-1",
         "row-2",
         "row-3",
-        "row-4"
+        "row-4",
+        "row-5",
+        "row-6"
       ],
       "settings": {
         "display_id": false,
@@ -767,7 +803,7 @@
         "fact3"
       ],
       "settings": {
-        "heading": "Serumun içinde ne var?",
+        "heading": "Markanın verdiği bilgiler",
         "subheading": "WOO Skin Expert Academy'nin resmi ürün görselleri; bilgiler ambalaj ve marka açıklamasından alınmıştır.",
         "columns": 2,
         "button_label": "Serumu sepete ekle",
@@ -888,10 +924,72 @@
         "color_scheme": "background-1",
         "padding": 48
       }
+    },
+    "video": {
+      "type": "cildime-video",
+      "blocks": {
+        "i0": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "science",
+            "title": "Salisilik Asit (BHA)",
+            "text": "Ölü deri ve fazla yağın temizlenmesine yardımcı olur; hafif peeling etkisiyle cildi pürüzsüz gösterir."
+          }
+        },
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "eco",
+            "title": "Çay Ağacı Özü",
+            "text": "Sivilceye eğilimli ciltlerde yağ dengesini destekler, gözenek görünümünü sıkılaştırır."
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "spa",
+            "title": "Yeşil Çay ve Meyan Kökü Özü",
+            "text": "Antioksidanlarla cildi çevresel etkilere karşı destekler, ton eşitsizliği görünümünü azaltır."
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "nutrition",
+            "title": "Elma, Portakal ve Limon Özleri",
+            "text": "Cildin yenilenmiş, canlı ve pürüzsüz görünmesine katkı sağlar."
+          }
+        },
+        "i4": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "water_drop",
+            "title": "Hyaluronik Asit ve Allantoin",
+            "text": "Arındırırken cildi kurutmadan nem desteği verir."
+          }
+        }
+      },
+      "block_order": [
+        "i0",
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "vimeo_id": "1000373002",
+        "kicker": "Ana etken maddeler",
+        "heading": "Purifying serumun içinde <em>ne var?</em>",
+        "text": "<p>Salisilik asit ve çay ağacı kompleksi; meyve özleri ve nem tutucu içeriklerle desteklenir. Tüm cilt tipleri için uygundur.</p>",
+        "note": "Ürün videosu ve içerik bilgileri WOO Skin Expert Academy'den alınmıştır.",
+        "color_scheme": "background-1",
+        "padding": 56
+      }
     }
   },
   "order": [
     "main",
+    "video",
     "kanit",
     "benefits",
     "karsilastirma",

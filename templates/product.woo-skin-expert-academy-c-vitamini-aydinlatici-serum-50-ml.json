@@ -268,6 +268,21 @@
           "settings": {
             "custom_liquid": "<p class=\"cp-promise\">Solgun ve lekeli görünen cilde 3 aktif tek şişede: C vitamini, arbutin ve niasinamid.</p>\n<style>.cp-promise{margin:.2rem 0 1.2rem;font-size:1.75rem;line-height:1.4;font-weight:600;color:rgb(var(--color-foreground))}.cp-promise small{font-size:1.15rem;font-weight:400;opacity:.65}</style>"
           }
+        },
+        "tab_inci": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "İçindekiler",
+            "heading_size": "medium",
+            "icon": "science",
+            "filled_icon": false,
+            "collapse_icon": "carret",
+            "display_top_border": true,
+            "open": false,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "content": "<p><strong>Ana etken maddeler:</strong> Vitamin C (3-O-Ethyl Ascorbic Acid) + Arbutin + Niacinamide + Panthenol</p><p><strong>Tam içerik (INCI):</strong> Aqua, Niacinamide, Panthenol, Glycerin, Arbutin, Pentylene Glycol, 3-O-Ethyl Ascorbic Acid, Litchi chinensis Fruit Extract, Rosa canina Fruit Extract, Psidium guajava Fruit Extract, Ribes nigrum Fruit Extract, Hyaluronic Acid, Hydroxyethylcellulose, EDTA, Phenoxyethanol, Ethylhexylglycerin.</p>"
+          }
         }
       },
       "block_order": [
@@ -285,6 +300,7 @@
         "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
         "description",
         "tab_usage",
+        "tab_inci",
         "tab_warn",
         "tab_ship"
       ],
@@ -456,13 +472,33 @@
             "filled_icon": false,
             "row_content": "<p>Marka tüm cilt tipleri için uygun beyan eder. Hassas ciltlerde ilk kullanımdan önce küçük bir bölgede deneyin.</p>"
           }
+        },
+        "row-5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Günde kaç kez kullanmalıyım?",
+            "icon": "help",
+            "filled_icon": false,
+            "row_content": "<p>Günde bir veya iki kez kullanılabilir. Sabah kullanıyorsanız ardından güneş koruyucu sürün.</p>"
+          }
+        },
+        "row-6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "C vitamini ve arbutin birlikte kullanılır mı?",
+            "icon": "help",
+            "filled_icon": false,
+            "row_content": "<p>Bu serumda ikisi zaten birlikte formüle edilmiştir; ayrıca bir ürün eklemenize gerek yoktur.</p>"
+          }
         }
       },
       "block_order": [
         "row-1",
         "row-2",
         "row-3",
-        "row-4"
+        "row-4",
+        "row-5",
+        "row-6"
       ],
       "settings": {
         "display_id": false,
@@ -767,7 +803,7 @@
         "fact3"
       ],
       "settings": {
-        "heading": "Serumun içinde ne var?",
+        "heading": "Markanın verdiği bilgiler",
         "subheading": "WOO Skin Expert Academy'nin resmi ürün görselleri; bilgiler ambalaj ve marka açıklamasından alınmıştır.",
         "columns": 2,
         "button_label": "Serumu sepete ekle",
@@ -888,10 +924,72 @@
         "color_scheme": "background-1",
         "padding": 48
       }
+    },
+    "video": {
+      "type": "cildime-video",
+      "blocks": {
+        "i0": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "light_mode",
+            "title": "C Vitamini (3-O-Etil Askorbik Asit)",
+            "text": "Kararlı bir C vitamini türevi. Antioksidan etkisiyle cildin daha parlak ve canlı görünmesine yardımcı olur."
+          }
+        },
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "palette",
+            "title": "Arbutin",
+            "text": "Leke ve koyu ton görünümünü azaltmaya, cilt tonunu eşitlemeye yardımcı olur."
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "shield",
+            "title": "Niasinamid",
+            "text": "Cilt bariyerini destekler, gözenek görünümünü inceltir."
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "water_drop",
+            "title": "Panthenol ve Hyaluronik Asit",
+            "text": "Nemi cilde bağlar; cildin yumuşak, esnek ve dolgun görünmesine katkı sağlar."
+          }
+        },
+        "i4": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "nutrition",
+            "title": "Liçi, Kuşburnu, Guava ve Frenk Üzümü Özleri",
+            "text": "Meyve özleriyle ek antioksidan destek."
+          }
+        }
+      },
+      "block_order": [
+        "i0",
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "vimeo_id": "1000372810",
+        "kicker": "Ana etken maddeler",
+        "heading": "Brightening serumun içinde <em>ne var?</em>",
+        "text": "<p>C vitamini, arbutin ve niasinamid; panthenol, hyaluronik asit ve meyve özleriyle desteklenir. Tüm cilt tipleri için uygundur.</p>",
+        "note": "Ürün videosu ve içerik bilgileri WOO Skin Expert Academy'den alınmıştır.",
+        "color_scheme": "background-1",
+        "padding": 56
+      }
     }
   },
   "order": [
     "main",
+    "video",
     "kanit",
     "benefits",
     "karsilastirma",
