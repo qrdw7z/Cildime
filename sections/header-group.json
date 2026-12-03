@@ -17,7 +17,7 @@
         "t0": {
           "type": "text",
           "settings": {
-            "title": "🚚 300 TL üzeri ücretsiz kargo"
+            "title": "🚚 2 serum alana kargo bedava"
           }
         },
         "t1": {
@@ -35,7 +35,7 @@
         "t3": {
           "type": "text",
           "settings": {
-            "title": "📦 1-2 iş gününde kargoda"
+            "title": "📦 1-2 iş gününde kargoda · Orijinal ürün"
           }
         }
       },
@@ -90,7 +90,7 @@
         "products_mega_menu_display_collection_products": true,
         "products_mega_menu_display_collection_images": true,
         "products_mega_menu_display_collection_images_on_mobile": true,
-        "mobile_menu_title": "Menu",
+        "mobile_menu_title": "Menü",
         "secondary_menu": "",
         "menu_color_scheme": "background-1",
         "mobile_logo_position": "center",

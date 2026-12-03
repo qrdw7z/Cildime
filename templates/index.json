@@ -87,7 +87,8 @@
         "show_text_below": true,
         "mobile_pagination_position": "under",
         "accessibility_info": "Cildime ana sayfa görseli"
-      }
+      },
+      "disabled": true
     },
     "urun": {
       "type": "featured-product",
@@ -749,37 +750,55 @@
       }
     },
     "cta1": {
-      "type": "cildime-cta",
+      "type": "cildime-hero",
       "settings": {
-        "kicker": "C Vitamini + Arbutin",
-        "heading": "Solgun cilde sabah ışıltısı",
-        "text": "<p>Her sabah 3-4 damla; daha aydınlık ve eşit görünen bir cilt.</p>",
-        "product": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
-        "link": "",
-        "button_label": "Hemen sepete ekle",
+        "image_position": "left",
+        "eager": false,
+        "as_h1": false,
         "show_price": true,
-        "show_wheel": true,
-        "trust": "Orijinal ürün · 300 TL üzeri ücretsiz kargo · 14 gün iade",
-        "color_scheme": "accent-1",
-        "padding": 40,
-        "image_file": "cildime-bundle-vc-1.jpg"
+        "price_note": "2 al, kargo bedava",
+        "button_label_2": "",
+        "link_2": "",
+        "badge": "",
+        "trust": "Orijinal ürün · Kapıda ödeme · 300 TL üzeri ücretsiz kargo · 14 gün iade",
+        "padding": 64,
+        "bg_color": "#F8E7D4",
+        "bg_color_2": "#FAF4EC",
+        "image_alt": "",
+        "link": "",
+        "bullets": "Mat ve yorgun görünen cilde doğal parlaklık\nLeke ve ton eşitsizliği görünümünde azalma\nYağlı his bırakmaz, makyaj altına uygun",
+        "image_file": "cildime-banner-vc.jpg",
+        "kicker": "C Vitamini · Arbutin · Niasinamid",
+        "heading": "Solgun cilde <em>sabah ışıltısı</em>",
+        "text": "<p>Her sabah 3-4 damla; leke görünümünde daha eşit, daha aydınlık bir cilt tonu.</p>",
+        "product": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+        "button_label": "Hemen sepete ekle"
       }
     },
     "cta2": {
-      "type": "cildime-cta",
+      "type": "cildime-hero",
       "settings": {
-        "kicker": "Rutinini tamamla",
-        "heading": "Sabah C vitamini, akşam arındırma",
-        "text": "<p>Purifying serumla gözenek ve yağlanma görünümüne de destek ol.</p>",
-        "product": "woo-skin-expert-academy-purifying-arindirici-serum-50-ml",
+        "image_position": "right",
+        "eager": false,
+        "as_h1": false,
+        "show_price": false,
+        "price_note": "",
+        "button_label_2": "",
+        "link_2": "",
+        "badge": "",
+        "trust": "Orijinal ürün · Kapıda ödeme · 300 TL üzeri ücretsiz kargo · 14 gün iade",
+        "padding": 64,
+        "bg_color": "#DDE8DF",
+        "bg_color_2": "#F7F4EE",
+        "image_alt": "",
         "link": "",
-        "button_label": "Arındırıcı serumu incele",
-        "show_price": true,
-        "show_wheel": true,
-        "trust": "Orijinal ürün · 300 TL üzeri ücretsiz kargo · 14 gün iade",
-        "color_scheme": "background-2",
-        "padding": 40,
-        "image_file": "cildime-bundle-pf-1.jpg"
+        "bullets": "Sabah: C Vitamini Aydınlatıcı Serum\nAkşam: Purifying Arındırıcı Serum\n2 ürün ve üzeri siparişte ücretsiz kargo",
+        "image_file": "cildime-hero-duo.jpg",
+        "kicker": "Sabah + Akşam rutini",
+        "heading": "İki serum, <em>tam bakım</em>",
+        "text": "<p>Sabah C vitamini ile ışıltı, akşam Purifying ile arınma. İkisini birlikte al, kargo bedava.</p>",
+        "product": "woo-skin-expert-academy-purifying-arindirici-serum-50-ml",
+        "button_label": "Purifying serumu incele"
       }
     },
     "kanit": {
@@ -979,9 +998,36 @@
         "color_scheme": "background-1",
         "padding": 48
       }
+    },
+    "hero": {
+      "type": "cildime-hero",
+      "settings": {
+        "image_position": "right",
+        "eager": true,
+        "as_h1": true,
+        "show_price": false,
+        "price_note": "",
+        "button_label_2": "Purifying Serum",
+        "link_2": "/products/woo-skin-expert-academy-purifying-arindirici-serum-50-ml",
+        "badge": "2 al, kargo bedava",
+        "trust": "Orijinal ürün · Kapıda ödeme · 300 TL üzeri ücretsiz kargo · 14 gün iade",
+        "padding": 56,
+        "bg_color": "#DDE8DF",
+        "bg_color_2": "#F7F4EE",
+        "image_alt": "",
+        "link": "",
+        "bullets": "C Vitamini Aydınlatıcı Serum: ışıltı ve daha eşit ton\nPurifying Arındırıcı Serum: arınmış ve mat görünüm\n2 serum ve üzeri siparişte kargo bedava",
+        "image_file": "cildime-hero-duo.jpg",
+        "kicker": "WOO Skin Expert Academy",
+        "heading": "Cildine uygun <em>serumu</em> keşfet",
+        "text": "<p>Solgun ve lekeli görünen cilde C vitamini, yağlanan ve gözenekli görünen cilde Purifying. Orijinal, faturalı, kapıda ödemeli.</p>",
+        "product": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+        "button_label": "C Vitamini Serum"
+      }
     }
   },
   "order": [
+    "hero",
     "cfca4268-6358-426c-98ab-d292aeef11e5",
     "urun",
     "kanit",
