@@ -1024,10 +1024,32 @@
         "product": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
         "button_label": "C Vitamini Serum"
       }
+    },
+    "chooser": {
+      "type": "cildime-chooser",
+      "settings": {
+        "kicker": "30 saniyede seç",
+        "heading": "Hangi serum <em>sana uygun?</em>",
+        "text": "<p>Cildinin derdini seç, doğru serumu bulalım.</p>",
+        "product_1": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+        "question_1": "☀️ Cildin solgun ve lekeli mi görünüyor?",
+        "image_1": "cildime-banner-vc.jpg",
+        "tags_1": "Işıltı, Leke görünümü, Ton eşitliği, Sabah rutini",
+        "product_2": "woo-skin-expert-academy-purifying-arindirici-serum-50-ml",
+        "question_2": "🌙 Cildin yağlı ve gözenekli mi görünüyor?",
+        "image_2": "cildime-banner-pf.jpg",
+        "tags_2": "Mat görünüm, Gözenek, Siyah nokta, Akşam rutini",
+        "duo_heading": "İkisi de mi? Sabah + akşam rutini",
+        "duo_text": "İki serumu birlikte al, kargo bedava",
+        "duo_label": "İkisini sepete ekle",
+        "color_scheme": "background-1",
+        "padding": 56
+      }
     }
   },
   "order": [
     "hero",
+    "chooser",
     "cfca4268-6358-426c-98ab-d292aeef11e5",
     "urun",
     "kanit",

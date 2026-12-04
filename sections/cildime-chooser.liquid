@@ -1,0 +1,150 @@
+{%- comment -%}
+  "Hangi serum sana uygun?" seçici: iki cilt derdi kartı (her biri bir ürüne gider) + ikisini birlikte sepete ekleyen buton.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign p1 = s.product_1
+  assign p2 = s.product_2
+-%}
+<div class="cc color-{{ s.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="cc__head">
+      {%- if s.kicker != blank -%}<p class="cc__kicker">{{ s.kicker }}</p>{%- endif -%}
+      <h2 class="cc__title">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="cc__text">{{ s.text }}</div>{%- endif -%}
+    </div>
+    <div class="cc__grid">
+      {%- for i in (1..2) -%}
+        {%- liquid
+          if i == 1
+            assign p = p1
+            assign q = s.question_1
+            assign img = s.image_1
+            assign tags = s.tags_1
+            assign tone = 'warm'
+          else
+            assign p = p2
+            assign q = s.question_2
+            assign img = s.image_2
+            assign tags = s.tags_2
+            assign tone = 'fresh'
+          endif
+        -%}
+        {%- if p != blank -%}
+          <a class="cc__card cc__card--{{ tone }}" href="{{ p.url }}">
+            <span class="cc__img"><img src="{{ img | asset_url }}" alt="{{ p.title | escape }}" width="1000" height="1000" loading="lazy"></span>
+            <span class="cc__body">
+              <span class="cc__q">{{ q }}</span>
+              <span class="cc__name">{{ p.title | remove: 'WOO Skin Expert Academy ' }}</span>
+              {%- if tags != blank -%}
+                <span class="cc__tags">
+                  {%- assign tl = tags | split: ',' -%}
+                  {%- for t in tl -%}<span>{{ t | strip }}</span>{%- endfor -%}
+                </span>
+              {%- endif -%}
+              <span class="cc__price">
+                <strong>{{ p.price | money }}</strong>
+                {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money }}</s>{%- endif -%}
+              </span>
+              <span class="cc__cta">Bu serumu incele <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+            </span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if p1 != blank and p2 != blank and s.duo_label != blank -%}
+      {%- assign duo_total = p1.price | plus: p2.price -%}
+      <div class="cc__duo">
+        <div class="cc__duo-text">
+          <strong>{{ s.duo_heading }}</strong>
+          <span>{{ s.duo_text }} · Toplam {{ duo_total | money }}</span>
+        </div>
+        <button type="button" class="button button--primary cc__duo-btn" data-v1="{{ p1.selected_or_first_available_variant.id }}" data-v2="{{ p2.selected_or_first_available_variant.id }}">
+          <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>{{ s.duo_label }}
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.cc__duo-btn').forEach(function (b) {
+    if (b.dataset.bound) return; b.dataset.bound = 1;
+    b.addEventListener('click', function () {
+      var label = b.innerHTML; b.disabled = true; b.textContent = 'Sepete ekleniyor…';
+      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(b.dataset.v1), quantity: 1 }, { id: Number(b.dataset.v2), quantity: 1 }] }) })
+        .then(function (r) { if (!r.ok) throw new Error(); window.location.href = '{{ routes.cart_url }}'; })
+        .catch(function () { b.disabled = false; b.innerHTML = label; });
+    });
+  });
+</script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .cc { padding: {{ s.padding }}px 0; }
+  .cc__head { text-align: center; max-width: 64rem; margin: 0 auto 3.2rem; }
+  .cc__kicker { margin: 0 0 .8rem; font-weight: 700; font-size: 1.3rem; letter-spacing: .06rem; color: #0F4C3A; }
+  .cc__title { margin: 0; font-size: clamp(2.6rem, 3.4vw, 4rem); line-height: 1.12; }
+  .cc__title em { color: #0F4C3A; }
+  .cc__text { margin-top: 1rem; font-size: 1.6rem; opacity: .8; }
+  .cc__text p { margin: 0; }
+  .cc__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
+  .cc__card { display: grid; grid-template-columns: 42% 1fr; align-items: center; gap: 2rem; padding: 1.6rem; border-radius: 2.4rem; text-decoration: none; color: #222B26; border: 2px solid transparent; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .cc__card--warm { background: linear-gradient(180deg, #F8E7D4, #FAF4EC); }
+  .cc__card--fresh { background: linear-gradient(180deg, #DEECD7, #F7F4EE); }
+  .cc__card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15, 76, 58, .14); border-color: rgba(15, 76, 58, .25); }
+  .cc__img img { width: 100%; height: auto; display: block; border-radius: 1.6rem; }
+  .cc__body { display: flex; flex-direction: column; gap: .8rem; }
+  .cc__q { font-size: 1.35rem; font-weight: 700; color: #0F4C3A; }
+  .cc__name { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+  .cc__tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cc__tags span { font-size: 1.2rem; font-weight: 600; background: rgba(255, 255, 255, .8); border: 1px solid rgba(15, 76, 58, .15); border-radius: 99rem; padding: .3rem .9rem; }
+  .cc__price { display: flex; align-items: baseline; gap: .8rem; }
+  .cc__price strong { font-size: 2rem; color: #0F4C3A; }
+  .cc__price s { font-size: 1.4rem; opacity: .55; }
+  .cc__cta { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: 1.45rem; color: #0F4C3A; }
+  .cc__cta .material-symbols-outlined { font-size: 2rem; transition: transform .2s ease; }
+  .cc__card:hover .cc__cta .material-symbols-outlined { transform: translateX(4px); }
+  .cc__duo { margin-top: 2.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem; padding: 1.8rem 2.4rem; border-radius: 2rem; background: #0F4C3A; color: #fff; }
+  .cc__duo-text { display: flex; flex-direction: column; gap: .3rem; }
+  .cc__duo-text strong { font-size: 1.9rem; }
+  .cc__duo-text span { font-size: 1.4rem; opacity: .85; }
+  .cc__duo-btn { background: #fff !important; color: #0F4C3A !important; min-height: 5.2rem; padding: 0 2.8rem; font-size: 1.6rem; display: inline-flex; align-items: center; gap: .8rem; --color-button: 255, 255, 255; --color-button-text: 15, 76, 58; }
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .cc { padding: {{ s.padding | times: 0.6 | round }}px 0; }
+    .cc__head { margin-bottom: 2rem; }
+    .cc__grid { grid-template-columns: 1fr; gap: 1.4rem; }
+    .cc__card { grid-template-columns: 38% 1fr; gap: 1.2rem; padding: 1.2rem; border-radius: 1.8rem; }
+    .cc__name { font-size: 1.7rem; }
+    .cc__duo { padding: 1.6rem; }
+    .cc__duo-btn { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cc__card, .cc__cta .material-symbols-outlined { transition: none; } }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Cildime serum seçici",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Üst başlık", "default": "30 saniyede seç" },
+    { "type": "text", "id": "heading", "label": "Başlık", "default": "Hangi serum <em>sana uygun?</em>" },
+    { "type": "richtext", "id": "text", "label": "Metin" },
+    { "type": "product", "id": "product_1", "label": "Ürün 1" },
+    { "type": "text", "id": "question_1", "label": "Ürün 1 cilt derdi", "default": "Cildin solgun ve lekeli mi görünüyor?" },
+    { "type": "text", "id": "image_1", "label": "Ürün 1 görseli (assets/)", "default": "cildime-banner-vc.jpg" },
+    { "type": "text", "id": "tags_1", "label": "Ürün 1 etiketleri (virgülle)" },
+    { "type": "product", "id": "product_2", "label": "Ürün 2" },
+    { "type": "text", "id": "question_2", "label": "Ürün 2 cilt derdi", "default": "Cildin yağlı ve gözenekli mi görünüyor?" },
+    { "type": "text", "id": "image_2", "label": "Ürün 2 görseli (assets/)", "default": "cildime-banner-pf.jpg" },
+    { "type": "text", "id": "tags_2", "label": "Ürün 2 etiketleri (virgülle)" },
+    { "type": "text", "id": "duo_heading", "label": "İkili başlık", "default": "İkisi de mi? Sabah + akşam rutini" },
+    { "type": "text", "id": "duo_text", "label": "İkili metin", "default": "İki serumu birlikte al, kargo bedava" },
+    { "type": "text", "id": "duo_label", "label": "İkili buton", "default": "İkisini sepete ekle" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması", "default": "background-1" },
+    { "type": "range", "id": "padding", "label": "Dikey boşluk", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [ { "name": "Cildime serum seçici" } ]
+}
+{% endschema %}

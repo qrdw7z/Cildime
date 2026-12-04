@@ -37,7 +37,8 @@
         "template--18472096104777__fd57cce8-d801-473c-9554-025221fb7723-1679865021003cfb75-0": {
           "type": "heading",
           "settings": {
-            "heading_size": "h1"
+            "heading_size": "h1",
+            "title": "Sorunuz mu var?"
           }
         },
         "template--18472096104777__fd57cce8-d801-473c-9554-025221fb7723-1679865021003cfb75-1": {
@@ -50,8 +51,8 @@
         "template--18472096104777__fd57cce8-d801-473c-9554-025221fb7723-1679865021003cfb75-2": {
           "type": "button",
           "settings": {
-            "button_label": "İletişim",
-            "button_link": ""
+            "button_label": "Bize ulaşın",
+            "button_link": "shopify://pages/contact"
           }
         }
       },
