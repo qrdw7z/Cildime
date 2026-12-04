@@ -185,7 +185,7 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>Temizlenmiş ve kurulanmış cilde akşamları 3-4 damla uygulayın; parmak uçlarınızla hafifçe yedirin, ardından nemlendiricinizi sürün. İlk 1-2 hafta gün aşırı kullanarak başlayın. Gündüz güneş koruyucu kullanın.</p>",
+            "content": "<p>🧼 <strong>1. Temizle:</strong> Yüzünüzü temizleyip kurulayın.</p><p>💧 <strong>2. Uygula:</strong> Akşamları 3-4 damlayı özellikle T bölgesine yedirin.</p><p>🧴 <strong>3. Nemlendir:</strong> Ardından hafif bir nemlendirici sürün.</p><p>🗓️ İlk 1-2 hafta gün aşırı başlayın, sonra her akşama geçin.</p><p>☀️ Gündüz güneş koruyucu kullanın.</p>",
             "margin_top": 0,
             "margin_bottom": 0
           }
@@ -200,7 +200,7 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>Haricen kullanılır. Salisilik asit içerir; 3 yaş altı çocuklarda kullanmayın. Göz ve mukozalarla temasından kaçının; temas hâlinde bol suyla yıkayın. Tahriş olmuş cilde uygulamayın. Hassas ciltlerde önce küçük bir bölgede deneyin. Çocukların ulaşamayacağı yerde, serin ortamda saklayın.</p>",
+            "content": "<p>⚠️ Haricen kullanılır. Salisilik asit içerir; 3 yaş altı çocuklarda kullanmayın.</p><p>👁️ Göz ve mukozalarla temasından kaçının; temas hâlinde bol suyla yıkayın.</p><p>🩹 Tahriş olmuş cilde uygulamayın.</p><p>🧪 Hassas ciltlerde önce küçük bir bölgede deneyin.</p><p>👶 Çocukların ulaşamayacağı yerde, 🌡️ serin ortamda saklayın.</p>",
             "margin_top": 0,
             "margin_bottom": 0
           }
@@ -215,7 +215,7 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>Siparişleriniz 1-2 iş günü içinde kargoya verilir. Ambalajı açılmamış ve kullanılmamış ürünleri teslimattan itibaren 14 gün içinde iade edebilirsiniz. Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
+            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 500 TL üzeri siparişlerde (2'li ve 3'lü setlerde) kargo ücretsiz.</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
             "margin_top": 0,
             "margin_bottom": 24
           }
@@ -281,7 +281,7 @@
             "open": false,
             "margin_top": 0,
             "margin_bottom": 0,
-            "content": "<p><strong>Ana etken maddeler:</strong> Salicylic Acid + Tea Tree Complex + Pentylene Glycol + Citric Acid</p><p><strong>Tam içerik (INCI):</strong> Aqua, Glycerin, Pentylene Glycol, Melaleuca alternifolia Leaf Extract, Pyrus malus Fruit Extract, Citrus aurantium Dulcis Fruit Extract, Citrus limon Fruit Extract, Camellia sinensis Leaf Extract, Glycyrrhiza glabra Root Extract, Saccharum officinarum Extract, Fructose, Urea, Maltose, Sodium PCA, Sodium Lactate, Trehalose, Allantoin, Sodium Hyaluronate, Glucose, Salicylic Acid, Hydroxyethylcellulose, EDTA, Phenoxyethanol, Ethylhexylglycerin, Sodium Chloride, Citric Acid, Sodium Hydroxide.</p>"
+            "content": "<p>⭐ <strong>Ana etken maddeler:</strong> Salicylic Acid + Tea Tree Complex + Pentylene Glycol + Citric Acid</p><p>🧪 <strong>Tam içerik (INCI):</strong> Aqua, Glycerin, Pentylene Glycol, Melaleuca alternifolia Leaf Extract, Pyrus malus Fruit Extract, Citrus aurantium Dulcis Fruit Extract, Citrus limon Fruit Extract, Camellia sinensis Leaf Extract, Glycyrrhiza glabra Root Extract, Saccharum officinarum Extract, Fructose, Urea, Maltose, Sodium PCA, Sodium Lactate, Trehalose, Allantoin, Sodium Hyaluronate, Glucose, Salicylic Acid, Hydroxyethylcellulose, EDTA, Phenoxyethanol, Ethylhexylglycerin, Sodium Chloride, Citric Acid, Sodium Hydroxide.</p><p>🌿 Paraben ve alkol içermez · 🐰 Vegan</p>"
           }
         }
       },
