@@ -228,7 +228,7 @@
         "proof": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- liquid\n  assign product = section.settings.product | default: product\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '300'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal {{ product.vendor }} ürünü</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
+            "custom_liquid": "{%- liquid\n  assign product = section.settings.product | default: product\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '300'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal ürün</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
           }
         },
         "e0a0b690-50df-4ca4-acfd-ce2980696cce": {
@@ -617,7 +617,7 @@
             "icon": "verified",
             "filled_icon": false,
             "title": "Orijinal Ürün",
-            "text": "<p>Tüm ürünlerimiz faturalı, orijinal WOO Skin Expert ürünleridir.</p>"
+            "text": "<p>Tüm ürünlerimiz faturalı ve orijinaldir.</p>"
           }
         },
         "icon-2": {
@@ -712,7 +712,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Cildime'de orijinal, faturalı WOO Skin Expert Academy serumları satıyoruz. <a href=\"/products/woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml\">C Vitamini Aydınlatıcı Serum</a> solgun ve lekeli görünen cilde ışıltı verir; <a href=\"/products/woo-skin-expert-academy-purifying-arindirici-serum-50-ml\">Purifying Arındırıcı Serum</a> yağlanan, gözenekli görünen cildi arındırır.</p>"
+            "text": "<p>Cildime'de orijinal, faturalı cilt bakım serumları satıyoruz. <a href=\"/products/woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml\">C Vitamini Aydınlatıcı Serum</a> solgun ve lekeli görünen cilde ışıltı verir; <a href=\"/products/woo-skin-expert-academy-purifying-arindirici-serum-50-ml\">Purifying Arındırıcı Serum</a> yağlanan, gözenekli görünen cildi arındırır.</p>"
           }
         },
         "button": {
@@ -808,7 +808,7 @@
           "type": "fact",
           "settings": {
             "icon": "verified",
-            "title": "Orijinal WOO",
+            "title": "Orijinal ürün",
             "text": "Faturalı, barkodlu ürün"
           }
         },
@@ -877,7 +877,7 @@
       ],
       "settings": {
         "heading": "Markanın verdiği bilgiler",
-        "subheading": "WOO Skin Expert Academy'nin resmi ürün görselleri; bilgiler ambalaj ve marka açıklamasından alınmıştır.",
+        "subheading": "Resmi ürün görselleri; bilgiler ambalaj ve üretici açıklamasından alınmıştır.",
         "columns": 2,
         "button_label": "Serumu sepete ekle",
         "button_link": "/products/woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
@@ -971,7 +971,7 @@
           "settings": {
             "icon": "verified",
             "title": "Orijinal ve faturalı",
-            "text": "Barkodlu orijinal WOO Skin Expert ürünü"
+            "text": "Barkodlu, faturalı orijinal ürün"
           }
         },
         "f3": {
@@ -1018,7 +1018,7 @@
         "link": "",
         "bullets": "C Vitamini Aydınlatıcı Serum: ışıltı ve daha eşit ton\nPurifying Arındırıcı Serum: arınmış ve mat görünüm\n2 serum alana kargo bedava, kapıda ödeme",
         "image_file": "cildime-hero-duo.jpg",
-        "kicker": "WOO Skin Expert Academy",
+        "kicker": "Cildime serumları",
         "heading": "Cildine uygun <em>serumu</em> keşfet",
         "text": "<p>Solgun ve lekeli görünen cilde C vitamini, yağlanan ve gözenekli görünen cilde Purifying. Orijinal, faturalı, kapıda ödemeli.</p>",
         "product": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
