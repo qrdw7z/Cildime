@@ -602,7 +602,11 @@
         "disabled": false,
         "settings": {}
       }
-    }
+    },
+    "satici_unvan": "Cildime",
+    "satici_adres": "Yanbay Sokak, 60302 Tokat, Türkiye",
+    "satici_telefon": "+90 545 153 47 70",
+    "satici_eposta": "cildimetr@gmail.com"
   },
   "presets": {
     "Default": {

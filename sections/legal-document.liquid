@@ -21,7 +21,7 @@
   <table class="legal-table">
     <tr><th>Unvan</th><td>{{ unvan }}</td></tr>
     <tr><th>Adres</th><td>{{ adres }}</td></tr>
-    <tr><th>Vergi dairesi / No</th><td>{{ vergi }}</td></tr>
+    {%- if settings.satici_vergi_dairesi != blank or settings.satici_vergi_no != blank -%}<tr><th>Vergi dairesi / No</th><td>{{ vergi }}</td></tr>{%- endif -%}
     {%- if mersis != blank -%}<tr><th>MERSİS No</th><td>{{ mersis }}</td></tr>{%- endif -%}
     <tr><th>Telefon</th><td>{{ telefon }}</td></tr>
     <tr><th>E-posta</th><td>{{ eposta }}</td></tr>
