@@ -567,7 +567,7 @@
         "type": "cildime-wheel",
         "settings": {
           "enabled": true,
-          "delay_seconds": 3,
+          "delay_seconds": 20,
           "fab_label": "Çarkı çevir, indirim kazan",
           "heading": "Çarkı çevir, indirimini kap!",
           "text": "E-postanı bırak, çarkı çevir; %10'a varan indirim kodunu hemen kullan.",
