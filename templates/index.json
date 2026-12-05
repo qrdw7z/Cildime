@@ -23,7 +23,7 @@
             "heading_size": "h1",
             "subheading": "",
             "button_label": "Serumu keşfet",
-            "link": "shopify://products/woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+            "link": "shopify://products/c-vitamini-aydinlatici-serum-50-ml",
             "button_style_secondary": false,
             "atc_button_label": "",
             "atc_product": "",
@@ -198,7 +198,7 @@
         "maske_ekle": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- assign mask = all_products['woo-skin-expert-academy-purifying-arindirici-serum-50-ml'] -%}\n{%- if mask != blank and mask.available -%}\n<div class=\"cp-addon\">\n  <img src=\"{{ mask.featured_image | image_url: width: 120 }}\" alt=\"{{ mask.title | escape }}\" width=\"60\" height=\"60\" loading=\"lazy\">\n  <div class=\"cp-addon__txt\"><strong>Yanına Purifying arındırıcı serum ekle</strong><span>+{{ mask.price | money }} · sabah C vitamini, akşam arındırma</span></div>\n  <button type=\"button\" class=\"button button--secondary cp-addon__btn\" data-variant=\"{{ mask.first_available_variant.id }}\">Ekle</button>\n</div>\n<script>\n  document.querySelectorAll('.cp-addon__btn').forEach(function (b) {\n    if (b.dataset.bound) return; b.dataset.bound = 1;\n    b.addEventListener('click', function () {\n      b.disabled = true; b.textContent = 'Eklendi ✓';\n      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: Number(b.dataset.variant), quantity: 1 }) })\n        .then(function () { document.dispatchEvent(new CustomEvent('cart:refresh')); var d = document.querySelector('cart-drawer'); if (d && d.open) { d.open(); } });\n    });\n  });\n</script>\n<style>.cp-addon{display:flex;align-items:center;gap:1.2rem;padding:1.2rem;border:1px solid rgba(var(--color-foreground),.15);border-radius:1.2rem;margin:0 0 1.6rem}.cp-addon img{border-radius:.8rem;object-fit:contain;background:#fff}.cp-addon__txt{display:flex;flex-direction:column;font-size:1.35rem;line-height:1.35;flex:1}.cp-addon__txt span{opacity:.8;font-size:1.2rem}.cp-addon__btn{min-width:7rem;min-height:4rem;padding:0 1.4rem}</style>\n{%- endif -%}"
+            "custom_liquid": "{%- assign mask = all_products['purifying-arindirici-serum-50-ml'] -%}\n{%- if mask != blank and mask.available -%}\n<div class=\"cp-addon\">\n  <img src=\"{{ mask.featured_image | image_url: width: 120 }}\" alt=\"{{ mask.title | escape }}\" width=\"60\" height=\"60\" loading=\"lazy\">\n  <div class=\"cp-addon__txt\"><strong>Yanına Purifying arındırıcı serum ekle</strong><span>+{{ mask.price | money }} · sabah C vitamini, akşam arındırma</span></div>\n  <button type=\"button\" class=\"button button--secondary cp-addon__btn\" data-variant=\"{{ mask.first_available_variant.id }}\">Ekle</button>\n</div>\n<script>\n  document.querySelectorAll('.cp-addon__btn').forEach(function (b) {\n    if (b.dataset.bound) return; b.dataset.bound = 1;\n    b.addEventListener('click', function () {\n      b.disabled = true; b.textContent = 'Eklendi ✓';\n      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: Number(b.dataset.variant), quantity: 1 }) })\n        .then(function () { document.dispatchEvent(new CustomEvent('cart:refresh')); var d = document.querySelector('cart-drawer'); if (d && d.open) { d.open(); } });\n    });\n  });\n</script>\n<style>.cp-addon{display:flex;align-items:center;gap:1.2rem;padding:1.2rem;border:1px solid rgba(var(--color-foreground),.15);border-radius:1.2rem;margin:0 0 1.6rem}.cp-addon img{border-radius:.8rem;object-fit:contain;background:#fff}.cp-addon__txt{display:flex;flex-direction:column;font-size:1.35rem;line-height:1.35;flex:1}.cp-addon__txt span{opacity:.8;font-size:1.2rem}.cp-addon__btn{min-width:7rem;min-height:4rem;padding:0 1.4rem}</style>\n{%- endif -%}"
           }
         },
         "trust": {
@@ -346,7 +346,7 @@
         "mobile_padding_bottom": 16,
         "desktop_padding_top": 36,
         "desktop_padding_bottom": 36,
-        "product": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml"
+        "product": "c-vitamini-aydinlatici-serum-50-ml"
       }
     },
     "benefits": {
@@ -712,7 +712,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Cildime'de orijinal, faturalı cilt bakım serumları satıyoruz. <a href=\"/products/woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml\">C Vitamini Aydınlatıcı Serum</a> solgun ve lekeli görünen cilde ışıltı verir; <a href=\"/products/woo-skin-expert-academy-purifying-arindirici-serum-50-ml\">Purifying Arındırıcı Serum</a> yağlanan, gözenekli görünen cildi arındırır.</p>"
+            "text": "<p>Cildime'de orijinal, faturalı cilt bakım serumları satıyoruz. <a href=\"/products/c-vitamini-aydinlatici-serum-50-ml\">C Vitamini Aydınlatıcı Serum</a> solgun ve lekeli görünen cilde ışıltı verir; <a href=\"/products/purifying-arindirici-serum-50-ml\">Purifying Arındırıcı Serum</a> yağlanan, gözenekli görünen cildi arındırır.</p>"
           }
         },
         "button": {
@@ -771,7 +771,7 @@
         "kicker": "C Vitamini · Arbutin · Niasinamid",
         "heading": "Solgun cilde <em>sabah ışıltısı</em>",
         "text": "<p>Her sabah 3-4 damla; leke görünümünde daha eşit, daha aydınlık bir cilt tonu.</p>",
-        "product": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+        "product": "c-vitamini-aydinlatici-serum-50-ml",
         "button_label": "Hemen sepete ekle"
       }
     },
@@ -797,7 +797,7 @@
         "kicker": "Sabah + Akşam rutini",
         "heading": "İki serum, <em>tam bakım</em>",
         "text": "<p>Sabah C vitamini ile ışıltı, akşam Purifying ile arınma. İkisini birlikte al, kargo bedava.</p>",
-        "product": "woo-skin-expert-academy-purifying-arindirici-serum-50-ml",
+        "product": "purifying-arindirici-serum-50-ml",
         "button_label": "Purifying serumu incele"
       }
     },
@@ -880,7 +880,7 @@
         "subheading": "Resmi ürün görselleri; bilgiler ambalaj ve üretici açıklamasından alınmıştır.",
         "columns": 2,
         "button_label": "Serumu sepete ekle",
-        "button_link": "/products/woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+        "button_link": "/products/c-vitamini-aydinlatici-serum-50-ml",
         "color_scheme": "background-2",
         "padding": 48
       }
@@ -927,7 +927,7 @@
         "heading_size": "h1",
         "text": "<p>Çoğu kişinin denediği alternatiflerle karşılaştırma.</p>",
         "button_label": "Hemen sepete ekle",
-        "link": "shopify://products/woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+        "link": "shopify://products/c-vitamini-aydinlatici-serum-50-ml",
         "number_of_competitors": 2,
         "us_label": "Serum",
         "others_label": "Krem",
@@ -994,7 +994,7 @@
         "subheading": "Ödemeyi ürün eline ulaşınca yaparsın; açılmamış ürünü 14 gün içinde iade edebilirsin.",
         "columns": 2,
         "button_label": "Serumu sepete ekle",
-        "button_link": "/products/woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+        "button_link": "/products/c-vitamini-aydinlatici-serum-50-ml",
         "color_scheme": "background-1",
         "padding": 48
       }
@@ -1008,7 +1008,7 @@
         "show_price": false,
         "price_note": "",
         "button_label_2": "Purifying Serum",
-        "link_2": "/products/woo-skin-expert-academy-purifying-arindirici-serum-50-ml",
+        "link_2": "/products/purifying-arindirici-serum-50-ml",
         "badge": "2 al, kargo bedava",
         "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
         "padding": 56,
@@ -1021,7 +1021,7 @@
         "kicker": "Cildime serumları",
         "heading": "Cildine uygun <em>serumu</em> keşfet",
         "text": "<p>Solgun ve lekeli görünen cilde C vitamini, yağlanan ve gözenekli görünen cilde Purifying. Orijinal, faturalı, kapıda ödemeli.</p>",
-        "product": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+        "product": "c-vitamini-aydinlatici-serum-50-ml",
         "button_label": "C Vitamini Serum"
       }
     },
@@ -1031,11 +1031,11 @@
         "kicker": "30 saniyede seç",
         "heading": "Hangi serum <em>sana uygun?</em>",
         "text": "<p>Cildinin derdini seç, doğru serumu bulalım.</p>",
-        "product_1": "woo-skin-expert-academy-c-vitamini-aydinlatici-serum-50-ml",
+        "product_1": "c-vitamini-aydinlatici-serum-50-ml",
         "question_1": "☀️ Cildin solgun ve lekeli mi görünüyor?",
         "image_1": "cildime-banner-vc.jpg",
         "tags_1": "Işıltı, Leke görünümü, Ton eşitliği, Sabah rutini",
-        "product_2": "woo-skin-expert-academy-purifying-arindirici-serum-50-ml",
+        "product_2": "purifying-arindirici-serum-50-ml",
         "question_2": "🌙 Cildin yağlı ve gözenekli mi görünüyor?",
         "image_2": "cildime-banner-pf.jpg",
         "tags_2": "Mat görünüm, Gözenek, Siyah nokta, Akşam rutini",
