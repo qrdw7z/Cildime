@@ -225,7 +225,8 @@
           "settings": {
             "margin_top": 6,
             "margin_bottom": 6
-          }
+          },
+          "disabled": true
         },
         "trust": {
           "type": "icon_with_text",
@@ -279,9 +280,9 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>⭐ <strong>Ana etken maddeler:</strong> Salicylic Acid + Tea Tree Complex + Pentylene Glycol + Citric Acid</p><p>🧪 <strong>Tam içerik (INCI):</strong> Aqua, Glycerin, Pentylene Glycol, Melaleuca alternifolia Leaf Extract, Pyrus malus Fruit Extract, Citrus aurantium Dulcis Fruit Extract, Citrus limon Fruit Extract, Camellia sinensis Leaf Extract, Glycyrrhiza glabra Root Extract, Saccharum officinarum Extract, Fructose, Urea, Maltose, Sodium PCA, Sodium Lactate, Trehalose, Allantoin, Sodium Hyaluronate, Glucose, Salicylic Acid, Hydroxyethylcellulose, EDTA, Phenoxyethanol, Ethylhexylglycerin, Sodium Chloride, Citric Acid, Sodium Hydroxide.</p><p>🌿 Paraben ve alkol içermez · 🐰 Vegan</p>",
             "margin_top": 0,
-            "margin_bottom": 0
+            "margin_bottom": 0,
+            "content": "<p>⭐ <strong>Ana etken maddeler:</strong> Salicylic Acid + Tea Tree Complex + Pentylene Glycol + Citric Acid</p><p>🧪 <strong>Tam içerik (INCI):</strong> Aqua, Glycerin, Pentylene Glycol, Melaleuca alternifolia Leaf Extract, Pyrus malus Fruit Extract, Citrus aurantium Dulcis Fruit Extract, Citrus limon Fruit Extract, Camellia sinensis Leaf Extract, Glycyrrhiza glabra Root Extract, Saccharum officinarum Extract, Fructose, Urea, Maltose, Sodium PCA, Sodium Lactate, Trehalose, Allantoin, Sodium Hyaluronate, Glucose, Salicylic Acid, Hydroxyethylcellulose, EDTA, Phenoxyethanol, Ethylhexylglycerin, Sodium Chloride, Citric Acid, Sodium Hydroxide.</p><p>🌿 Paraben ve alkol içermez · 🐰 Vegan</p>"
           }
         }
       },
@@ -674,18 +675,29 @@
       "settings": {
         "display_id": false,
         "include_margins": true
-      }
+      },
+      "disabled": true
     },
     "cta1": {
       "type": "cildime-hero",
       "settings": {
-        "image_file": "cildime-banner-pf.jpg",
-        "image_alt": "",
         "image_position": "left",
-        "badge": "",
         "eager": false,
-        "kicker": "Salisilik Asit · Çay Ağacı",
         "as_h1": false,
+        "show_price": true,
+        "price_note": "2 al, kargo bedava",
+        "button_label_2": "",
+        "link_2": "",
+        "badge": "",
+        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
+        "padding": 64,
+        "bg_color": "#DEECD7",
+        "bg_color_2": "#F7F4EE",
+        "image_alt": "",
+        "link": "",
+        "bullets": "T bölgesinde gün boyu daha mat görünüm\nGözenek ve siyah nokta görünümünde azalma\nAlkol içermez, cildi kurutmaz",
+        "image_file": "cildime-banner-pf.jpg",
+        "kicker": "Salisilik Asit · Çay Ağacı",
         "heading": "Parlamayan, <em>arınmış</em> bir cilt",
         "text": "<p>Her akşam 3-4 damla; gözenek ve siyah nokta görünümü azalan, gün boyu daha mat bir cilt.</p>",
         "product": "purifying-arindirici-serum-50-ml",
@@ -695,13 +707,23 @@
     "cta2": {
       "type": "cildime-hero",
       "settings": {
-        "image_file": "cildime-hero-duo.jpg",
-        "image_alt": "",
         "image_position": "right",
-        "badge": "",
         "eager": false,
-        "kicker": "Sabah + Akşam rutini",
         "as_h1": false,
+        "show_price": false,
+        "price_note": "",
+        "button_label_2": "",
+        "link_2": "",
+        "badge": "",
+        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
+        "padding": 64,
+        "bg_color": "#DDE8DF",
+        "bg_color_2": "#F7F4EE",
+        "image_alt": "",
+        "link": "",
+        "bullets": "Sabah: C Vitamini Aydınlatıcı Serum\nAkşam: Purifying Arındırıcı Serum\n2 serum alana ücretsiz kargo",
+        "image_file": "cildime-hero-duo.jpg",
+        "kicker": "Sabah + Akşam rutini",
         "heading": "İki serum, <em>tam bakım</em>",
         "text": "<p>Sabah C vitamini ile ışıltı, akşam Purifying ile arınma. İkisini birlikte al, kargo bedava.</p>",
         "product": "c-vitamini-aydinlatici-serum-50-ml",
@@ -837,19 +859,20 @@
         "link": "shopify://products/purifying-arindirici-serum-50-ml",
         "number_of_competitors": 2,
         "us_label": "Serum",
-        "us_label_size": 14,
         "others_label": "Peeling",
-        "others_label_size": 14,
-        "others_2_label": "Tonik",
-        "others_2_label_size": 14,
-        "others_3_label_size": 14,
         "checkmark_color": "#0F4C3A",
         "checkmark_bg_color": "#0F4C3A",
         "x_color": "#B00020",
         "x_bg_color": "#F3DCDC",
         "highlighted_color_scheme": "background-2",
+        "color_scheme": "background-1",
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "others_2_label": "Tonik",
+        "us_label_size": 14,
+        "others_label_size": 14,
+        "others_2_label_size": 14,
+        "others_3_label_size": 14
       }
     },
     "garanti": {
