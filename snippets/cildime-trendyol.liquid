@@ -1,0 +1,56 @@
+{%- comment -%}
+  Trendyol'daki ürün puanı ve 2 kısa alıntı. Kaynak açıkça belirtilir ve Trendyol yorum sayfasına bağlantı verir.
+  Rakamlar elle güncellenir (son kontrol: 6 Aralık 2026).
+{%- endcomment -%}
+{%- liquid
+  assign ty_url = blank
+  case product.handle
+    when 'purifying-arindirici-serum-50-ml'
+      assign ty_url = 'https://www.trendyol.com/woo-skin-expert-academy/arindirici-ve-gozenek-sikilastirici-serum-50ml-cilt-kusurlarini-azaltma-etkili-akne-karsiti-p-754541166/yorumlar'
+      assign ty_rating = '4,3'
+      assign ty_counts = '33 değerlendirme · 19 yorum'
+      assign q1 = 'Serum cildime çok iyi geldi.'
+      assign q1_by = 'R** K** · 9 Ocak 2024'
+      assign q2 = 'ürün gayet etkili önemli olan düzenli kullanmak.'
+      assign q2_by = 'M** T** · 13 Mayıs 2024'
+    when 'c-vitamini-aydinlatici-serum-50-ml'
+      assign ty_url = 'https://www.trendyol.com/woo-skin-expert-academy/c-vitamini-aydinlatici-ve-renk-ton-esitleyic-serum-50ml-p-754540350/yorumlar'
+      assign ty_rating = '4,7'
+      assign ty_counts = '69 değerlendirme · 39 yorum'
+      assign q1 = 'C vitamini içeriyor olması çok güzel etkili bir ürün çok memnun kaldım'
+      assign q1_by = 'Z** K** · 2 Şubat 2024'
+      assign q2 = 'Hep kullandığım c vit serum, çok memnunum'
+      assign q2_by = 'S** A** · 16 Temmuz 2025'
+  endcase
+-%}
+{%- if ty_url != blank -%}
+  <section class="cildime-ty" aria-label="Trendyol ürün değerlendirmeleri">
+    <h3 class="cildime-ty__title">Trendyol’da bu serum</h3>
+    <p class="cildime-ty__rating">
+      <span aria-hidden="true" class="cildime-ty__star">★</span>
+      <strong>{{ ty_rating }} / 5</strong>
+      <span>{{ ty_counts }}</span>
+    </p>
+    <figure>
+      <blockquote>“{{ q1 }}”</blockquote>
+      <figcaption>{{ q1_by }}</figcaption>
+    </figure>
+    <figure>
+      <blockquote>“{{ q2 }}”</blockquote>
+      <figcaption>{{ q2_by }}</figcaption>
+    </figure>
+    <a href="{{ ty_url | escape }}" target="_blank" rel="noopener noreferrer">Tüm yorumları Trendyol’da oku <span aria-hidden="true">↗</span></a>
+    <p class="cildime-ty__note">Yorumlar Trendyol kullanıcılarına aittir; Cildime müşterisi değildir.</p>
+  </section>
+  <style>
+    .cildime-ty { margin: 16px 0; padding: clamp(16px, 4vw, 24px); background: #f7f4ee; color: #183c31; border: 1px solid #dedfd5; border-radius: 14px; }
+    .cildime-ty .cildime-ty__title { margin: 0 0 6px; color: #0f4c3a; font-size: 20px; line-height: 1.3; }
+    .cildime-ty__rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font-size: 14px; }
+    .cildime-ty__star { color: #946810; }
+    .cildime-ty figure { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #d9ddd4; }
+    .cildime-ty blockquote { margin: 0; padding: 0; border: 0; color: inherit; font-size: 15px; font-style: normal; line-height: 1.5; }
+    .cildime-ty figcaption { margin-top: 4px; color: #52635b; font-size: 12px; }
+    .cildime-ty a { display: inline-block; margin-top: 16px; color: #0f4c3a; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .cildime-ty__note { margin: 8px 0 0; font-size: 11px; color: #52635b; }
+  </style>
+{%- endif -%}

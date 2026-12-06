@@ -284,6 +284,12 @@
             "margin_bottom": 0,
             "content": "<p>⭐ <strong>Ana etken maddeler:</strong> Vitamin C (3-O-Ethyl Ascorbic Acid) + Arbutin + Niacinamide + Panthenol</p><p>🧪 <strong>Tam içerik (INCI):</strong> Aqua, Niacinamide, Panthenol, Glycerin, Arbutin, Pentylene Glycol, 3-O-Ethyl Ascorbic Acid, Litchi chinensis Fruit Extract, Rosa canina Fruit Extract, Psidium guajava Fruit Extract, Ribes nigrum Fruit Extract, Hyaluronic Acid, Hydroxyethylcellulose, EDTA, Phenoxyethanol, Ethylhexylglycerin.</p><p>🌿 Paraben ve alkol içermez · 🐰 Vegan</p>"
           }
+        },
+        "trendyol": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'cildime-trendyol' %}"
+          }
         }
       },
       "block_order": [
@@ -296,6 +302,7 @@
         "buy_buttons",
         "cark_link",
         "trust",
+        "trendyol",
         "proof",
         "e0a0b690-50df-4ca4-acfd-ce2980696cce",
         "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
