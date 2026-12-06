@@ -81,9 +81,3 @@ html:root {
   .product__media-list .product__media-item .media { padding-top: 0 !important; height: 46vh; }
   .product__media-list .product__media-item .media img { object-fit: contain; }
 }
-
-/* Premium sadelik: mobilde yukarı çık butonu gizli (kapıda ödeme ve WhatsApp yeterli), yumuşak kartlar */
-@media screen and (max-width: 749px) {
-  .scroll-to-top, scroll-to-top, #ScrollToTop, .scroll-to-top-btn { display: none !important; }
-}
-.horizontal-ticker__item { letter-spacing: .04rem; }

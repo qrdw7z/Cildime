@@ -17,25 +17,25 @@
         "t0": {
           "type": "text",
           "settings": {
-            "title": "Kapıda ödeme"
+            "title": "🚚 2 serum alana ücretsiz kargo"
           }
         },
         "t1": {
           "type": "text",
           "settings": {
-            "title": "2 serum alana ücretsiz kargo"
+            "title": "💳 Kapıda ödeme imkânı"
           }
         },
         "t2": {
           "type": "text",
           "settings": {
-            "title": "1-2 iş gününde kargoda"
+            "title": "🎁 Çarkı çevir, %10'a varan indirim kazan"
           }
         },
         "t3": {
           "type": "text",
           "settings": {
-            "title": "Faturalı ve orijinal ürün"
+            "title": "📦 1-2 iş gününde kargoda · Orijinal ürün"
           }
         }
       },
@@ -53,11 +53,11 @@
         "mobile_spacing": 60,
         "desktop_spacing": 100,
         "color_scheme": "accent-1",
-        "mobile_text_size": 13,
-        "desktop_text_size": 14,
+        "mobile_text_size": 16,
+        "desktop_text_size": 18,
         "italic_text": false,
         "uppercase_text": false,
-        "bold_text": false,
+        "bold_text": true,
         "mobile_image_height": 26,
         "desktop_image_height": 40,
         "mobile_reviews_width": 300,

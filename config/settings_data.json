@@ -374,7 +374,7 @@
             "type": "discount_field",
             "settings": {
               "bottom_separator": true,
-              "placeholder": "İndirim kodu",
+              "placeholder": "Çark / indirim kodun",
               "btn_label": "UYGULA",
               "error_msg": "Lütfen bir indirim kodu gir!",
               "margin_top": 15,
@@ -566,7 +566,7 @@
       "cildime-wheel": {
         "type": "cildime-wheel",
         "settings": {
-          "enabled": false,
+          "enabled": true,
           "delay_seconds": 20,
           "fab_label": "Çarkı çevir, indirim kazan",
           "heading": "Çarkı çevir, indirimini kap!",
