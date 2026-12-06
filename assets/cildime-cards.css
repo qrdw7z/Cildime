@@ -118,3 +118,9 @@ h1, h2, .h1, .h2, .ch-hero__title, .cc__title, .cv__title { letter-spacing: -0.0
   .header__inline-menu .list-menu--inline { flex-wrap: nowrap; }
   .header__inline-menu .header__menu-item { white-space: nowrap; }
 }
+
+/* Ürün özet maddeleri: satır yüksekliği yazıdan küçüktü, satırlar üst üste biniyordu */
+.emoji-benefits-container p { line-height: 1.45; margin: 0 0 .6rem; }
+.emoji-benefits-container p:last-child { margin-bottom: 0; }
+/* Mobil: yukarı-çık oku satın alma butonlarının üstüne biniyordu; altta yapışkan satın alma çubuğu zaten var */
+@media screen and (max-width: 749px) { .scroll-to-top-btn { display: none !important; } }
