@@ -81,3 +81,19 @@ html:root {
   .product__media-list .product__media-item .media { padding-top: 0 !important; height: 46vh; }
   .product__media-list .product__media-item .media img { object-fit: contain; }
 }
+
+/* === Görünüm cilası (Furkan geri bildirimi): okunaklılık, yumuşak kartlar, mobilde düzenli boşluk === */
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.rte p, .product__description p, .ch-hero__text, .cv__text { line-height: 1.65; }
+h1, h2, .h1, .h2, .ch-hero__title, .cc__title, .cv__title { letter-spacing: -0.015em; }
+.collapsible-content__wrapper, .product__accordion, .cf-trust__list li, .cp-proof { border-radius: 1.4rem; }
+.quantity-break { box-shadow: 0 2px 10px rgba(15, 76, 58, .06); transition: box-shadow .2s ease, transform .2s ease; }
+.quantity-break:hover { box-shadow: 0 8px 22px rgba(15, 76, 58, .12); }
+.icon-with-text__item .material-symbols-outlined, .cf-trust__list .material-symbols-outlined { transition: transform .2s ease; }
+/* Sabit butonlar çakışmasın: yukarı çık butonu WhatsApp'ın üstünde */
+.scroll-to-top-btn { bottom: 15rem !important; }
+@media screen and (max-width: 749px) {
+  .scroll-to-top-btn { bottom: 16rem !important; right: 1.2rem !important; }
+  main .shopify-section > div[class*="section-template"][class*="-padding"] { padding-top: 28px !important; padding-bottom: 28px !important; }
+  .ch-hero, .cv, .cc { padding-top: 32px !important; padding-bottom: 32px !important; }
+}

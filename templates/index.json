@@ -1045,11 +1045,82 @@
         "color_scheme": "background-1",
         "padding": 56
       }
+    },
+    "guven_bandi": {
+      "type": "cildime-proof",
+      "blocks": {
+        "g0": {
+          "type": "fact",
+          "settings": {
+            "icon": "verified",
+            "title": "Faturalı ve orijinal",
+            "text": "Her ürün barkodlu, faturalı ve kapalı ambalajında gönderilir."
+          }
+        },
+        "g1": {
+          "type": "fact",
+          "settings": {
+            "icon": "payments",
+            "title": "Kapıda ödeme",
+            "text": "Ödemeyi ürün eline ulaşınca yaparsın; kart bilgisi istemiyoruz."
+          }
+        },
+        "g2": {
+          "type": "fact",
+          "settings": {
+            "icon": "local_shipping",
+            "title": "1-2 iş gününde kargoda",
+            "text": "Takip numaran SMS veya e-posta ile gelir."
+          }
+        },
+        "g3": {
+          "type": "fact",
+          "settings": {
+            "icon": "undo",
+            "title": "14 gün iade",
+            "text": "Ambalajı açılmamış ürünü 14 gün içinde iade edebilirsin."
+          }
+        },
+        "g4": {
+          "type": "fact",
+          "settings": {
+            "icon": "support_agent",
+            "title": "Gerçek destek",
+            "text": "Sorun olursa WhatsApp'tan ya da telefonla bize ulaşırsın."
+          }
+        },
+        "g5": {
+          "type": "fact",
+          "settings": {
+            "icon": "storefront",
+            "title": "Türkiye'den gönderim",
+            "text": "Tokat'tan, kendi mağazamızdan paketleyip gönderiyoruz."
+          }
+        }
+      },
+      "block_order": [
+        "g0",
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5"
+      ],
+      "settings": {
+        "heading": "Neden Cildime'ye güvenebilirsin?",
+        "subheading": "Az ürün, çok özen: sattığımız her serumun arkasındayız.",
+        "columns": 3,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "background-2",
+        "padding": 48
+      }
     }
   },
   "order": [
     "hero",
     "chooser",
+    "guven_bandi",
     "cfca4268-6358-426c-98ab-d292aeef11e5",
     "urun",
     "kanit",
