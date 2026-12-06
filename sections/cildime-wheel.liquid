@@ -103,7 +103,11 @@
   root.querySelectorAll('[data-cw-close]').forEach(function (b) { b.addEventListener('click', close); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
   var delay = parseInt(root.dataset.delay, 10);
-  if (delay > 0 && !(saved && saved.seen) && !/\/(cart|checkout)/.test(location.pathname)) setTimeout(open, delay * 1000);
+  // Ürün sayfasında okurken bölmemek için daha geç; sepetinde ürün olan (zaten alışveriş yapan) ziyaretçiye hiç açılmaz.
+  if (/\/products\//.test(location.pathname)) delay = Math.max(delay, 45);
+  if (delay > 0 && !(saved && saved.seen) && !/\/(cart|checkout)/.test(location.pathname)) setTimeout(function () {
+    fetch('/cart.js').then(function (r) { return r.json(); }).then(function (c) { if (!c.item_count) open(); }).catch(open);
+  }, delay * 1000);
 
   root.querySelector('[data-cw-copy]').addEventListener('click', function () {
     var c = root.querySelector('[data-cw-code]').textContent;

@@ -111,3 +111,6 @@ h1, h2, .h1, .h2, .ch-hero__title, .cc__title, .cv__title { letter-spacing: -0.0
   .product .price-item { font-size: 2.2rem; }
   .button, .product-form__submit { min-height: 5.2rem; }
 }
+
+/* Logo dosyasının açık gri zemini krem başlıkta kutu gibi görünmesin */
+.header__heading-logo { mix-blend-mode: darken; }
