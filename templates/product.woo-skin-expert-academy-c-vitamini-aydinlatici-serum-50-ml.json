@@ -987,11 +987,103 @@
         "color_scheme": "background-1",
         "padding": 56
       }
+    },
+    "guven_bandi": {
+      "type": "cildime-proof",
+      "blocks": {
+        "g0": {
+          "type": "fact",
+          "settings": {
+            "icon": "verified",
+            "title": "Faturalı ve orijinal",
+            "text": "Her ürün barkodlu, faturalı ve kapalı ambalajında gönderilir."
+          }
+        },
+        "g1": {
+          "type": "fact",
+          "settings": {
+            "icon": "payments",
+            "title": "Kapıda ödeme",
+            "text": "Ödemeyi ürün eline ulaşınca yaparsın; kart bilgisi istemiyoruz."
+          }
+        },
+        "g2": {
+          "type": "fact",
+          "settings": {
+            "icon": "local_shipping",
+            "title": "1-2 iş gününde kargoda",
+            "text": "Takip numaran SMS veya e-posta ile gelir."
+          }
+        },
+        "g3": {
+          "type": "fact",
+          "settings": {
+            "icon": "undo",
+            "title": "14 gün iade",
+            "text": "Ambalajı açılmamış ürünü 14 gün içinde iade edebilirsin."
+          }
+        },
+        "g4": {
+          "type": "fact",
+          "settings": {
+            "icon": "support_agent",
+            "title": "Gerçek destek",
+            "text": "Sorun olursa WhatsApp'tan ya da telefonla bize ulaşırsın."
+          }
+        },
+        "g5": {
+          "type": "fact",
+          "settings": {
+            "icon": "storefront",
+            "title": "Türkiye'den gönderim",
+            "text": "Tokat'tan, kendi mağazamızdan paketleyip gönderiyoruz."
+          }
+        }
+      },
+      "block_order": [
+        "g0",
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5"
+      ],
+      "settings": {
+        "heading": "Neden Cildime'ye güvenebilirsin?",
+        "subheading": "Az ürün, çok özen: sattığımız her serumun arkasındayız.",
+        "columns": 3,
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "background-2",
+        "padding": 48
+      }
+    },
+    "chooser": {
+      "type": "cildime-chooser",
+      "settings": {
+        "kicker": "Rutinini tamamla",
+        "heading": "İkisi birlikte <em>daha etkili</em>",
+        "text": "<p>Sabah C vitamini, akşam Purifying. İki serumu birlikte al, kargo bedava.</p>",
+        "product_1": "c-vitamini-aydinlatici-serum-50-ml",
+        "question_1": "☀️ Cildin solgun ve lekeli mi görünüyor?",
+        "image_1": "cildime-banner-vc.jpg",
+        "tags_1": "Işıltı, Leke görünümü, Ton eşitliği, Sabah rutini",
+        "product_2": "purifying-arindirici-serum-50-ml",
+        "question_2": "🌙 Cildin yağlı ve gözenekli mi görünüyor?",
+        "image_2": "cildime-banner-pf.jpg",
+        "tags_2": "Mat görünüm, Gözenek, Siyah nokta, Akşam rutini",
+        "duo_heading": "İkisi de mi? Sabah + akşam rutini",
+        "duo_text": "İki serumu birlikte al, kargo bedava",
+        "duo_label": "İkisini sepete ekle",
+        "color_scheme": "background-1",
+        "padding": 56
+      }
     }
   },
   "order": [
     "main",
     "video",
+    "guven_bandi",
     "kanit",
     "benefits",
     "karsilastirma",
@@ -1002,6 +1094,7 @@
     "faq",
     "garanti",
     "cta2",
+    "chooser",
     "related-products"
   ]
 }
