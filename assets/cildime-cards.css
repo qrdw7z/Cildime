@@ -114,3 +114,4 @@ h1, h2, .h1, .h2, .ch-hero__title, .cc__title, .cv__title { letter-spacing: -0.0
 
 /* Logo dosyasının açık gri zemini krem başlıkta kutu gibi görünmesin */
 .header__heading-logo { mix-blend-mode: darken; }
+
