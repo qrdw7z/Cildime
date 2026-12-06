@@ -32,6 +32,51 @@
 </script>
 
 {%- comment -%}
+  Ürün sayfası COD butonu: Releasit'in "yalnızca bu ürün" modu boş sepette ürün fiyatını 0 hesaplıyor
+  (form "KAPIDA ÖDE 100 TL" gösteriyordu). Sepet modu doğru çalıştığı için butona basınca seçili varyant
+  sepete eklenir ve form sepet sayfasında açılır.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (/\/products\//.test(location.pathname)) {
+      window.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('button[id="rsi_buy_now_button"]');
+        if (!b) return;
+        var idInput = document.querySelector('form[action*="/cart/add"] [name="id"]');
+        if (!idInput || !idInput.value) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (b.dataset.cdBusy) return;
+        b.dataset.cdBusy = '1';
+        b.style.opacity = '.7';
+        var q = document.querySelector('form[action*="/cart/add"] [name="quantity"]');
+        var vid = Number(idInput.value);
+        fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
+          var inCart = cart.items.some(function (i) { return i.variant_id === vid; });
+          return inCart ? { ok: true } : fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: [{ id: vid, quantity: Math.max(1, parseInt(q && q.value, 10) || 1) }] })
+          });
+        }).then(function (r) {
+          if (!r.ok) throw new Error();
+          location.href = '{{ routes.cart_url }}?cod=1';
+        }).catch(function () { delete b.dataset.cdBusy; b.style.opacity = ''; });
+      }, true);
+    }
+    if (/\/cart\/?$/.test(location.pathname) && /[?&]cod=1/.test(location.search)) {
+      history.replaceState(null, '', location.pathname);
+      var tries = 0;
+      (function openForm() {
+        var b = document.querySelector('button[id="rsi_buy_now_button"]');
+        if (b) { b.click(); return; }
+        if (++tries < 40) setTimeout(openForm, 200);
+      })();
+    }
+  })();
+</script>
+
+{%- comment -%}
   Mobil sipariş formu (Releasit) klavye düzeltmesi: iOS'ta klavye açılınca sabit form ekranı küçülmüyor,
   yazılan alan klavyenin altında kalıyor ve arkadaki sayfa kayıyordu. Form görünür alana (visualViewport)
   sığdırılır, odaklanan alan ortaya kaydırılır, arka sayfa ve sabit butonlar kilitlenir.
