@@ -2901,7 +2901,7 @@
         "type": "text",
         "id": "ucretsiz_kargo_limiti",
         "label": "Ücretsiz kargo limiti",
-        "default": "500 TL"
+        "default": "300 TL"
       },
       {
         "type": "text",

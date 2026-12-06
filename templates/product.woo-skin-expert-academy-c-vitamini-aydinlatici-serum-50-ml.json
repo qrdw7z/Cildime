@@ -55,23 +55,23 @@
             "breaks_border_radius": 10,
             "breaks_border_width": 2,
             "breaks_color_scheme": "accent-1",
-            "breaks_badges": "2 al kargo bedava, En çok tercih edilen, En avantajlı",
+            "breaks_badges": "En çok tercih edilen, Kür paketi",
             "breaks_badge_style": "1",
             "breaks_badge_color": "accent-1",
             "breaks_displayed_images": "custom",
-            "breaks_custom_images": "//mg1yr1-rg.myshopify.com/cdn/shop/t/2/assets/cildime-bundle-vc-1.jpg,//mg1yr1-rg.myshopify.com/cdn/shop/t/2/assets/cildime-bundle-vc-2.jpg,//mg1yr1-rg.myshopify.com/cdn/shop/t/2/assets/cildime-bundle-vc-3.jpg",
+            "breaks_custom_images": "//mg1yr1-rg.myshopify.com/cdn/shop/t/2/assets/cildime-bundle-vc-2.jpg,//mg1yr1-rg.myshopify.com/cdn/shop/t/2/assets/cildime-bundle-vc-3.jpg",
             "breaks_image_width": 70,
             "breaks_space_images": true,
             "breaks_vertical_images_position": "top",
             "breaks_vertical_prices_layout": "vertical",
-            "breaks_labels": "1 Serum, 2 Serum, 3 Serum (Kür)",
-            "breaks_benefits": "[empty], Ücretsiz Kargo, Ücretsiz Kargo",
+            "breaks_labels": "2 Serum, 3 Serum (Kür)",
+            "breaks_benefits": "Ücretsiz Kargo, Ücretsiz Kargo",
             "breaks_benefit_position": "top",
             "breaks_benefit_style": "outlined",
             "breaks_benefit_color": "accent-1",
-            "breaks_captions": "Deneme için ideal, 109 TL kazanç · %17 tasarruf, 238 TL kazanç · %24 tasarruf",
-            "breaks_price_texts": "[price], [price], [price]",
-            "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
+            "breaks_captions": "2 şişe · aylarca kullanım, Kür paketi · düzenli kullanım için",
+            "breaks_price_texts": "[price], [price]",
+            "breaks_compare_price_texts": "[compare_price], [compare_price]",
             "margin_top": 15,
             "margin_bottom": 15
           }
@@ -215,7 +215,7 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 500 TL üzeri siparişlerde (2'li ve 3'lü setlerde) kargo ücretsiz.</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
+            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 300 TL üzeri siparişlerde (2'li ve 3'lü setlerde) kargo ücretsiz.</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
             "margin_top": 0,
             "margin_bottom": 24
           }
@@ -689,7 +689,7 @@
         "button_label_2": "",
         "link_2": "",
         "badge": "",
-        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · Kapıda ödeme · 300 TL üzeri ücretsiz kargo · 14 gün iade",
         "padding": 64,
         "bg_color": "#F8E7D4",
         "bg_color_2": "#FAF4EC",
@@ -715,7 +715,7 @@
         "button_label_2": "",
         "link_2": "",
         "badge": "",
-        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · Kapıda ödeme · 300 TL üzeri ücretsiz kargo · 14 gün iade",
         "padding": 64,
         "bg_color": "#DDE8DF",
         "bg_color_2": "#F7F4EE",
@@ -906,7 +906,7 @@
           "type": "fact",
           "settings": {
             "icon": "local_shipping",
-            "title": "500 TL üzeri ücretsiz kargo",
+            "title": "300 TL üzeri ücretsiz kargo",
             "text": "1-2 iş günü içinde kargoda"
           }
         }

@@ -46,7 +46,7 @@
             "heading": "Kargo ücreti ne kadar?",
             "icon": "help",
             "filled_icon": false,
-            "row_content": "<p>Kargo ücreti 100 TL'dir; 500 TL ve üzeri siparişlerde (örneğin 2'li ve 3'lü setlerde) kargo ücretsizdir. Diğer siparişlerde kargo ücreti ödeme adımında gösterilir.</p>",
+            "row_content": "<p>Kargo ücreti 100 TL'dir; 300 TL ve üzeri siparişlerde (örneğin 2'li ve 3'lü setlerde) kargo ücretsizdir. Diğer siparişlerde kargo ücreti ödeme adımında gösterilir.</p>",
             "page": ""
           }
         },
