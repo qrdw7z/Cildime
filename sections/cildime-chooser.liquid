@@ -53,13 +53,27 @@
       {%- endfor -%}
     </div>
     {%- if p1 != blank and p2 != blank and s.duo_label != blank -%}
-      {%- assign duo_total = p1.price | plus: p2.price -%}
+      {%- liquid
+        assign set = s.duo_product
+        if set != blank and set.available
+          assign duo_total = set.price
+          assign v1 = set.selected_or_first_available_variant.id
+          assign v2 = ''
+        else
+          assign duo_total = p1.price | plus: p2.price
+          assign v1 = p1.selected_or_first_available_variant.id
+          assign v2 = p2.selected_or_first_available_variant.id
+        endif
+      -%}
       <div class="cc__duo">
         <div class="cc__duo-text">
           <strong>{{ s.duo_heading }}</strong>
-          <span>{{ s.duo_text }} · Toplam {{ duo_total | money }}</span>
+          <span>{{ s.duo_text }} · {{ duo_total | money_without_trailing_zeros }}</span>
+          {%- if s.duo_product_2 != blank and s.duo_product_2.available -%}
+            <a class="cc__duo-more" href="{{ s.duo_product_2.url }}">veya {{ s.duo_product_2.title }} · {{ s.duo_product_2.price | money_without_trailing_zeros }} →</a>
+          {%- endif -%}
         </div>
-        <button type="button" class="button button--primary cc__duo-btn" data-v1="{{ p1.selected_or_first_available_variant.id }}" data-v2="{{ p2.selected_or_first_available_variant.id }}">
+        <button type="button" class="button button--primary cc__duo-btn" data-v1="{{ v1 }}" data-v2="{{ v2 }}">
           <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>{{ s.duo_label }}
         </button>
       </div>
@@ -73,7 +87,7 @@
     b.addEventListener('click', function () {
       var label = b.innerHTML; b.disabled = true; b.textContent = 'Sepete ekleniyor…';
       fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: [{ id: Number(b.dataset.v1), quantity: 1 }, { id: Number(b.dataset.v2), quantity: 1 }] }) })
+        body: JSON.stringify({ items: [b.dataset.v1, b.dataset.v2].filter(Boolean).map(function (id) { return { id: Number(id), quantity: 1 }; }) }) })
         .then(function (r) { if (!r.ok) throw new Error(); window.location.href = '{{ routes.cart_url }}'; })
         .catch(function () { b.disabled = false; b.innerHTML = label; });
     });
@@ -109,6 +123,7 @@
   .cc__duo-text { display: flex; flex-direction: column; gap: .3rem; }
   .cc__duo-text strong { font-size: 1.9rem; }
   .cc__duo-text span { font-size: 1.4rem; opacity: .85; }
+  .cc__duo-more { font-size: 1.35rem; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: .3rem; margin-top: .3rem; }
   .cc__duo-btn { background: #fff !important; color: #0F4C3A !important; min-height: 5.2rem; padding: 0 2.8rem; font-size: 1.6rem; display: inline-flex; align-items: center; gap: .8rem; --color-button: 255, 255, 255; --color-button-text: 15, 76, 58; }
   @media screen and (max-width: 749px) {
     #shopify-section-{{ section.id }} .cc { padding: {{ s.padding | times: 0.6 | round }}px 0; }
@@ -142,6 +157,8 @@
     { "type": "text", "id": "duo_heading", "label": "İkili başlık", "default": "İkisi de mi? Sabah + akşam rutini" },
     { "type": "text", "id": "duo_text", "label": "İkili metin", "default": "İki serumu birlikte al, kargo bedava" },
     { "type": "text", "id": "duo_label", "label": "İkili buton", "default": "İkisini sepete ekle" },
+    { "type": "product", "id": "duo_product", "label": "İkili set ürünü (boşsa iki ürün ayrı eklenir)" },
+    { "type": "product", "id": "duo_product_2", "label": "Daha büyük set (bağlantı)" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması", "default": "background-1" },
     { "type": "range", "id": "padding", "label": "Dikey boşluk", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
   ],

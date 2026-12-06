@@ -55,7 +55,7 @@
             "breaks_border_radius": 10,
             "breaks_border_width": 2,
             "breaks_color_scheme": "accent-1",
-            "breaks_badges": "En çok tercih edilen, Kür paketi",
+            "breaks_badges": "En çok tercih edilen, En avantajlı",
             "breaks_badge_style": "1",
             "breaks_badge_color": "accent-1",
             "breaks_displayed_images": "custom",
@@ -69,9 +69,9 @@
             "breaks_benefit_position": "top",
             "breaks_benefit_style": "outlined",
             "breaks_benefit_color": "accent-1",
-            "breaks_captions": "2 şişe · aylarca kullanım, Kür paketi · düzenli kullanım için",
+            "breaks_captions": "Şişe başı ~165 TL, Şişe başı ~150 TL · en avantajlı",
             "breaks_price_texts": "[price], [price]",
-            "breaks_compare_price_texts": "[compare_price], [compare_price]",
+            "breaks_compare_price_texts": "[empty], [empty]",
             "margin_top": 15,
             "margin_bottom": 15
           }
@@ -284,6 +284,12 @@
             "margin_bottom": 0,
             "content": "<p>⭐ <strong>Ana etken maddeler:</strong> Salicylic Acid + Tea Tree Complex + Pentylene Glycol + Citric Acid</p><p>🧪 <strong>Tam içerik (INCI):</strong> Aqua, Glycerin, Pentylene Glycol, Melaleuca alternifolia Leaf Extract, Pyrus malus Fruit Extract, Citrus aurantium Dulcis Fruit Extract, Citrus limon Fruit Extract, Camellia sinensis Leaf Extract, Glycyrrhiza glabra Root Extract, Saccharum officinarum Extract, Fructose, Urea, Maltose, Sodium PCA, Sodium Lactate, Trehalose, Allantoin, Sodium Hyaluronate, Glucose, Salicylic Acid, Hydroxyethylcellulose, EDTA, Phenoxyethanol, Ethylhexylglycerin, Sodium Chloride, Citric Acid, Sodium Hydroxide.</p><p>🌿 Paraben ve alkol içermez · 🐰 Vegan</p>"
           }
+        },
+        "set_card": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- assign s = all_products['sabah-aksam-serum-ikilisi'] -%}\n{%- if s != blank and s.available -%}\n<a class=\"cp-set\" href=\"{{ s.url }}\">\n  <img src=\"{{ s.featured_image | image_url: width: 160 }}\" alt=\"{{ s.title | escape }}\" width=\"64\" height=\"64\" loading=\"lazy\">\n  <span class=\"cp-set__t\"><small>İKİ SERUMU BİRLİKTE AL</small><strong>{{ s.title }} · {{ s.price | money_without_trailing_zeros }}</strong><em>1 C Vitamini + 1 Purifying · şişe başı ~175 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin:0 0 1.6rem;border:1px solid rgba(var(--color-button),.35);border-radius:1.4rem;background:rgba(var(--color-button),.05);text-decoration:none;color:rgb(var(--color-foreground))}.cp-set img{width:6.4rem;height:6.4rem;object-fit:cover;border-radius:1rem;flex-shrink:0}.cp-set__t{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:0;line-height:1.35}.cp-set__t small{font-size:1.15rem;font-weight:700;color:rgb(var(--color-button));letter-spacing:.03rem}.cp-set__t strong{font-size:1.45rem}.cp-set__t em{font-style:normal;font-size:1.25rem;opacity:.75}.cp-set__b{flex-shrink:0;font-weight:700;font-size:1.35rem;padding:.8rem 1.4rem;border-radius:99rem;border:2px solid rgb(var(--color-button));color:rgb(var(--color-button))}</style>"
+          }
         }
       },
       "block_order": [
@@ -294,6 +300,7 @@
         "pitch",
         "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
         "buy_buttons",
+        "set_card",
         "cark_link",
         "trust",
         "proof",
@@ -710,8 +717,8 @@
         "image_position": "right",
         "eager": false,
         "as_h1": false,
-        "show_price": false,
-        "price_note": "",
+        "show_price": true,
+        "price_note": "Şişe başı ~175 TL",
         "button_label_2": "",
         "link_2": "",
         "badge": "",
@@ -726,8 +733,8 @@
         "kicker": "Sabah + Akşam rutini",
         "heading": "İki serum, <em>tam bakım</em>",
         "text": "<p>Sabah C vitamini ile ışıltı, akşam Purifying ile arınma. İkisini birlikte al, kargo bedava.</p>",
-        "product": "c-vitamini-aydinlatici-serum-50-ml",
-        "button_label": "C vitamini serumu incele"
+        "product": "sabah-aksam-serum-ikilisi",
+        "button_label": "Sabah–Akşam İkilisi'ni incele"
       }
     },
     "kanit": {
@@ -1072,11 +1079,13 @@
         "question_2": "🌙 Cildin yağlı ve gözenekli mi görünüyor?",
         "image_2": "cildime-banner-pf.jpg",
         "tags_2": "Mat görünüm, Gözenek, Siyah nokta, Akşam rutini",
-        "duo_heading": "İkisi de mi? Sabah + akşam rutini",
-        "duo_text": "İki serumu birlikte al, kargo bedava",
-        "duo_label": "İkisini sepete ekle",
+        "duo_heading": "İkisi de mi? Sabah–Akşam İkilisi",
+        "duo_text": "1 C Vitamini + 1 Purifying, kargo bedava",
+        "duo_label": "İkiliyi sepete ekle",
         "color_scheme": "background-1",
-        "padding": 56
+        "padding": 56,
+        "duo_product": "sabah-aksam-serum-ikilisi",
+        "duo_product_2": "4lu-tam-bakim-seti"
       }
     }
   },
@@ -1098,4 +1107,3 @@
     "related-products"
   ]
 }
-
