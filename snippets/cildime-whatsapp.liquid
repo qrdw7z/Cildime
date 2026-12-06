@@ -17,6 +17,8 @@
   <style>
     .cwa{position:fixed;right:1.6rem;bottom:8.4rem;z-index:40;display:flex;align-items:center;gap:.6rem;background:#25D366;color:#fff;text-decoration:none;border-radius:99rem;padding:1rem 1.6rem 1rem 1.2rem;box-shadow:0 6px 18px rgba(0,0,0,.2);font-weight:700;font-size:1.4rem;transition:transform .2s ease}
     .cwa:hover{transform:translateY(-2px)}
+    .cwa.cwa--off{opacity:0;pointer-events:none;transform:scale(.8)}
+    .cwa{transition:transform .2s ease,opacity .2s ease}
     @media screen and (max-width:1399px){
       .cwa{right:1.2rem;padding:1rem}
       .cwa__t{display:none}
@@ -25,4 +27,19 @@
       .cwa{bottom:9.6rem}
     }
   </style>
+  {%- if request.page_type == 'product' -%}
+    <script>
+      /* Satın alma butonları ekrandayken WhatsApp butonu onların üstüne binmesin */
+      (function () {
+        var b = document.querySelector('.cwa'); if (!b || !('IntersectionObserver' in window)) return;
+        var seen = new Set();
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+          b.classList.toggle('cwa--off', seen.size > 0);
+        });
+        function watch() { document.querySelectorAll('.product-form__buttons, #cart-wrapper').forEach(function (el) { io.observe(el); }); }
+        watch(); window.addEventListener('load', watch);
+      })();
+    </script>
+  {%- endif -%}
 {%- endif -%}

@@ -124,3 +124,4 @@ h1, h2, .h1, .h2, .ch-hero__title, .cc__title, .cv__title { letter-spacing: -0.0
 .emoji-benefits-container p:last-child { margin-bottom: 0; }
 /* Mobil: yukarı-çık oku satın alma butonlarının üstüne biniyordu; altta yapışkan satın alma çubuğu zaten var */
 @media screen and (max-width: 749px) { .scroll-to-top-btn { display: none !important; } }
+.quantity-break__caption { line-height: 1.35 !important; }
