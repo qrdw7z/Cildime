@@ -66,11 +66,13 @@
     }
     if (/\/cart\/?$/.test(location.pathname) && /[?&]cod=1/.test(location.search)) {
       history.replaceState(null, '', location.pathname);
+      // Buton görünse bile Releasit dinleyicisini biraz sonra bağlıyor: form açılana kadar birkaç kez dene
       var tries = 0;
       (function openForm() {
+        if (document.querySelector('#rsi_form_wrapper[open]')) return;
         var b = document.querySelector('button[id="rsi_buy_now_button"]');
-        if (b) { b.click(); return; }
-        if (++tries < 40) setTimeout(openForm, 200);
+        if (b && tries > 3) b.click();
+        if (++tries < 25) setTimeout(openForm, 600);
       })();
     }
   })();
