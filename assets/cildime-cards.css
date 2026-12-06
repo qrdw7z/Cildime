@@ -97,3 +97,17 @@ h1, h2, .h1, .h2, .ch-hero__title, .cc__title, .cv__title { letter-spacing: -0.0
   main .shopify-section > div[class*="section-template"][class*="-padding"] { padding-top: 28px !important; padding-bottom: 28px !important; }
   .ch-hero, .cv, .cc { padding-top: 32px !important; padding-bottom: 32px !important; }
 }
+
+/* === Görsel cila 2: butonlar, başlıklar, fiyat, görseller === */
+.button, .shopify-payment-button__button, .cart__checkout-button { border-radius: 1.2rem !important; letter-spacing: .03rem; }
+.button--primary, .product-form__submit { transition: transform .15s ease, box-shadow .2s ease; }
+.button--primary:hover, .product-form__submit:hover { transform: translateY(-1px); }
+.product__media img, .card__media img, .ch-hero__media img, .cv__frame, .cc__img img { border-radius: 1.6rem; }
+.product .price-item--sale, .product .price-item--regular:only-child { font-weight: 800; letter-spacing: -.01em; }
+.title-wrapper-with-link, .title-wrapper, .collapsible-content__header { margin-bottom: 2.4rem; }
+.badge, .price__badge-sale { border-radius: 99rem !important; padding: .35rem 1rem !important; }
+@media screen and (max-width: 749px) {
+  .product__title h1, .product__title h2 { font-size: 2.6rem !important; line-height: 1.15; }
+  .product .price-item { font-size: 2.2rem; }
+  .button, .product-form__submit { min-height: 5.2rem; }
+}
