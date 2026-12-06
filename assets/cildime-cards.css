@@ -111,3 +111,10 @@ h1, h2, .h1, .h2, .ch-hero__title, .cc__title, .cv__title { letter-spacing: -0.0
   .product .price-item { font-size: 2.2rem; }
   .button, .product-form__submit { min-height: 5.2rem; }
 }
+
+/* PC: ürün başlığı daha dengeli (3 satıra taşmasın) */
+@media screen and (min-width: 990px) {
+  .product__title h1, .product__title h2 { font-size: clamp(2.8rem, 2.3vw, 3.4rem) !important; line-height: 1.18; }
+  .header__inline-menu .list-menu--inline { flex-wrap: nowrap; }
+  .header__inline-menu .header__menu-item { white-space: nowrap; }
+}
