@@ -150,7 +150,7 @@
             "breaks_border_radius": 10,
             "breaks_border_width": 2,
             "breaks_color_scheme": "accent-1",
-            "breaks_badges": "2 al kargo bedava, En çok tercih edilen, En avantajlı",
+            "breaks_badges": "[empty], En çok tercih edilen, En avantajlı",
             "breaks_badge_style": "1",
             "breaks_badge_color": "accent-1",
             "breaks_displayed_images": "custom",
@@ -194,13 +194,15 @@
           "type": "custom_liquid",
           "settings": {
             "custom_liquid": "<a href=\"#\" data-cw-trigger class=\"cp-cark\">🎁 Önce çarkı çevir, %10'a varan indirim kazan →</a>\n<style>.cp-cark{display:block;text-align:center;font-weight:700;font-size:1.5rem;padding:1.1rem;border:2px dashed rgb(var(--color-button));border-radius:1rem;color:rgb(var(--color-button));text-decoration:none;margin:-.8rem 0 1.6rem}</style>"
-          }
+          },
+          "disabled": true
         },
         "maske_ekle": {
           "type": "custom_liquid",
           "settings": {
             "custom_liquid": "{%- assign mask = all_products['purifying-arindirici-serum-50-ml'] -%}\n{%- if mask != blank and mask.available -%}\n<div class=\"cp-addon\">\n  <img src=\"{{ mask.featured_image | image_url: width: 120 }}\" alt=\"{{ mask.title | escape }}\" width=\"60\" height=\"60\" loading=\"lazy\">\n  <div class=\"cp-addon__txt\"><strong>Yanına Purifying arındırıcı serum ekle</strong><span>+{{ mask.price | money }} · sabah C vitamini, akşam arındırma</span></div>\n  <button type=\"button\" class=\"button button--secondary cp-addon__btn\" data-variant=\"{{ mask.first_available_variant.id }}\">Ekle</button>\n</div>\n<script>\n  document.querySelectorAll('.cp-addon__btn').forEach(function (b) {\n    if (b.dataset.bound) return; b.dataset.bound = 1;\n    b.addEventListener('click', function () {\n      b.disabled = true; b.textContent = 'Eklendi ✓';\n      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: Number(b.dataset.variant), quantity: 1 }) })\n        .then(function () { document.dispatchEvent(new CustomEvent('cart:refresh')); var d = document.querySelector('cart-drawer'); if (d && d.open) { d.open(); } });\n    });\n  });\n</script>\n<style>.cp-addon{display:flex;align-items:center;gap:1.2rem;padding:1.2rem;border:1px solid rgba(var(--color-foreground),.15);border-radius:1.2rem;margin:0 0 1.6rem}.cp-addon img{border-radius:.8rem;object-fit:contain;background:#fff}.cp-addon__txt{display:flex;flex-direction:column;font-size:1.35rem;line-height:1.35;flex:1}.cp-addon__txt span{opacity:.8;font-size:1.2rem}.cp-addon__btn{min-width:7rem;min-height:4rem;padding:0 1.4rem}</style>\n{%- endif -%}"
-          }
+          },
+          "disabled": true
         },
         "trust": {
           "type": "icon_with_text",
@@ -230,7 +232,8 @@
           "type": "custom_liquid",
           "settings": {
             "custom_liquid": "{%- liquid\n  assign product = section.settings.product | default: product\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '300'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal ürün</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
-          }
+          },
+          "disabled": true
         },
         "e0a0b690-50df-4ca4-acfd-ce2980696cce": {
           "type": "shipping_checkpoints",
@@ -483,7 +486,8 @@
         "custom_colors_background": "#EFE6D8",
         "custom_gradient_background": "",
         "custom_colors_text": "#2E2A22"
-      }
+      },
+      "disabled": true
     },
     "tips": {
       "type": "icon-bar",
@@ -539,7 +543,8 @@
         "slider_mobile": true,
         "padding_top": 40,
         "padding_bottom": 40
-      }
+      },
+      "disabled": true
     },
     "faq": {
       "type": "collapsible-content",
@@ -697,7 +702,8 @@
         "custom_cards_colors_background": "#f3f3f3",
         "custom_cards_gradient_background": "",
         "custom_cards_colors_text": "#2e2a39"
-      }
+      },
+      "disabled": true
     },
     "marka": {
       "type": "rich-text",
@@ -774,7 +780,8 @@
         "text": "<p>Her sabah 3-4 damla; leke görünümünde daha eşit, daha aydınlık bir cilt tonu.</p>",
         "product": "c-vitamini-aydinlatici-serum-50-ml",
         "button_label": "Hemen sepete ekle"
-      }
+      },
+      "disabled": true
     },
     "cta2": {
       "type": "cildime-hero",
@@ -800,7 +807,8 @@
         "text": "<p>Sabah C vitamini ile ışıltı, akşam Purifying ile arınma. İkisini birlikte al, kargo bedava.</p>",
         "product": "purifying-arindirici-serum-50-ml",
         "button_label": "Purifying serumu incele"
-      }
+      },
+      "disabled": true
     },
     "kanit": {
       "type": "cildime-proof",
@@ -884,7 +892,8 @@
         "button_link": "/products/c-vitamini-aydinlatici-serum-50-ml",
         "color_scheme": "background-2",
         "padding": 48
-      }
+      },
+      "disabled": true
     },
     "karsilastirma": {
       "type": "comparison-table",
@@ -945,7 +954,8 @@
         "highlighted_color_scheme": "background-2",
         "padding_top": 40,
         "padding_bottom": 40
-      }
+      },
+      "disabled": true
     },
     "garanti": {
       "type": "cildime-proof",

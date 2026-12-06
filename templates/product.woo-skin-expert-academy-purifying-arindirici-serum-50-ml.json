@@ -55,7 +55,7 @@
             "breaks_border_radius": 10,
             "breaks_border_width": 2,
             "breaks_color_scheme": "accent-1",
-            "breaks_badges": "2 al kargo bedava, En çok tercih edilen, En avantajlı",
+            "breaks_badges": "[empty], En çok tercih edilen, En avantajlı",
             "breaks_badge_style": "1",
             "breaks_badge_color": "accent-1",
             "breaks_displayed_images": "custom",
@@ -158,7 +158,8 @@
             "mobile_full_button_width": false,
             "mobile_show_price_in_button": false,
             "mobile_transparent_bg": false
-          }
+          },
+          "disabled": true
         },
         "description": {
           "type": "description",
@@ -256,13 +257,15 @@
           "type": "custom_liquid",
           "settings": {
             "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '300'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal ürün</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
-          }
+          },
+          "disabled": true
         },
         "cark_link": {
           "type": "custom_liquid",
           "settings": {
             "custom_liquid": "<a href=\"#\" data-cw-trigger class=\"cp-cark\">🎁 Önce çarkı çevir, %10'a varan indirim kazan →</a>\n<style>.cp-cark{display:block;text-align:center;font-weight:700;font-size:1.5rem;padding:1.1rem;border:2px dashed rgb(var(--color-button));border-radius:1rem;color:rgb(var(--color-button));text-decoration:none;margin:-.8rem 0 1.6rem}</style>"
-          }
+          },
+          "disabled": true
         },
         "promise": {
           "type": "custom_liquid",
@@ -598,7 +601,8 @@
         "custom_colors_background": "#DDE8DF",
         "custom_gradient_background": "",
         "custom_colors_text": "#222B26"
-      }
+      },
+      "disabled": true
     },
     "tips": {
       "type": "icon-bar",
@@ -654,7 +658,8 @@
         "slider_mobile": true,
         "padding_top": 40,
         "padding_bottom": 40
-      }
+      },
+      "disabled": true
     },
     "yorumlar": {
       "type": "apps",
@@ -702,7 +707,8 @@
         "text": "<p>Her akşam 3-4 damla; gözenek ve siyah nokta görünümü azalan, gün boyu daha mat bir cilt.</p>",
         "product": "purifying-arindirici-serum-50-ml",
         "button_label": "Hemen sepete ekle"
-      }
+      },
+      "disabled": true
     },
     "cta2": {
       "type": "cildime-hero",
@@ -812,7 +818,8 @@
         "button_link": "/products/purifying-arindirici-serum-50-ml",
         "color_scheme": "background-2",
         "padding": 48
-      }
+      },
+      "disabled": true
     },
     "karsilastirma": {
       "type": "comparison-table",
@@ -873,7 +880,8 @@
         "others_label_size": 14,
         "others_2_label_size": 14,
         "others_3_label_size": 14
-      }
+      },
+      "disabled": true
     },
     "garanti": {
       "type": "cildime-proof",
