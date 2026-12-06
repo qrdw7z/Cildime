@@ -429,6 +429,7 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'cildime-cards.css' | asset_url | stylesheet_tag }}
+    <style>.header__heading-logo--main{content:url({{ 'cildime-logo.png' | asset_url }})}</style>
     {% if is_rtl %}
       {{ 'rtl.css' | asset_url | stylesheet_tag: preload: true }}
     {% endif %}
