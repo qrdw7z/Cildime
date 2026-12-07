@@ -81,6 +81,42 @@
 </script>
 
 {%- comment -%}
+  Çark / indirim kodu: sepette uygulanan kod (ör. /discount/CARK10) Releasit formuna geçmiyordu; form açılınca
+  sepetteki kod ya da çarkta kazanılan kod (localStorage 'cildime_cark') formun indirim alanına yazılıp uygulanır.
+{%- endcomment -%}
+<script>
+  (function () {
+    var done = false;
+    function wheelCode() { try { return (JSON.parse(localStorage.getItem('cildime_cark') || 'null') || {}).code || ''; } catch (e) { return ''; } }
+    function apply(code) {
+      var d = document.querySelector('#rsi_form_wrapper[open]');
+      if (!d || !code) return;
+      if (d.innerText.indexOf(code) !== -1) { done = true; return; }
+      var inp = [].slice.call(d.querySelectorAll('input')).filter(function (i) { return /indirim|kod/i.test(i.placeholder || ''); })[0];
+      var btn = [].slice.call(d.querySelectorAll('button')).filter(function (b) { return /uygula/i.test(b.textContent); })[0];
+      if (!inp || !btn) return;
+      var setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+      setter.call(inp, code);
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+      setTimeout(function () { btn.click(); }, 150);
+      done = true;
+    }
+    function onOpen() {
+      if (done || !document.querySelector('#rsi_form_wrapper[open]')) { if (!document.querySelector('#rsi_form_wrapper[open]')) done = false; return; }
+      fetch('/cart.js').then(function (r) { return r.json(); }).then(function (c) {
+        var fromCart = (c.cart_level_discount_applications || []).filter(function (a) { return a.type === 'discount_code'; })
+          .map(function (a) { return a.title; })[0];
+        var code = fromCart || wheelCode();
+        var tries = 0;
+        (function go() { if (done) return; apply(code); if (!done && ++tries < 10) setTimeout(go, 400); })();
+      }).catch(function () {});
+    }
+    new MutationObserver(onOpen).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
+  })();
+</script>
+
+{%- comment -%}
   Mobil sipariş formu (Releasit) klavye düzeltmesi: iOS'ta klavye açılınca sabit form ekranı küçülmüyor,
   yazılan alan klavyenin altında kalıyor ve arkadaki sayfa kayıyordu. Form görünür alana (visualViewport)
   sığdırılır, odaklanan alan ortaya kaydırılır, arka sayfa ve sabit butonlar kilitlenir.
