@@ -38,18 +38,20 @@
 {%- endcomment -%}
 <script>
   (function () {
-    if (/\/products\//.test(location.pathname)) {
+    if (!/\/cart\/?$/.test(location.pathname)) {
       window.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('button[id="rsi_buy_now_button"]');
         if (!b) return;
-        var idInput = document.querySelector('form[action*="/cart/add"] [name="id"]');
+        // Butonun kendi bölümündeki ürün formu (ana sayfadaki öne çıkan ürün dahil); yoksa sayfadaki ilk form
+        var scope = b.closest('.shopify-section') || document;
+        var idInput = scope.querySelector('form[action*="/cart/add"] [name="id"]') || document.querySelector('form[action*="/cart/add"] [name="id"]');
         if (!idInput || !idInput.value) return;
         e.preventDefault();
         e.stopImmediatePropagation();
         if (b.dataset.cdBusy) return;
         b.dataset.cdBusy = '1';
         b.style.opacity = '.7';
-        var q = document.querySelector('form[action*="/cart/add"] [name="quantity"]');
+        var q = idInput.form && idInput.form.querySelector('[name="quantity"]');
         var vid = Number(idInput.value);
         fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
           var inCart = cart.items.some(function (i) { return i.variant_id === vid; });
