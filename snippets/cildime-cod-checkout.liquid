@@ -107,7 +107,8 @@
       fetch('/cart.js').then(function (r) { return r.json(); }).then(function (c) {
         var fromCart = (c.cart_level_discount_applications || []).filter(function (a) { return a.type === 'discount_code'; })
           .map(function (a) { return a.title; })[0];
-        var code = fromCart || wheelCode();
+        var cookie = (document.cookie.match(/(?:^|;\s*)discount_code=([^;]+)/) || [])[1];
+        var code = fromCart || (cookie && decodeURIComponent(cookie)) || wheelCode();
         var tries = 0;
         (function go() { if (done) return; apply(code); if (!done && ++tries < 10) setTimeout(go, 400); })();
       }).catch(function () {});
