@@ -1,5 +1,7 @@
 {%- comment -%}
-  Sabit WhatsApp destek butonu (sol alt). Numara Tema ayarları > Satıcı Bilgileri > Telefon'dan okunur.
+  Sabit WhatsApp destek butonu (sağ alt). Numara Tema ayarları > Satıcı Bilgileri > Telefon'dan okunur.
+  Her sayfada hep görünür. Instagram/Facebook uygulama içi tarayıcılarında target="_blank" bağlantıları
+  bazen hiç açılmadığı için yeni sekme yalnızca masaüstünde kullanılır; mobilde WhatsApp doğrudan açılır.
 {%- endcomment -%}
 {%- liquid
   assign wa = settings.satici_telefon | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')'
@@ -10,15 +12,13 @@
   endif
 -%}
 {%- if wa != blank -%}
-  <a class="cwa" href="https://wa.me/{{ wa }}?text={{ wa_msg | url_encode }}" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
+  <a class="cwa" href="https://wa.me/{{ wa }}?text={{ wa_msg | url_encode }}" rel="noopener" aria-label="WhatsApp ile yazın">
     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.6 6.6 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.3 16 26.3zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.4c.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
     <span class="cwa__t">Soru sor</span>
   </a>
   <style>
-    .cwa{position:fixed;right:1.6rem;bottom:8.4rem;z-index:40;display:flex;align-items:center;gap:.6rem;background:#25D366;color:#fff;text-decoration:none;border-radius:99rem;padding:1rem 1.6rem 1rem 1.2rem;box-shadow:0 6px 18px rgba(0,0,0,.2);font-weight:700;font-size:1.4rem;transition:transform .2s ease}
+    .cwa{position:fixed;right:1.6rem;bottom:8.4rem;z-index:40;display:flex;align-items:center;gap:.6rem;background:#25D366;color:#fff;text-decoration:none;border-radius:99rem;padding:1rem 1.6rem 1rem 1.2rem;box-shadow:0 6px 18px rgba(0,0,0,.2);font-weight:700;font-size:1.4rem;transition:transform .2s ease;-webkit-tap-highlight-color:transparent}
     .cwa:hover{transform:translateY(-2px)}
-    .cwa.cwa--off{opacity:0;pointer-events:none;transform:scale(.8)}
-    .cwa{transition:transform .2s ease,opacity .2s ease}
     @media screen and (max-width:1399px){
       .cwa{right:1.2rem;padding:1rem}
       .cwa__t{display:none}
@@ -27,20 +27,15 @@
       .cwa{bottom:9.6rem}
     }
   </style>
-  {%- if request.page_type == 'product' -%}
-    <script>
-      /* Satın alma butonları ekrandayken WhatsApp butonu onların üstüne binmesin */
-      (function () {
-        var b = document.querySelector('.cwa'); if (!b || !('IntersectionObserver' in window)) return;
-        var seen = new Set();
-        var io = new IntersectionObserver(function (es) {
-          es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
-          b.classList.toggle('cwa--off', seen.size > 0);
-        });
-        function watch() { document.querySelectorAll('.product-form__buttons, #cart-wrapper').forEach(function (el) { io.observe(el); }); }
-        watch(); window.addEventListener('load', watch);
-      })();
-    </script>
-  {%- endif -%}
+  <script>
+    (function () {
+      var b = document.querySelector('.cwa');
+      if (!b) return;
+      // Masaüstünde WhatsApp Web yeni sekmede açılsın (site kapanmasın); mobil/uygulama içi tarayıcıda aynı sekmede
+      if (window.matchMedia('(min-width: 990px) and (hover: hover)').matches) b.target = '_blank';
+      b.addEventListener('click', function () {
+        try { window.Shopify && Shopify.analytics && Shopify.analytics.publish('whatsapp_tiklama', { sayfa: location.pathname }); } catch (e) {}
+      });
+    })();
+  </script>
 {%- endif -%}
-
