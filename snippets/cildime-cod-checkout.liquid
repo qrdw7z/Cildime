@@ -41,7 +41,7 @@
     if (!/\/cart\/?$/.test(location.pathname)) {
       window.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('button[id="rsi_buy_now_button"]');
-        if (!b) return;
+        if (!b) return; if (b.closest('#CartDrawer')) return;
         // Butonun kendi bölümündeki ürün formu (ana sayfadaki öne çıkan ürün dahil); yoksa sayfadaki ilk form
         var scope = b.closest('.shopify-section') || document;
         var idInput = scope.querySelector('form[action*="/cart/add"] [name="id"]') || document.querySelector('form[action*="/cart/add"] [name="id"]');
@@ -62,7 +62,7 @@
           });
         }).then(function (r) {
           if (!r.ok) throw new Error();
-          location.href = '{{ routes.cart_url }}?cod=1';
+          var cb = document.querySelector('#CartDrawer button[id="rsi_buy_now_button"]'); delete b.dataset.cdBusy; b.style.opacity = ''; if (cb) { cb.click(); } else { location.href = '{{ routes.cart_url }}?cod=1'; } }
         }).catch(function () { delete b.dataset.cdBusy; b.style.opacity = ''; });
       }, true);
     }
