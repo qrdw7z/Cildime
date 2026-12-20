@@ -90,6 +90,27 @@
         "info": "Used for the transparent header option, if needed."
       },
       {
+        "type": "select",
+        "id": "logo_color",
+        "label": "Logo rengi",
+        "options": [
+          {
+            "value": "original",
+            "label": "Orijinal (dosyadaki renk)"
+          },
+          {
+            "value": "ink",
+            "label": "Siyah"
+          },
+          {
+            "value": "white",
+            "label": "Beyaz"
+          }
+        ],
+        "default": "original",
+        "info": "Logo dosyasını değiştirmeden rengini çevirir."
+      },
+      {
         "type": "range",
         "id": "logo_width",
         "min": 50,
