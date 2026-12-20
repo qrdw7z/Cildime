@@ -69,7 +69,7 @@
             "breaks_benefit_position": "top",
             "breaks_benefit_style": "outlined",
             "breaks_benefit_color": "accent-1",
-            "breaks_captions": "Şişe başı ~165 TL, Şişe başı ~150 TL · en avantajlı",
+            "breaks_captions": "Şişe başı ~200 TL, Şişe başı ~180 TL · en avantajlı",
             "breaks_price_texts": "[price], [price]",
             "breaks_compare_price_texts": "[compare_price], [compare_price]",
             "margin_top": 15,
@@ -288,13 +288,13 @@
         "set_card": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- assign s = all_products['sabah-aksam-serum-ikilisi'] -%}\n{%- if s != blank and s.available -%}\n<a class=\"cp-set\" href=\"{{ s.url }}\">\n  <img src=\"{{ s.featured_image | image_url: width: 160 }}\" alt=\"{{ s.title | escape }}\" width=\"64\" height=\"64\" loading=\"lazy\">\n  <span class=\"cp-set__t\"><small>İKİ SERUMU BİRLİKTE AL</small><strong>{{ s.title }} · {{ s.price | money_without_trailing_zeros }}</strong><em>1 C Vitamini + 1 Purifying · şişe başı ~175 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin:0 0 1.6rem;border:1px solid rgba(var(--color-button),.35);border-radius:1.4rem;background:rgba(var(--color-button),.05);text-decoration:none;color:rgb(var(--color-foreground))}.cp-set img{width:6.4rem;height:6.4rem;object-fit:cover;border-radius:1rem;flex-shrink:0}.cp-set__t{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:0;line-height:1.35}.cp-set__t small{font-size:1.15rem;font-weight:700;color:rgb(var(--color-button));letter-spacing:.03rem}.cp-set__t strong{font-size:1.45rem}.cp-set__t em{font-style:normal;font-size:1.25rem;opacity:.75}.cp-set__b{flex-shrink:0;font-weight:700;font-size:1.35rem;padding:.8rem 1.4rem;border-radius:99rem;border:2px solid rgb(var(--color-button));color:rgb(var(--color-button))}</style>"
+            "custom_liquid": "{%- assign s = all_products['sabah-aksam-serum-ikilisi'] -%}\n{%- if s != blank and s.available -%}\n<a class=\"cp-set\" href=\"{{ s.url }}\">\n  <img src=\"{{ s.featured_image | image_url: width: 160 }}\" alt=\"{{ s.title | escape }}\" width=\"64\" height=\"64\" loading=\"lazy\">\n  <span class=\"cp-set__t\"><small>İKİ SERUMU BİRLİKTE AL</small><strong>{{ s.title }} · {{ s.price | money_without_trailing_zeros }}</strong><em>1 C Vitamini + 1 Purifying · şişe başı ~210 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin:0 0 1.6rem;border:1px solid rgba(var(--color-button),.35);border-radius:1.4rem;background:rgba(var(--color-button),.05);text-decoration:none;color:rgb(var(--color-foreground))}.cp-set img{width:6.4rem;height:6.4rem;object-fit:cover;border-radius:1rem;flex-shrink:0}.cp-set__t{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:0;line-height:1.35}.cp-set__t small{font-size:1.15rem;font-weight:700;color:rgb(var(--color-button));letter-spacing:.03rem}.cp-set__t strong{font-size:1.45rem}.cp-set__t em{font-style:normal;font-size:1.25rem;opacity:.75}.cp-set__b{flex-shrink:0;font-weight:700;font-size:1.35rem;padding:.8rem 1.4rem;border-radius:99rem;border:2px solid rgb(var(--color-button));color:rgb(var(--color-button))}</style>"
           }
         },
         "set_card_4": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- assign s4 = all_products['4lu-tam-bakim-seti'] -%}\n{%- if s4 != blank and s4.available -%}\n<a class=\"cp-set cp-set--free\" href=\"{{ s4.url }}\">\n  {{ s4.featured_image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy', alt: '' }}\n  <span class=\"cp-set__t\"><small>TAM KÜR · KARGO BEDAVA</small><strong>{{ s4.title }} · {{ s4.price | money_without_trailing_zeros }}</strong><em>2 C Vitamini + 2 Purifying · şişe başı ~150 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set--free{border-color:rgb(var(--color-button));background:rgba(var(--color-button),.09)}</style>\n"
+            "custom_liquid": "{%- assign s4 = all_products['4lu-tam-bakim-seti'] -%}\n{%- if s4 != blank and s4.available -%}\n<a class=\"cp-set cp-set--free\" href=\"{{ s4.url }}\">\n  {{ s4.featured_image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy', alt: '' }}\n  <span class=\"cp-set__t\"><small>TAM KÜR · KARGO BEDAVA</small><strong>{{ s4.title }} · {{ s4.price | money_without_trailing_zeros }}</strong><em>2 C Vitamini + 2 Purifying · şişe başı ~180 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set--free{border-color:rgb(var(--color-button));background:rgba(var(--color-button),.09)}</style>\n"
           }
         }
       },
@@ -728,7 +728,7 @@
         "eager": false,
         "as_h1": false,
         "show_price": true,
-        "price_note": "Şişe başı ~175 TL",
+        "price_note": "Şişe başı ~210 TL",
         "button_label_2": "",
         "link_2": "",
         "badge": "",

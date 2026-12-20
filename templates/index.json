@@ -164,7 +164,7 @@
             "breaks_benefit_position": "top",
             "breaks_benefit_style": "outlined",
             "breaks_benefit_color": "accent-1",
-            "breaks_captions": "Şişe başı ~165 TL, Şişe başı ~150 TL · en avantajlı",
+            "breaks_captions": "Şişe başı ~200 TL, Şişe başı ~180 TL · en avantajlı",
             "breaks_price_texts": "[price], [price]",
             "breaks_compare_price_texts": "[compare_price], [compare_price]",
             "margin_top": 15,
@@ -199,7 +199,7 @@
         "maske_ekle": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- assign s = all_products['sabah-aksam-serum-ikilisi'] -%}\n{%- if s != blank and s.available -%}\n<a class=\"cp-set\" href=\"{{ s.url }}\">\n  <img src=\"{{ s.featured_image | image_url: width: 160 }}\" alt=\"{{ s.title | escape }}\" width=\"64\" height=\"64\" loading=\"lazy\">\n  <span class=\"cp-set__t\"><small>İKİ SERUMU BİRLİKTE AL</small><strong>{{ s.title }} · {{ s.price | money_without_trailing_zeros }}</strong><em>1 C Vitamini + 1 Purifying · şişe başı ~175 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin:0 0 1.6rem;border:1px solid rgba(var(--color-button),.35);border-radius:1.4rem;background:rgba(var(--color-button),.05);text-decoration:none;color:rgb(var(--color-foreground))}.cp-set img{width:6.4rem;height:6.4rem;object-fit:cover;border-radius:1rem;flex-shrink:0}.cp-set__t{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:0;line-height:1.35}.cp-set__t small{font-size:1.15rem;font-weight:700;color:rgb(var(--color-button));letter-spacing:.03rem}.cp-set__t strong{font-size:1.45rem}.cp-set__t em{font-style:normal;font-size:1.25rem;opacity:.75}.cp-set__b{flex-shrink:0;font-weight:700;font-size:1.35rem;padding:.8rem 1.4rem;border-radius:99rem;border:2px solid rgb(var(--color-button));color:rgb(var(--color-button))}</style>"
+            "custom_liquid": "{%- assign s = all_products['sabah-aksam-serum-ikilisi'] -%}\n{%- if s != blank and s.available -%}\n<a class=\"cp-set\" href=\"{{ s.url }}\">\n  <img src=\"{{ s.featured_image | image_url: width: 160 }}\" alt=\"{{ s.title | escape }}\" width=\"64\" height=\"64\" loading=\"lazy\">\n  <span class=\"cp-set__t\"><small>İKİ SERUMU BİRLİKTE AL</small><strong>{{ s.title }} · {{ s.price | money_without_trailing_zeros }}</strong><em>1 C Vitamini + 1 Purifying · şişe başı ~210 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin:0 0 1.6rem;border:1px solid rgba(var(--color-button),.35);border-radius:1.4rem;background:rgba(var(--color-button),.05);text-decoration:none;color:rgb(var(--color-foreground))}.cp-set img{width:6.4rem;height:6.4rem;object-fit:cover;border-radius:1rem;flex-shrink:0}.cp-set__t{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:0;line-height:1.35}.cp-set__t small{font-size:1.15rem;font-weight:700;color:rgb(var(--color-button));letter-spacing:.03rem}.cp-set__t strong{font-size:1.45rem}.cp-set__t em{font-style:normal;font-size:1.25rem;opacity:.75}.cp-set__b{flex-shrink:0;font-weight:700;font-size:1.35rem;padding:.8rem 1.4rem;border-radius:99rem;border:2px solid rgb(var(--color-button));color:rgb(var(--color-button))}</style>"
           }
         },
         "trust": {
@@ -790,7 +790,7 @@
         "eager": false,
         "as_h1": false,
         "show_price": true,
-        "price_note": "Şişe başı ~175 TL",
+        "price_note": "Şişe başı ~210 TL",
         "button_label_2": "",
         "link_2": "",
         "badge": "",
@@ -1140,7 +1140,7 @@
         "button_label": "Kapıda ödemeyle al",
         "trust": "Kapıda ödeme · 1–2 iş gününde kargo · Orijinal ve faturalı · 30 gün iade",
         "sticky_bar": true,
-        "sticky_text": "Kapıda ödeme · 329 TL’den başlayan paketler",
+        "sticky_text": "Kapıda ödeme · 399 TL’den başlayan paketler",
         "sticky_label": "Paketini seç",
         "bg_color": "#0F4C3A",
         "accent": "#F2A65A",
@@ -1165,7 +1165,7 @@
           "settings": {
             "product": "4lu-tam-bakim-seti",
             "title": "4’lü Tam Bakım Seti",
-            "note": "2 C Vitamini + 2 Purifying · şişe başı ~150 TL",
+            "note": "2 C Vitamini + 2 Purifying · şişe başı ~180 TL",
             "ribbon": "Tam kür",
             "preselect": false
           }
