@@ -1,0 +1,218 @@
+{%- comment -%}
+  Cildime offer hero: headline + image + pack picker (radio per variant) + one add-to-cart button.
+  The form posts to /cart/add and returns to /cart, where the Releasit COD form opens.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign first_checked = false -%}
+{%- assign free_min = s.free_ship_min | times: 100 -%}
+<div class="cof" id="cof-{{ section.id }}" style="--cof-bg: {{ s.bg_color }}; --cof-accent: {{ s.accent }};">
+  <div class="page-width cof__inner">
+    <div class="cof__intro">
+      {%- if s.heading != blank -%}
+        <h1 class="cof__title">{{ s.heading }}</h1>
+      {%- endif -%}
+      {%- if s.text != blank -%}<div class="cof__text">{{ s.text }}</div>{%- endif -%}
+    </div>
+
+    <div class="cof__media">
+      {%- if s.image != blank -%}
+        {%- assign cof_alt = s.image.alt | default: s.heading | strip_html -%}
+        {{ s.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', class: 'cof__img', alt: cof_alt }}
+      {%- else -%}
+        <img class="cof__img" src="{{ 'cildime-hero-duo.jpg' | asset_url }}" alt="{{ s.heading | strip_html | escape }}" width="1200" height="1200" loading="eager" fetchpriority="high">
+      {%- endif -%}
+    </div>
+
+    <div class="cof__panel" id="paket-sec">
+      <form method="post" action="{{ routes.cart_add_url }}" class="cof__form" id="cof-form-{{ section.id }}" accept-charset="UTF-8">
+        <input type="hidden" name="form_type" value="product">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+        <fieldset class="cof__fieldset">
+          {%- if s.panel_heading != blank -%}<legend class="cof__legend">{{ s.panel_heading }}</legend>{%- endif -%}
+          <div class="cof__options" role="list">
+          {%- for block in section.blocks -%}
+            {%- assign p = block.settings.product -%}
+            {%- if p == blank -%}{%- continue -%}{%- endif -%}
+            {%- for v in p.variants -%}
+              {%- unless v.available -%}{%- continue -%}{%- endunless -%}
+              {%- liquid
+                assign checked = false
+                if block.settings.preselect and first_checked == false
+                  assign checked = true
+                  assign first_checked = true
+                endif
+                assign img = v.featured_image | default: p.featured_image
+                assign save = 0
+                if v.compare_at_price > v.price
+                  assign save = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price
+                endif
+              -%}
+              <label class="cof__opt" role="listitem" {{ block.shopify_attributes }}>
+                <input type="radio" name="id" value="{{ v.id }}" data-price="{{ v.price | money_without_trailing_zeros | escape }}" {% if checked %}checked{% endif %} required>
+                {%- if img -%}
+                  {{ img | image_url: width: 160 | image_tag: loading: 'lazy', class: 'cof__thumb', alt: '' }}
+                {%- endif -%}
+                <span class="cof__opt-body">
+                  {%- if block.settings.ribbon != blank and forloop.first -%}<span class="cof__ribbon">{{ block.settings.ribbon }}</span>{%- endif -%}
+                  <span class="cof__opt-title">{{ block.settings.title | default: p.title }}{% unless v.title == 'Default Title' %} · {{ v.title }}{% endunless %}</span>
+                  {%- if block.settings.note != blank and forloop.first -%}<span class="cof__opt-note">{{ block.settings.note }}</span>{%- endif -%}
+                </span>
+                <span class="cof__opt-price">
+                  {%- if s.free_ship_min > 0 and v.price >= free_min -%}<span class="cof__free">{{ s.free_label }}</span>{%- endif -%}
+                  <strong>{{ v.price | money_without_trailing_zeros }}</strong>
+                  {%- if v.compare_at_price > v.price -%}
+                    <s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>
+                    <span class="cof__save">%{{ save }} {{ s.save_label }}</span>
+                  {%- endif -%}
+                </span>
+              </label>
+            {%- endfor -%}
+          {%- endfor -%}
+          </div>
+        </fieldset>
+        <button type="submit" name="add" class="button button--primary cof__btn"><span>{{ s.button_label }}</span><span class="cof__btn-price" data-cof-price aria-live="polite"></span></button>
+        {%- if s.free_note != blank -%}<p class="cof__freenote">{{ s.free_note }}</p>{%- endif -%}
+        {%- if s.trust != blank -%}<p class="cof__trust">{{ s.trust }}</p>{%- endif -%}
+      </form>
+    </div>
+  </div>
+
+  {%- if s.sticky_bar -%}
+    <div class="cof__bar" id="cof-bar-{{ section.id }}" hidden>
+      <span class="cof__bar-text">{{ s.sticky_text }}</span>
+      <a class="button cof__bar-btn" href="#paket-sec">{{ s.sticky_label }}</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{%- if s.sticky_bar -%}
+<script>
+  (function () {
+    var panel = document.getElementById("paket-sec");
+    var bar = document.getElementById('cof-bar-{{ section.id }}');
+    if (!panel || !bar || !('IntersectionObserver' in window)) return;
+    bar.hidden = false;
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      var past = !e.isIntersecting && e.boundingClientRect.top < 0;
+      bar.classList.toggle('is-visible', past);
+      bar.setAttribute('aria-hidden', past ? 'false' : 'true');
+      bar.querySelector('a').tabIndex = past ? 0 : -1;
+    }).observe(panel);
+  })();
+</script>
+{%- endif -%}
+
+<script>
+  (function () {
+    var form = document.getElementById("cof-form-{{ section.id }}");
+    if (!form) return;
+    var out = form.querySelector("[data-cof-price]");
+    function upd() {
+      var r = form.querySelector("input[name=id]:checked");
+      out.textContent = r ? " · " + r.dataset.price : "";
+    }
+    form.addEventListener("change", upd);
+    upd();
+  })();
+</script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .cof{background:var(--cof-bg);color:#F7F4EE;padding:{{ s.padding }}px 0}
+  #shopify-section-{{ section.id }} .cof__inner{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"media intro" "media panel";gap:2.4rem 5.6rem;align-items:start}
+  .cof__intro{grid-area:intro;align-self:end}
+  .cof__media{grid-area:media;position:sticky;top:2rem}
+  .cof__panel{grid-area:panel;scroll-margin-top:9rem}
+  .cof__title{color:#fff;margin:0;font-size:clamp(3.4rem,4.6vw,6.4rem);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+  .cof__title em{font-style:normal;color:var(--cof-accent)}
+  .cof__text{margin-top:1.6rem;font-size:1.7rem;line-height:1.5;max-width:52rem;opacity:.9}
+  .cof__text p{margin:0}
+  .cof__img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2rem}
+  .cof__form{background:#F7F4EE;color:#222B26;border-radius:2rem;padding:2.4rem;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .cof__fieldset{border:0;margin:0;padding:0;min-width:0}
+  .cof__legend{font-weight:700;font-size:1.6rem;margin-bottom:1.2rem;padding:0}
+  .cof__options{display:grid;gap:1rem}
+  .cof__opt{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;border:2px solid rgba(34,43,38,.12);border-radius:1.2rem;background:#fff;cursor:pointer;transition:border-color .15s,background-color .15s}
+  .cof__opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .cof__opt:has(input:checked){border-color:#0F4C3A;background:#EEF4EF}
+  .cof__opt:has(input:focus-visible){outline:3px solid #0F4C3A;outline-offset:2px}
+  .cof__thumb{width:56px;height:56px;object-fit:cover;border-radius:.8rem;background:#F7F4EE}
+  .cof__opt-body{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+  .cof__opt-title{font-weight:700;font-size:1.5rem;line-height:1.25}
+  .cof__opt-note{font-size:1.3rem;opacity:.75;line-height:1.3}
+  .cof__ribbon{align-self:flex-start;background:var(--cof-accent);color:#3A1F05;font-size:1.1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.2rem .7rem;border-radius:.4rem}
+  .cof__opt-price{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem;text-align:right}
+  .cof__opt-price strong{font-family:var(--font-heading-family);font-size:1.9rem;line-height:1;color:#0F4C3A}
+  .cof__opt-price s{font-size:1.25rem;opacity:.6}
+  .cof__save{font-size:1.15rem;font-weight:700;background:#FCE7D6;color:#7A3207;border-radius:.4rem;padding:.1rem .5rem;white-space:nowrap}
+  .cof__form > :not(input):not(fieldset):not(.cof__btn):not(.cof__trust):not(.cof__freenote){display:none !important}
+  .cof__btn{width:100%;margin-top:1.6rem;min-height:5.6rem;font-size:1.7rem;font-weight:700}
+  .cof__free{font-size:1.1rem;font-weight:700;background:#0F4C3A;color:#fff;border-radius:.4rem;padding:.1rem .5rem;white-space:nowrap}
+  .cof__freenote{margin:1rem 0 0;font-size:1.35rem;text-align:center;font-weight:600;color:#0F4C3A}
+  .cof__btn{display:flex;align-items:center;justify-content:center;gap:.2rem}
+  .cof__trust{margin:1.2rem 0 0;font-size:1.3rem;text-align:center;opacity:.8}
+  .cof__bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:1rem 1.6rem calc(1rem + env(safe-area-inset-bottom));background:#0F4C3A;color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .2s ease-out}
+  .cof__bar.is-visible{transform:none}
+  .cof__bar-text{font-weight:700;font-size:1.4rem;line-height:1.25}
+  .cof__bar-btn{background:#fff;color:#0F4C3A;min-height:4.4rem;padding:0 2rem;white-space:nowrap;font-weight:700}
+  @media (prefers-reduced-motion: reduce){.cof__bar{transition:none}.cof__opt{transition:none}}
+  @media (min-width:990px){.cof__bar{display:none}}
+  @media (max-width:989px){
+    #shopify-section-{{ section.id }} .cof{padding:{{ s.padding | times: 0.5 | round }}px 0 {{ s.padding | times: 0.6 | round }}px}
+    #shopify-section-{{ section.id }} .cof__inner{grid-template-columns:1fr;grid-template-areas:"intro" "media" "panel";gap:1.6rem}
+    .cof__media{position:static}
+    .cof__img{aspect-ratio:1/1;border-radius:1.6rem}
+    .cof__text{font-size:1.5rem;margin-top:1rem}
+    .cof__form{padding:1.6rem;border-radius:1.6rem}
+    .cof__thumb{width:48px;height:48px}
+    .cof__opt{gap:1rem;padding:1rem 1.2rem}
+    .cof__opt-note{display:none}
+    .cof__thumb{width:44px;height:44px}
+    .cof__opt-title{font-size:1.4rem}
+    .cof__opt-price strong{font-size:1.7rem}
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Cildime teklif (hero)",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Başlık", "default": "Cildine iki serum. <em>Ödemeyi kapıda yap.</em>" },
+    { "type": "richtext", "id": "text", "label": "Metin", "default": "<p>Lekeli görünen cilde C Vitamini, yağlanan cilde Purifying. Paketini seç, siparişin 1–2 iş gününde kargoda.</p>" },
+    { "type": "image_picker", "id": "image", "label": "Görsel" },
+    { "type": "text", "id": "panel_heading", "label": "Paket seçimi başlığı", "default": "Paketini seç" },
+    { "type": "text", "id": "save_label", "label": "İndirim etiketi", "default": "indirim" },
+    { "type": "text", "id": "button_label", "label": "Buton", "default": "Sepete ekle · Kapıda öde" },
+    { "type": "range", "id": "free_ship_min", "label": "Ücretsiz kargo alt sınırı (TL, 0 = kapalı)", "min": 0, "max": 2000, "step": 50, "default": 500 },
+    { "type": "text", "id": "free_label", "label": "Ücretsiz kargo etiketi", "default": "Kargo bedava" },
+    { "type": "text", "id": "free_note", "label": "Buton altı not", "default": "500 TL ve üzeri siparişlerde kargo ücretsiz" },
+    { "type": "text", "id": "trust", "label": "Güven satırı", "default": "Kapıda ödeme · 1–2 iş gününde kargo · Orijinal ve faturalı · 14 gün iade" },
+    { "type": "header", "content": "Mobil sabit satın alma çubuğu" },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Göster", "default": true },
+    { "type": "text", "id": "sticky_text", "label": "Çubuk metni", "default": "Kapıda ödeme · 329 TL'den başlayan paketler" },
+    { "type": "text", "id": "sticky_label", "label": "Çubuk butonu", "default": "Paketini seç" },
+    { "type": "header", "content": "Renk ve boşluk" },
+    { "type": "color", "id": "bg_color", "label": "Arka plan", "default": "#0F4C3A" },
+    { "type": "color", "id": "accent", "label": "Vurgu rengi", "default": "#F2A65A" },
+    { "type": "range", "id": "padding", "label": "Dikey boşluk", "min": 24, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "offer",
+      "name": "Paket",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Ürün" },
+        { "type": "text", "id": "title", "label": "Görünen ad (boşsa ürün adı)" },
+        { "type": "text", "id": "note", "label": "Kısa not" },
+        { "type": "text", "id": "ribbon", "label": "Şerit (ör. En çok tercih edilen)" },
+        { "type": "checkbox", "id": "preselect", "label": "Seçili gelsin", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Cildime teklif (hero)" } ]
+}
+{% endschema %}

@@ -12,7 +12,7 @@
   assign kep = settings.satici_kep
   assign kargo_firmasi = settings.kargo_firmasi | default: 'anlaşmalı kargo firması'
   assign kargo_ucreti = settings.kargo_ucreti | default: '100 TL'
-  assign ucretsiz_limit = settings.ucretsiz_kargo_limiti | default: '300 TL'
+  assign ucretsiz_limit = settings.ucretsiz_kargo_limiti | default: '500 TL'
   assign kargoya_verme = settings.kargoya_verme_suresi | default: '1-2 iş günü'
   assign site = shop.url | remove: 'https://'
 -%}

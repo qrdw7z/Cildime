@@ -133,7 +133,7 @@
         "pitch": {
           "type": "emoji_benefits",
           "settings": {
-            "benefits": "<p>✓ <strong>Sabah:</strong> C Vitamini Aydınlatıcı Serum ile daha canlı, daha eşit ton görünümü</p><p>✓ <strong>Akşam:</strong> Purifying Arındırıcı Serum ile daha mat, arınmış görünüm</p><p>✓ <strong>Şişe başı ~175 TL</strong> · ücretsiz kargo · kapıda ödeme</p>",
+            "benefits": "<p>✓ <strong>Sabah:</strong> C Vitamini Aydınlatıcı Serum ile daha canlı, daha eşit ton görünümü</p><p>✓ <strong>Akşam:</strong> Purifying Arındırıcı Serum ile daha mat, arınmış görünüm</p><p>✓ <strong>Şişe başı ~175 TL</strong> · kapıda ödeme</p>",
             "margin_top": 6,
             "margin_bottom": 15
           }
@@ -178,7 +178,7 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 300 TL üzeri siparişlerde (2'li ve 3'lü setlerde) kargo ücretsiz.</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
+            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 500 TL ve üzeri siparişlerde kargo ücretsiz (ör. 4'lü Tam Bakım Seti).</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
             "margin_top": 0,
             "margin_bottom": 24
           }
@@ -210,7 +210,7 @@
         "proof": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '300'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal ürün</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
+            "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '500'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal ürün</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
           }
         },
         "cark_link": {
@@ -243,7 +243,7 @@
         "set_upsell": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- assign s = all_products['4lu-tam-bakim-seti'] -%}\n{%- if s != blank and s.available -%}\n<a class=\"cp-set\" href=\"{{ s.url }}\">\n  <img src=\"{{ s.featured_image | image_url: width: 160 }}\" alt=\"{{ s.title | escape }}\" width=\"64\" height=\"64\" loading=\"lazy\">\n  <span class=\"cp-set__t\"><small>EN AVANTAJLI PAKET</small><strong>{{ s.title }} · {{ s.price | money_without_trailing_zeros }}</strong><em>2 C Vitamini + 2 Purifying · şişe başı ~150 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin:0 0 1.6rem;border:1px solid rgba(var(--color-button),.35);border-radius:1.4rem;background:rgba(var(--color-button),.05);text-decoration:none;color:rgb(var(--color-foreground))}.cp-set img{width:6.4rem;height:6.4rem;object-fit:cover;border-radius:1rem;flex-shrink:0}.cp-set__t{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:0;line-height:1.35}.cp-set__t small{font-size:1.15rem;font-weight:700;color:rgb(var(--color-button));letter-spacing:.03rem}.cp-set__t strong{font-size:1.45rem}.cp-set__t em{font-style:normal;font-size:1.25rem;opacity:.75}.cp-set__b{flex-shrink:0;font-weight:700;font-size:1.35rem;padding:.8rem 1.4rem;border-radius:99rem;border:2px solid rgb(var(--color-button));color:rgb(var(--color-button))}</style>"
+            "custom_liquid": "{%- assign s = all_products['4lu-tam-bakim-seti'] -%}\n{%- if s != blank and s.available -%}\n<a class=\"cp-set\" href=\"{{ s.url }}\">\n  <img src=\"{{ s.featured_image | image_url: width: 160 }}\" alt=\"{{ s.title | escape }}\" width=\"64\" height=\"64\" loading=\"lazy\">\n  <span class=\"cp-set__t\"><small>TAM KÜR · KARGO BEDAVA</small><strong>{{ s.title }} · {{ s.price | money_without_trailing_zeros }}</strong><em>2 C Vitamini + 2 Purifying · şişe başı ~150 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin:0 0 1.6rem;border:1px solid rgba(var(--color-button),.35);border-radius:1.4rem;background:rgba(var(--color-button),.05);text-decoration:none;color:rgb(var(--color-foreground))}.cp-set img{width:6.4rem;height:6.4rem;object-fit:cover;border-radius:1rem;flex-shrink:0}.cp-set__t{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:0;line-height:1.35}.cp-set__t small{font-size:1.15rem;font-weight:700;color:rgb(var(--color-button));letter-spacing:.03rem}.cp-set__t strong{font-size:1.45rem}.cp-set__t em{font-style:normal;font-size:1.25rem;opacity:.75}.cp-set__b{flex-shrink:0;font-weight:700;font-size:1.35rem;padding:.8rem 1.4rem;border-radius:99rem;border:2px solid rgb(var(--color-button));color:rgb(var(--color-button))}</style>"
           }
         }
       },
@@ -253,17 +253,17 @@
         "promise",
         "pitch",
         "buy_buttons",
-        "set_upsell",
-        "cark_link",
         "trust",
-        "proof",
         "e0a0b690-50df-4ca4-acfd-ce2980696cce",
+        "set_upsell",
+        "proof",
         "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
         "description",
         "tab_usage",
         "tab_inci",
         "tab_warn",
-        "tab_ship"
+        "tab_ship",
+        "cark_link"
       ],
       "custom_css": [],
       "settings": {
@@ -353,7 +353,7 @@
             "heading": "Ödemeyi nasıl yaparım?",
             "icon": "help",
             "filled_icon": false,
-            "row_content": "<p>Kapıda ödeme ile ödemeyi ürün eline ulaşınca yaparsın. Kargo ücretsizdir.</p>"
+            "row_content": "<p>Kapıda ödeme ile ödemeyi ürün eline ulaşınca yaparsın. 500 TL ve üzeri siparişlerde kargo ücretsizdir.</p>"
           }
         }
       },
@@ -493,8 +493,8 @@
           "type": "fact",
           "settings": {
             "icon": "local_shipping",
-            "title": "300 TL üzeri ücretsiz kargo",
-            "text": "1-2 iş günü içinde kargoda"
+            "title": "1–2 iş gününde kargoda",
+            "text": "Takip numaran SMS veya e-posta ile gelir"
           }
         }
       },
@@ -582,7 +582,8 @@
         "button_link": "",
         "color_scheme": "background-2",
         "padding": 48
-      }
+      },
+      "disabled": true
     },
     "chooser": {
       "type": "cildime-chooser",
@@ -599,7 +600,7 @@
         "image_2": "cildime-banner-pf.jpg",
         "tags_2": "Mat görünüm, Gözenek, Siyah nokta, Akşam rutini",
         "duo_heading": "İkisi de mi? Sabah + akşam rutini",
-        "duo_text": "İki serumu birlikte al, kargo bedava",
+        "duo_text": "İki serumu birlikte al, avantajlı fiyattan",
         "duo_label": "",
         "color_scheme": "background-1",
         "padding": 56

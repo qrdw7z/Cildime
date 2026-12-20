@@ -126,3 +126,11 @@ h1, h2, .h1, .h2, .ch-hero__title, .cc__title, .cv__title { letter-spacing: -0.0
 @media screen and (max-width: 749px) { .scroll-to-top-btn { display: none !important; } }
 .quantity-break__caption { line-height: 1.35 !important; }
 
+
+/* Ürün kartlarında Releasit'in eklediği ikinci (soluk) COD butonunu gizle: kartta tek "Sepete ekle" kalsın,
+   kapıda ödeme formu sepet sayfasında açılır. Ürün sayfasındaki COD butonuna dokunulmaz. */
+.card-wrapper #rsi_buy_now_button,
+.card-wrapper [id^="rsi_"],
+.card-wrapper [class*="rsi-"],
+.card-wrapper [class*="releasit"],
+.quick-add product-form form > *:has(#rsi_buy_now_button) { display: none !important; }

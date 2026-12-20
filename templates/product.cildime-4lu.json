@@ -178,7 +178,7 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 300 TL üzeri siparişlerde (2'li ve 3'lü setlerde) kargo ücretsiz.</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
+            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 500 TL ve üzeri siparişlerde kargo ücretsiz (ör. 4'lü Tam Bakım Seti).</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
             "margin_top": 0,
             "margin_bottom": 24
           }
@@ -210,7 +210,7 @@
         "proof": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '300'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal ürün</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
+            "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '500'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal ürün</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
           }
         },
         "cark_link": {
@@ -247,16 +247,16 @@
         "promise",
         "pitch",
         "buy_buttons",
-        "cark_link",
         "trust",
-        "proof",
         "e0a0b690-50df-4ca4-acfd-ce2980696cce",
+        "proof",
         "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
         "description",
         "tab_usage",
         "tab_inci",
         "tab_warn",
-        "tab_ship"
+        "tab_ship",
+        "cark_link"
       ],
       "custom_css": [],
       "settings": {
@@ -346,7 +346,7 @@
             "heading": "Ödemeyi nasıl yaparım?",
             "icon": "help",
             "filled_icon": false,
-            "row_content": "<p>Kapıda ödeme ile ödemeyi ürün eline ulaşınca yaparsın. Kargo ücretsizdir.</p>"
+            "row_content": "<p>Kapıda ödeme ile ödemeyi ürün eline ulaşınca yaparsın. 500 TL ve üzeri siparişlerde kargo ücretsizdir.</p>"
           }
         }
       },
@@ -486,8 +486,8 @@
           "type": "fact",
           "settings": {
             "icon": "local_shipping",
-            "title": "300 TL üzeri ücretsiz kargo",
-            "text": "1-2 iş günü içinde kargoda"
+            "title": "1–2 iş gününde kargoda",
+            "text": "Takip numaran SMS veya e-posta ile gelir"
           }
         }
       },
@@ -575,7 +575,8 @@
         "button_link": "",
         "color_scheme": "background-2",
         "padding": 48
-      }
+      },
+      "disabled": true
     },
     "chooser": {
       "type": "cildime-chooser",
@@ -592,7 +593,7 @@
         "image_2": "cildime-banner-pf.jpg",
         "tags_2": "Mat görünüm, Gözenek, Siyah nokta, Akşam rutini",
         "duo_heading": "İkisi de mi? Sabah + akşam rutini",
-        "duo_text": "İki serumu birlikte al, kargo bedava",
+        "duo_text": "İki serumu birlikte al, avantajlı fiyattan",
         "duo_label": "",
         "color_scheme": "background-1",
         "padding": 56

@@ -65,7 +65,7 @@
             "breaks_vertical_images_position": "top",
             "breaks_vertical_prices_layout": "vertical",
             "breaks_labels": "2 Serum, 3 Serum (Kür)",
-            "breaks_benefits": "Ücretsiz Kargo, Ücretsiz Kargo",
+            "breaks_benefits": "Kapıda ödeme, En avantajlı",
             "breaks_benefit_position": "top",
             "breaks_benefit_style": "outlined",
             "breaks_benefit_color": "accent-1",
@@ -215,7 +215,7 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 300 TL üzeri siparişlerde (2'li ve 3'lü setlerde) kargo ücretsiz.</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
+            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 500 TL ve üzeri siparişlerde kargo ücretsiz (ör. 4'lü Tam Bakım Seti).</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
             "margin_top": 0,
             "margin_bottom": 24
           }
@@ -255,7 +255,7 @@
         "proof": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '300'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal ürün</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
+            "custom_liquid": "{%- liquid\n  assign v = product.selected_or_first_available_variant\n  assign limit_text = settings.ucretsiz_kargo_limiti | default: '500'\n  assign limit = limit_text | remove: 'TL' | remove: '.' | remove: ' ' | split: ',' | first | times: 100\n  assign kalan = limit | minus: v.price\n-%}\n<div class=\"cp-proof\">\n  {%- if v.barcode != blank -%}<div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">barcode</span>Barkod: {{ v.barcode }}</div>{%- endif -%}\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">receipt_long</span>Faturalı ve orijinal ürün</div>\n  <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">payments</span>Kapıda ödeme: ödemeyi ürün eline ulaşınca yap</div>\n  {%- if kalan > 0 -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>{{ kalan | money }} daha ekleyin, kargo ücretsiz olsun</div>\n  {%- else -%}\n    <div><span class=\"material-symbols-outlined\" aria-hidden=\"true\">local_shipping</span>Bu üründe kargo ücretsiz</div>\n  {%- endif -%}\n</div>\n<style>\n.cp-proof{display:grid;gap:.8rem;padding:1.4rem 1.6rem;border:1px solid rgba(var(--color-foreground),.12);border-radius:1.2rem;font-size:1.4rem;margin:.4rem 0 1.6rem}\n.cp-proof div{display:flex;align-items:center;gap:.8rem}\n.cp-proof .material-symbols-outlined{font-size:2rem;color:rgb(var(--color-button))}\n</style>"
           }
         },
         "cark_link": {
@@ -290,6 +290,12 @@
           "settings": {
             "custom_liquid": "{%- assign s = all_products['sabah-aksam-serum-ikilisi'] -%}\n{%- if s != blank and s.available -%}\n<a class=\"cp-set\" href=\"{{ s.url }}\">\n  <img src=\"{{ s.featured_image | image_url: width: 160 }}\" alt=\"{{ s.title | escape }}\" width=\"64\" height=\"64\" loading=\"lazy\">\n  <span class=\"cp-set__t\"><small>İKİ SERUMU BİRLİKTE AL</small><strong>{{ s.title }} · {{ s.price | money_without_trailing_zeros }}</strong><em>1 C Vitamini + 1 Purifying · şişe başı ~175 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin:0 0 1.6rem;border:1px solid rgba(var(--color-button),.35);border-radius:1.4rem;background:rgba(var(--color-button),.05);text-decoration:none;color:rgb(var(--color-foreground))}.cp-set img{width:6.4rem;height:6.4rem;object-fit:cover;border-radius:1rem;flex-shrink:0}.cp-set__t{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:0;line-height:1.35}.cp-set__t small{font-size:1.15rem;font-weight:700;color:rgb(var(--color-button));letter-spacing:.03rem}.cp-set__t strong{font-size:1.45rem}.cp-set__t em{font-style:normal;font-size:1.25rem;opacity:.75}.cp-set__b{flex-shrink:0;font-weight:700;font-size:1.35rem;padding:.8rem 1.4rem;border-radius:99rem;border:2px solid rgb(var(--color-button));color:rgb(var(--color-button))}</style>"
           }
+        },
+        "set_card_4": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- assign s4 = all_products['4lu-tam-bakim-seti'] -%}\n{%- if s4 != blank and s4.available -%}\n<a class=\"cp-set cp-set--free\" href=\"{{ s4.url }}\">\n  {{ s4.featured_image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy', alt: '' }}\n  <span class=\"cp-set__t\"><small>TAM KÜR · KARGO BEDAVA</small><strong>{{ s4.title }} · {{ s4.price | money_without_trailing_zeros }}</strong><em>2 C Vitamini + 2 Purifying · şişe başı ~150 TL</em></span>\n  <span class=\"cp-set__b\">İncele</span>\n</a>\n{%- endif -%}\n<style>.cp-set--free{border-color:rgb(var(--color-button));background:rgba(var(--color-button),.09)}</style>\n"
+          }
         }
       },
       "block_order": [
@@ -300,17 +306,18 @@
         "pitch",
         "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
         "buy_buttons",
-        "set_card",
-        "cark_link",
         "trust",
-        "proof",
         "e0a0b690-50df-4ca4-acfd-ce2980696cce",
+        "set_card_4",
+        "set_card",
+        "proof",
         "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
         "description",
         "tab_usage",
         "tab_inci",
         "tab_warn",
-        "tab_ship"
+        "tab_ship",
+        "cark_link"
       ],
       "custom_css": [],
       "settings": {
@@ -605,7 +612,8 @@
         "custom_colors_background": "#DDE8DF",
         "custom_gradient_background": "",
         "custom_colors_text": "#222B26"
-      }
+      },
+      "disabled": true
     },
     "tips": {
       "type": "icon-bar",
@@ -661,7 +669,8 @@
         "slider_mobile": true,
         "padding_top": 40,
         "padding_bottom": 40
-      }
+      },
+      "disabled": true
     },
     "yorumlar": {
       "type": "apps",
@@ -692,11 +701,11 @@
         "eager": false,
         "as_h1": false,
         "show_price": true,
-        "price_note": "2 al, kargo bedava",
+        "price_note": "500 TL üzeri kargo bedava",
         "button_label_2": "",
         "link_2": "",
         "badge": "",
-        "trust": "Orijinal ürün · Kapıda ödeme · 300 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
         "padding": 64,
         "bg_color": "#DEECD7",
         "bg_color_2": "#F7F4EE",
@@ -709,7 +718,8 @@
         "text": "<p>Her akşam 3-4 damla; gözenek ve siyah nokta görünümü azalan, gün boyu daha mat bir cilt.</p>",
         "product": "purifying-arindirici-serum-50-ml",
         "button_label": "Hemen sepete ekle"
-      }
+      },
+      "disabled": true
     },
     "cta2": {
       "type": "cildime-hero",
@@ -722,20 +732,21 @@
         "button_label_2": "",
         "link_2": "",
         "badge": "",
-        "trust": "Orijinal ürün · Kapıda ödeme · 300 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
         "padding": 64,
         "bg_color": "#DDE8DF",
         "bg_color_2": "#F7F4EE",
         "image_alt": "",
         "link": "",
-        "bullets": "Sabah: C Vitamini Aydınlatıcı Serum\nAkşam: Purifying Arındırıcı Serum\n2 serum alana ücretsiz kargo",
+        "bullets": "Sabah: C Vitamini Aydınlatıcı Serum\nAkşam: Purifying Arındırıcı Serum\n500 TL üzeri ücretsiz kargo",
         "image_file": "cildime-hero-duo.jpg",
         "kicker": "Sabah + Akşam rutini",
         "heading": "İki serum, <em>tam bakım</em>",
-        "text": "<p>Sabah C vitamini ile ışıltı, akşam Purifying ile arınma. İkisini birlikte al, kargo bedava.</p>",
+        "text": "<p>Sabah C vitamini ile ışıltı, akşam Purifying ile arınma. İkisini birlikte al, avantajlı fiyattan.</p>",
         "product": "sabah-aksam-serum-ikilisi",
         "button_label": "Sabah–Akşam İkilisi'ni incele"
-      }
+      },
+      "disabled": true
     },
     "kanit": {
       "type": "cildime-proof",
@@ -880,7 +891,8 @@
         "others_label_size": 14,
         "others_2_label_size": 14,
         "others_3_label_size": 14
-      }
+      },
+      "disabled": true
     },
     "garanti": {
       "type": "cildime-proof",
@@ -913,8 +925,8 @@
           "type": "fact",
           "settings": {
             "icon": "local_shipping",
-            "title": "300 TL üzeri ücretsiz kargo",
-            "text": "1-2 iş günü içinde kargoda"
+            "title": "1–2 iş gününde kargoda",
+            "text": "Takip numaran SMS veya e-posta ile gelir"
           }
         }
       },
@@ -993,7 +1005,8 @@
         "note": "Ürün videosu ve içerik bilgileri üreticiden alınmıştır.",
         "color_scheme": "background-1",
         "padding": 56
-      }
+      },
+      "disabled": true
     },
     "guven_bandi": {
       "type": "cildime-proof",
@@ -1063,14 +1076,15 @@
         "button_link": "",
         "color_scheme": "background-2",
         "padding": 48
-      }
+      },
+      "disabled": true
     },
     "chooser": {
       "type": "cildime-chooser",
       "settings": {
         "kicker": "Rutinini tamamla",
         "heading": "İkisi birlikte <em>daha etkili</em>",
-        "text": "<p>Sabah C vitamini, akşam Purifying. İki serumu birlikte al, kargo bedava.</p>",
+        "text": "<p>Sabah C vitamini, akşam Purifying. İki serumu birlikte al, avantajlı fiyattan.</p>",
         "product_1": "c-vitamini-aydinlatici-serum-50-ml",
         "question_1": "☀️ Cildin solgun ve lekeli mi görünüyor?",
         "image_1": "cildime-banner-vc.jpg",
@@ -1080,7 +1094,7 @@
         "image_2": "cildime-banner-pf.jpg",
         "tags_2": "Mat görünüm, Gözenek, Siyah nokta, Akşam rutini",
         "duo_heading": "İkisi de mi? Sabah–Akşam İkilisi",
-        "duo_text": "1 C Vitamini + 1 Purifying, kargo bedava",
+        "duo_text": "1 C Vitamini + 1 Purifying, tek pakette",
         "duo_label": "İkiliyi sepete ekle",
         "color_scheme": "background-1",
         "padding": 56,
@@ -1091,19 +1105,19 @@
   },
   "order": [
     "main",
+    "benefits",
+    "kanit",
+    "faq",
+    "garanti",
+    "chooser",
+    "related-products",
     "video",
     "guven_bandi",
-    "kanit",
-    "benefits",
     "karsilastirma",
     "cta1",
     "ritual",
     "tips",
     "yorumlar",
-    "faq",
-    "garanti",
-    "cta2",
-    "chooser",
-    "related-products"
+    "cta2"
   ]
 }
