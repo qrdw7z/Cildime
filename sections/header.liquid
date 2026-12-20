@@ -717,26 +717,30 @@
   customElements.define('static-header', StaticHeader);
 {% endjavascript %}
 
+{%- liquid
+  assign home_url = request.origin | append: '/'
+  assign socials = settings.social_instagram_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_facebook_link | append: '|' | append: settings.social_youtube_link | append: '|' | append: settings.social_twitter_link | append: '|' | append: settings.social_pinterest_link | split: '|'
+  assign alt_names = settings.seo_alt_names | split: ','
+-%}
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
     "name": {{ shop.name | json }},
-    {% if settings.logo %}
-      "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
-    {% endif %}
+    "url": {{ home_url | json }},
+    {%- if settings.logo %}
+    "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+    {%- endif %}
+    {%- if shop.email != blank %}
+    "email": {{ shop.email | json }},
+    {%- endif %}
     "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ request.origin | append: page.url | json }}
+      {%- assign first = true -%}
+      {%- for s in socials -%}
+        {%- assign s_clean = s | strip -%}
+        {%- if s_clean != blank -%}{%- unless first -%},{%- endunless -%}{{ s_clean | json }}{%- assign first = false -%}{%- endif -%}
+      {%- endfor -%}
+    ]
   }
 </script>
 
@@ -744,15 +748,20 @@
   {% assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" %}
   <script type="application/ld+json">
     {
-      "@context": "http://schema.org",
+      "@context": "https://schema.org",
       "@type": "WebSite",
       "name": {{ shop.name | json }},
+      {%- if alt_names.size > 0 %}
+      "alternateName": [
+        {%- for n in alt_names -%}{{ n | strip | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+      ],
+      {%- endif %}
+      "url": {{ home_url | json }},
       "potentialAction": {
         "@type": "SearchAction",
         "target": {{ potential_action_target | json }},
         "query-input": "required name=search_term_string"
-      },
-      "url": {{ request.origin | append: page.url | json }}
+      }
     }
   </script>
 {%- endif -%}
