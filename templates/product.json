@@ -192,7 +192,7 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>Siparişleriniz 1-2 iş günü içinde kargoya verilir. Ambalajı açılmamış ve kullanılmamış ürünleri teslimattan itibaren 14 gün içinde iade edebilirsiniz. Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
+            "content": "<p>Siparişleriniz 1-2 iş günü içinde kargoya verilir. Ambalajı açılmamış ve kullanılmamış ürünleri teslimattan itibaren 30 gün içinde iade edebilirsiniz. Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
             "margin_top": 0,
             "margin_bottom": 24
           }
@@ -220,7 +220,7 @@
             "heading_1": "Orijinal ürün",
             "icon_2": "undo",
             "icon_2_fill": false,
-            "heading_2": "14 gün iade",
+            "heading_2": "30 gün iade",
             "icon_3": "local_shipping",
             "icon_3_fill": false,
             "heading_3": "1-2 iş gününde kargoda",

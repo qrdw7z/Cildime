@@ -178,7 +178,7 @@
             "collapse_icon": "carret",
             "display_top_border": true,
             "open": false,
-            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 500 TL ve üzeri siparişlerde kargo ücretsiz (ör. 4'lü Tam Bakım Seti).</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
+            "content": "<p>🚚 Siparişleriniz 1-2 iş günü içinde kargoya verilir.</p><p>🎁 500 TL ve üzeri siparişlerde kargo ücretsiz (ör. 4'lü Tam Bakım Seti).</p><p>💳 Kapıda ödeme ile ödemeyi ürün eline ulaşınca yapın.</p><p>↩️ Ambalajı açılmamış ve kullanılmamış ürünleri 30 gün içinde iade edebilirsiniz.</p><p>🧼 Hijyen gereği ambalajı açılmış kozmetik ürünlerde iade kabul edilmez.</p>",
             "margin_top": 0,
             "margin_bottom": 24
           }
@@ -199,7 +199,7 @@
             "heading_1": "Orijinal ürün",
             "icon_2": "undo",
             "icon_2_fill": false,
-            "heading_2": "14 gün iade",
+            "heading_2": "30 gün iade",
             "icon_3": "local_shipping",
             "icon_3_fill": false,
             "heading_3": "1-2 iş gününde kargoda",
@@ -477,8 +477,8 @@
           "type": "fact",
           "settings": {
             "icon": "undo",
-            "title": "14 gün iade",
-            "text": "Açılmamış ürünü 14 gün içinde iade et"
+            "title": "30 gün iade",
+            "text": "Açılmamış ürünü 30 gün içinde iade et"
           }
         },
         "f2": {
@@ -506,7 +506,7 @@
       ],
       "settings": {
         "heading": "Sıfır riskle dene",
-        "subheading": "Ödemeyi ürün eline ulaşınca yaparsın; açılmamış ürünü 14 gün içinde iade edebilirsin.",
+        "subheading": "Ödemeyi ürün eline ulaşınca yaparsın; açılmamış ürünü 30 gün içinde iade edebilirsin.",
         "columns": 2,
         "button_label": "Seti sepete ekle",
         "button_link": "/products/sabah-aksam-serum-ikilisi",
@@ -545,8 +545,8 @@
           "type": "fact",
           "settings": {
             "icon": "undo",
-            "title": "14 gün iade",
-            "text": "Ambalajı açılmamış ürünü 14 gün içinde iade edebilirsin."
+            "title": "30 gün iade",
+            "text": "Ambalajı açılmamış ürünü 30 gün içinde iade edebilirsin."
           }
         },
         "g4": {

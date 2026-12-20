@@ -218,7 +218,7 @@
             "heading_1": "Orijinal ürün",
             "icon_2": "undo",
             "icon_2_fill": false,
-            "heading_2": "14 gün iade",
+            "heading_2": "30 gün iade",
             "icon_3": "local_shipping",
             "icon_3_fill": false,
             "heading_3": "1-2 iş gününde kargoda",
@@ -649,7 +649,7 @@
             "icon": "assignment_return",
             "filled_icon": false,
             "title": "Kolay İade",
-            "text": "<p>Açılmamış ürünlerde 14 gün içinde iade.</p>"
+            "text": "<p>Açılmamış ürünlerde 30 gün içinde iade.</p>"
           }
         }
       },
@@ -767,7 +767,7 @@
         "button_label_2": "",
         "link_2": "",
         "badge": "",
-        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 30 gün iade",
         "padding": 64,
         "bg_color": "#F8E7D4",
         "bg_color_2": "#FAF4EC",
@@ -794,7 +794,7 @@
         "button_label_2": "",
         "link_2": "",
         "badge": "",
-        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 30 gün iade",
         "padding": 64,
         "bg_color": "#DDE8DF",
         "bg_color_2": "#F7F4EE",
@@ -833,7 +833,7 @@
           "type": "fact",
           "settings": {
             "icon": "undo",
-            "title": "14 gün iade",
+            "title": "30 gün iade",
             "text": "Açılmamış üründe koşulsuz"
           }
         },
@@ -971,8 +971,8 @@
           "type": "fact",
           "settings": {
             "icon": "undo",
-            "title": "14 gün iade",
-            "text": "Açılmamış ürünü 14 gün içinde iade et"
+            "title": "30 gün iade",
+            "text": "Açılmamış ürünü 30 gün içinde iade et"
           }
         },
         "f2": {
@@ -1000,7 +1000,7 @@
       ],
       "settings": {
         "heading": "Sıfır riskle dene",
-        "subheading": "Ödemeyi ürün eline ulaşınca yaparsın; açılmamış ürünü 14 gün içinde iade edebilirsin.",
+        "subheading": "Ödemeyi ürün eline ulaşınca yaparsın; açılmamış ürünü 30 gün içinde iade edebilirsin.",
         "columns": 2,
         "button_label": "Paketini seç",
         "button_link": "#paket-sec",
@@ -1019,7 +1019,7 @@
         "button_label_2": "Purifying Serum",
         "link_2": "/products/purifying-arindirici-serum-50-ml",
         "badge": "500 TL üzeri kargo bedava",
-        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 14 gün iade",
+        "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 30 gün iade",
         "padding": 56,
         "bg_color": "#DDE8DF",
         "bg_color_2": "#F7F4EE",
@@ -1089,8 +1089,8 @@
           "type": "fact",
           "settings": {
             "icon": "undo",
-            "title": "14 gün iade",
-            "text": "Ambalajı açılmamış ürünü 14 gün içinde iade edebilirsin."
+            "title": "30 gün iade",
+            "text": "Ambalajı açılmamış ürünü 30 gün içinde iade edebilirsin."
           }
         },
         "g4": {
@@ -1138,7 +1138,7 @@
         "panel_heading": "Paketini seç",
         "save_label": "indirim",
         "button_label": "Kapıda ödemeyle al",
-        "trust": "Kapıda ödeme · 1–2 iş gününde kargo · Orijinal ve faturalı · 14 gün iade",
+        "trust": "Kapıda ödeme · 1–2 iş gününde kargo · Orijinal ve faturalı · 30 gün iade",
         "sticky_bar": true,
         "sticky_text": "Kapıda ödeme · 329 TL’den başlayan paketler",
         "sticky_label": "Paketini seç",
