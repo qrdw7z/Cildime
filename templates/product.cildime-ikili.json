@@ -368,7 +368,7 @@
         "visibility": "always-display",
         "caption": "",
         "title": "Sıkça Sorulan Sorular",
-        "title_highlight_color": "#0F4C3A",
+        "title_highlight_color": "#121212",
         "heading_size": "h1",
         "heading_alignment": "center",
         "layout": "none",
@@ -390,7 +390,7 @@
       "settings": {
         "display_id": false,
         "title": "Rutinini tamamla",
-        "title_highlight_color": "#0F4C3A",
+        "title_highlight_color": "#121212",
         "heading_size": "h2",
         "products_to_show": 4,
         "columns_desktop": 4,
@@ -439,7 +439,7 @@
         "display_id": false,
         "visibility": "always-display",
         "title": "Sabah–akşam <em>serum rutini</em>",
-        "title_highlight_color": "#0F4C3A",
+        "title_highlight_color": "#121212",
         "heading_size": "h1",
         "color_scheme": "custom",
         "cards_color_scheme": "background-1",
@@ -457,7 +457,7 @@
         "slider_mobile": false,
         "padding_top": 48,
         "padding_bottom": 48,
-        "custom_colors_background": "#DDE8DF",
+        "custom_colors_background": "#F3EE5B",
         "custom_gradient_background": "",
         "custom_colors_text": "#222B26"
       }

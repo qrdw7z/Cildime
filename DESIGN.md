@@ -1,49 +1,49 @@
 # Cildime — DESIGN.md
 
 ## Brand overview
-Cildime sells two original skincare serums (C Vitamini Aydınlatıcı, Purifying Arındırıcı) and bundles of them, to women and men in Türkiye, mostly arriving from Instagram/TikTok ads on a phone. Payment is cash/card on delivery (Releasit COD form on the cart page). Buyers should feel: "this is real, it's cheap enough, I pay only when it arrives, and I can order in 10 seconds."
+Cildime sells two original skincare serums (C Vitamini Aydınlatıcı, Purifying Arındırıcı) and bundles of them in Türkiye. Buyers arrive mostly from Instagram/TikTok ads on a phone and pay at the door (Releasit COD form on the cart page). The site should stop the scroll like a campaign poster, then make buying a pack take seconds.
 
 ## Design thesis
-A one-product conversion store: the offer is the hero — pick a pack, pay at the door — and everything below only removes doubt.
+A campaign magazine you can buy from: giant condensed headlines, lemon-and-ink pages, chunky black-outlined cards — and the pack picker is always the loudest thing on the page.
 
 ## Colors
 | Name | Value | Token / setting | Role |
 | --- | --- | --- | --- |
-| Deep green | #0F4C3A | colors_accent_1 / accent-1 | Brand, primary buttons, hero surface, footer |
-| Ink | #222B26 | colors_text | Body text on light surfaces |
-| Paper | #F7F4EE | colors_background_1 / background-1 | Default page surface |
-| Mint | #DDE8DF | colors_background_2 / background-2 | Alternate band surface |
-| Citrus | #F2A65A | section setting `accent` on Cildime offer | Punctuation only: savings tag, "most chosen" ribbon. Always dark text (#3A1F05) on it |
-| White | #FFFFFF | solid button labels | Text on deep green |
-
-Rules: green dominates, paper is the canvas, citrus appears at most twice per screen. Text on green is white or paper (contrast > 9:1).
+| Ink | #121212 | colors_text, colors_accent_1 / accent-1 | Text, primary buttons, outlines, footer, announcement |
+| Paper | #FFFEF6 | colors_background_1 / background-1 | Default page surface |
+| Lemon | #F3EE5B | colors_background_2 / background-2 | Hero, alternate bands, selected state |
+| Violet | #5B2EE8 | colors_accent_2 / accent-2 | Punctuation: headline accent, ribbons, "Kargo bedava" chip, focus ring. White text on it |
+| Lilac | #C9B8FF | section colors only | Secondary band and tiles, always ink text |
+| White | #FFFFFF | solid button labels | Text on ink / violet |
+Rules: ink on lemon/paper/lilac; white on ink/violet. Never violet text on ink. Lemon text only on ink.
 
 ## Typography
-- Headings: Poppins 700 (type_header_font poppins_n7), heading_scale 130. Fallback: sans-serif. Line-height 1.05–1.15, sentence case, letter-spacing -0.01em on display sizes.
-- Body: Harmonia Sans 400 (type_body_font). Fallback: sans-serif. 1.5 line-height, 15–17px.
-- Prices: heading font, 700. Compare-at price body font, struck, 70% opacity.
-- No italics for emphasis (legacy `<em>` in headings is rendered upright in green by the offer section).
+- Display: Anton 400 (type_header_font anton_n4), heading_scale 140, UPPERCASE via cildime-cards.css, line-height ~0.98 (Turkish İ/Ö dots need room), fallback sans-serif.
+- Body: Harmonia Sans 400/600/800 (type_body_font). 15–18px, 1.45 line-height.
+- Buttons and labels: body font 800, uppercase, +0.04em tracking.
+- Prices: Anton, ink.
 
 ## Spacing and composition
-- Page width 1400px (settings.page_width). Section vertical padding 48–72px desktop, 32–48px mobile.
-- Radii: buttons 6px, cards 12px, offer panel 20px, media 12–20px.
-- Shadows: only on the offer panel (0 20px 60px rgba(0,0,0,.25) on green).
-- Homepage lineup: Offer hero → Serum chooser → What's inside (brand imagery) → FAQ → Risk-free guarantee. Nothing else.
+- Page width 1400px. Section padding 56–72px desktop, ~60% of that on mobile.
+- Radii: buttons pill (40), cards/media 18px, offer panel 20px.
+- Outlines: 2–3px solid ink on cards, tiles, offer panel, hero image.
+- Shadows: hard offset only (6–10px 6–10px 0 ink). No soft blur shadows.
+- Homepage lineup: Offer hero (lemon) → Ink ticker → Magazine collage → Formül → SSS → Lilac ticker → Sıfır riskle dene.
 
 ## Components
-- Primary button: deep green fill, white label, 6px radius, min-height 52px, full width on mobile.
-- Offer card (radio): paper surface, 2px border rgba(ink,.12); checked = 2px deep green border + mint tint; shows thumbnail, title, variant, price, compare-at, savings tag.
-- Sticky buy bar (mobile, homepage): deep green, appears when the offer panel leaves the viewport, jumps back to it.
-- Product sticky ATC: theme `sticky_atc` block on product templates.
-- Header: logo left, main-menu, search/account/cart; announcement ticker in accent-1 above.
-- Footer: accent-1, text + footer menu + email signup, legal links band.
+- Primary button: ink pill, white uppercase label, min-height 52–60px.
+- Offer option card: white, 2px ink outline; hover/checked = lemon fill + 4px hard shadow.
+- Magazine tile (cildime-magazine): full-bleed product photo, outlined label plate with Anton headline, price, "İncele" pill. Sizes: large (7/12, 2 rows), small (5/12), wide (12/12).
+- Ticker band (cildime-ticker): Anton uppercase marquee with pause button; stops under prefers-reduced-motion.
+- Product cards: theme card with uppercase titles; one "Sepete ekle" button (Releasit button hidden in cards).
+- Header: paper background, ink nav, ink announcement bar. Footer: ink.
 
 ## Dos and don'ts
-- Do show price, compare-at price and "kapıda ödeme" next to every buy button.
-- Do keep shipping copy identical everywhere and matching the real checkout rates.
-- Don't add new trust bands; there is one (garanti) at the end of the homepage.
-- Don't use fake reviews, invented customer photos or before/after claims.
-- Don't use asset filenames for merchant imagery in new sections — use image_picker.
+- Do keep price, compare-at price, "Kapıda öde" and the 500 TL free-shipping rule next to every buy button.
+- Do use real product imagery only; no stock people, no fake UGC, no before/after.
+- Don't use soft drop shadows, gradients or beige.
+- Don't put more than one lemon and one lilac band on the same screen.
+- Don't use italics; emphasis = violet color or weight.
 
 ## Motion philosophy
-Almost none: speed is the brand. Only the sticky buy bar slides in (transform, 200ms ease-out), disabled under prefers-reduced-motion.
+Loud type, quiet motion: tickers scroll slowly with a pause button, cards nudge 2px on hover, the mobile buy bar slides up. Everything stops under prefers-reduced-motion.

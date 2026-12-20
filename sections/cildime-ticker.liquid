@@ -1,0 +1,58 @@
+{%- comment -%} Kampanya bandı: boydan boya kayan büyük metin, durdur/başlat butonlu. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="ctk" style="--ctk-bg: {{ s.bg }}; --ctk-fg: {{ s.fg }}; --ctk-speed: {{ s.speed }}s;" data-ctk>
+  <div class="ctk__track" aria-hidden="true">
+    {%- for i in (1..2) -%}
+      <div class="ctk__row">
+        {%- for block in section.blocks -%}
+          <span class="ctk__item" {% if forloop.parentloop.first %}{{ block.shopify_attributes }}{% endif %}>{{ block.settings.text }}</span><span class="ctk__dot">✶</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <p class="visually-hidden">{% for block in section.blocks %}{{ block.settings.text }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+  <button type="button" class="ctk__toggle" aria-pressed="false" data-ctk-toggle>
+    <span class="visually-hidden">{{ s.pause_label }}</span>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg>
+  </button>
+</div>
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ section.id }} [data-ctk]');
+    if (!root) return;
+    var btn = root.querySelector('[data-ctk-toggle]');
+    btn.addEventListener('click', function () {
+      var paused = root.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    });
+  })();
+</script>
+{%- style -%}
+  #shopify-section-{{ section.id }}{overflow:hidden}
+  #shopify-section-{{ section.id }} .ctk{position:relative;overflow:hidden;background:var(--ctk-bg);color:var(--ctk-fg);padding:{{ s.padding }}px 0;transform:rotate({{ s.tilt }}deg);margin:{{ s.tilt | abs | times: 6 }}px -2%}
+  #shopify-section-{{ section.id }} .ctk__track{display:flex;width:max-content;animation:ctk-move var(--ctk-speed) linear infinite}
+  #shopify-section-{{ section.id }} .ctk.is-paused .ctk__track{animation-play-state:paused}
+  .ctk__row{display:flex;align-items:center;flex-shrink:0}
+  .ctk__item{font-family:var(--font-heading-family);text-transform:uppercase;font-size:clamp(2.6rem,4.4vw,5.6rem);line-height:1;white-space:nowrap;padding:0 2.4rem}
+  .ctk__dot{font-size:clamp(1.8rem,2.6vw,3.2rem);opacity:.9}
+  .ctk__toggle{position:absolute;right:1rem;top:50%;transform:translateY(-50%);width:3.2rem;height:3.2rem;border-radius:50%;border:2px solid currentColor;background:var(--ctk-bg);color:var(--ctk-fg);display:grid;place-items:center;cursor:pointer}
+  .ctk__toggle:focus-visible{outline:3px solid var(--ctk-fg);outline-offset:2px}
+  @keyframes ctk-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){#shopify-section-{{ section.id }} .ctk__track{animation:none}}
+{%- endstyle -%}
+{% schema %}
+{
+  "name": "Kampanya bandı",
+  "tag": "section",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Arka plan", "default": "#121212" },
+    { "type": "color", "id": "fg", "label": "Yazı rengi", "default": "#F3EE5B" },
+    { "type": "range", "id": "speed", "label": "Hız (saniye, büyük = yavaş)", "min": 10, "max": 80, "step": 2, "unit": "s", "default": 36 },
+    { "type": "range", "id": "tilt", "label": "Eğim", "min": -4, "max": 4, "step": 1, "unit": "°", "default": 0 },
+    { "type": "range", "id": "padding", "label": "Dikey boşluk", "min": 4, "max": 48, "step": 2, "unit": "px", "default": 18 },
+    { "type": "text", "id": "pause_label", "label": "Durdur butonu etiketi (ekran okuyucu)", "default": "Kayan yazıyı durdur veya başlat" }
+  ],
+  "blocks": [ { "type": "text", "name": "Metin", "settings": [ { "type": "text", "id": "text", "label": "Metin", "default": "Kapıda öde" } ] } ],
+  "presets": [ { "name": "Kampanya bandı", "blocks": [ { "type": "text" }, { "type": "text" } ] } ]
+}
+{% endschema %}

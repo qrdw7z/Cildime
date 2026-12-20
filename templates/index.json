@@ -19,7 +19,7 @@
             "mobile_image": "shopify://shop_images/mobill.png",
             "image_overlay_opacity": 0,
             "heading": "",
-            "title_highlight_color": "#0f4c3a",
+            "title_highlight_color": "#121212",
             "heading_size": "h1",
             "subheading": "",
             "button_label": "Serumu keşfet",
@@ -48,7 +48,7 @@
           "settings": {
             "image_overlay_opacity": 0,
             "heading": "Image slide",
-            "title_highlight_color": "#0f4c3a",
+            "title_highlight_color": "#121212",
             "heading_size": "h1",
             "subheading": "Tell your brand's story through images",
             "button_label": "Button label",
@@ -385,7 +385,7 @@
           "type": "heading",
           "settings": {
             "title": "Neden <em>bu serum?</em>",
-            "title_highlight_color": "#8A6A3B",
+            "title_highlight_color": "#5B2EE8",
             "heading_size": "h1"
           }
         },
@@ -424,9 +424,9 @@
         "custom_colors_background": "#EFE6D8",
         "custom_gradient_background": "",
         "custom_colors_text": "#2E2A22",
-        "custom_colors_solid_button_background": "#8A6A3B",
+        "custom_colors_solid_button_background": "#5B2EE8",
         "custom_colors_solid_button_text": "#FFFFFF",
-        "custom_colors_outline_button": "#8A6A3B"
+        "custom_colors_outline_button": "#5B2EE8"
       },
       "disabled": true
     },
@@ -464,7 +464,7 @@
         "display_id": false,
         "visibility": "always-display",
         "title": "3 adımda <em>serum ritüeli</em>",
-        "title_highlight_color": "#8A6A3B",
+        "title_highlight_color": "#5B2EE8",
         "heading_size": "h1",
         "color_scheme": "custom",
         "cards_color_scheme": "background-1",
@@ -528,7 +528,7 @@
         "display_id": false,
         "visibility": "always-display",
         "title": "Serumdan <em>en iyi sonuç</em> için",
-        "title_highlight_color": "#8A6A3B",
+        "title_highlight_color": "#5B2EE8",
         "heading_size": "h2",
         "color_scheme": "background-1",
         "icon_layout": "vertical",
@@ -596,7 +596,7 @@
         "visibility": "always-display",
         "caption": "",
         "title": "Sıkça Sorulan Sorular",
-        "title_highlight_color": "#8A6A3B",
+        "title_highlight_color": "#5B2EE8",
         "heading_size": "h2",
         "heading_alignment": "center",
         "layout": "none",
@@ -663,7 +663,7 @@
         "display_id": false,
         "visibility": "always-display",
         "title": "Neden <em>Cildime?</em>",
-        "title_highlight_color": "#0f4c3a",
+        "title_highlight_color": "#121212",
         "heading_size": "h1",
         "text": "",
         "color_scheme": "background-1",
@@ -711,7 +711,7 @@
           "type": "heading",
           "settings": {
             "title": "Cildine iyi gelen <em>bakım</em>",
-            "title_highlight_color": "#0f4c3a",
+            "title_highlight_color": "#121212",
             "heading_size": "h1"
           }
         },
@@ -796,8 +796,8 @@
         "badge": "",
         "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 30 gün iade",
         "padding": 64,
-        "bg_color": "#DDE8DF",
-        "bg_color_2": "#F7F4EE",
+        "bg_color": "#F3EE5B",
+        "bg_color_2": "#FFFEF6",
         "image_alt": "",
         "link": "",
         "bullets": "Sabah: C Vitamini Aydınlatıcı Serum\nAkşam: Purifying Arındırıcı Serum\n500 TL üzeri ücretsiz kargo",
@@ -932,7 +932,7 @@
       ],
       "settings": {
         "title": "Leke görünümüne <em>neden serum?</em>",
-        "title_highlight_color": "#0F4C3A",
+        "title_highlight_color": "#121212",
         "heading_size": "h1",
         "text": "<p>Çoğu kişinin denediği alternatiflerle karşılaştırma.</p>",
         "button_label": "Hemen sepete ekle",
@@ -946,8 +946,8 @@
         "others_2_label_size": 14,
         "others_3_label": "Losyon",
         "others_3_label_size": 14,
-        "checkmark_color": "#0F4C3A",
-        "checkmark_bg_color": "#0F4C3A",
+        "checkmark_color": "#121212",
+        "checkmark_bg_color": "#121212",
         "x_color": "#B00020",
         "x_bg_color": "#F3DCDC",
         "highlighted_color_scheme": "background-2",
@@ -1021,8 +1021,8 @@
         "badge": "500 TL üzeri kargo bedava",
         "trust": "Orijinal ürün · Kapıda ödeme · 500 TL üzeri ücretsiz kargo · 30 gün iade",
         "padding": 56,
-        "bg_color": "#DDE8DF",
-        "bg_color_2": "#F7F4EE",
+        "bg_color": "#F3EE5B",
+        "bg_color_2": "#FFFEF6",
         "image_alt": "",
         "link": "",
         "bullets": "C Vitamini Aydınlatıcı Serum: ışıltı ve daha eşit ton\nPurifying Arındırıcı Serum: arınmış ve mat görünüm\n500 TL üzeri kargo bedava, kapıda ödeme",
@@ -1056,7 +1056,8 @@
         "padding": 56,
         "duo_product": "sabah-aksam-serum-ikilisi",
         "duo_product_2": "4lu-tam-bakim-seti"
-      }
+      },
+      "disabled": true
     },
     "guven_bandi": {
       "type": "cildime-proof",
@@ -1132,7 +1133,7 @@
     "offer": {
       "type": "cildime-offer",
       "settings": {
-        "heading": "Cildine iki serum. <em>Ödemeyi kapıda yap.</em>",
+        "heading": "Cildine iki serum. <em>Kapıda öde.</em>",
         "text": "<p>Lekeli görünen cilde C Vitamini, yağlanan ve gözenekli görünen cilde Purifying. Paketini seç, siparişin 1–2 iş gününde kargoda.</p>",
         "image": "shopify://shop_images/cildime-sabah-aksam-serum-ikilisi.jpg",
         "panel_heading": "Paketini seç",
@@ -1142,12 +1143,13 @@
         "sticky_bar": true,
         "sticky_text": "Kapıda ödeme · 399 TL’den başlayan paketler",
         "sticky_label": "Paketini seç",
-        "bg_color": "#0F4C3A",
-        "accent": "#F2A65A",
-        "padding": 64,
+        "bg_color": "#F3EE5B",
+        "accent": "#5B2EE8",
+        "padding": 56,
         "free_ship_min": 500,
         "free_label": "Kargo bedava",
-        "free_note": "500 TL ve üzeri siparişlerde kargo ücretsiz"
+        "free_note": "500 TL ve üzeri siparişlerde kargo ücretsiz",
+        "text_color": "#121212"
       },
       "blocks": {
         "ikili": {
@@ -1197,14 +1199,172 @@
         "vc",
         "pf"
       ]
+    },
+    "bant1": {
+      "type": "cildime-ticker",
+      "settings": {
+        "bg": "#121212",
+        "fg": "#F3EE5B",
+        "speed": 36,
+        "tilt": 0,
+        "padding": 18,
+        "pause_label": "Kayan yazıyı durdur veya başlat"
+      },
+      "blocks": {
+        "t1": {
+          "type": "text",
+          "settings": {
+            "text": "Kapıda öde"
+          }
+        },
+        "t2": {
+          "type": "text",
+          "settings": {
+            "text": "500 TL üzeri kargo bedava"
+          }
+        },
+        "t3": {
+          "type": "text",
+          "settings": {
+            "text": "30 gün iade"
+          }
+        },
+        "t4": {
+          "type": "text",
+          "settings": {
+            "text": "Orijinal ve faturalı"
+          }
+        },
+        "t5": {
+          "type": "text",
+          "settings": {
+            "text": "1–2 iş gününde kargoda"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ]
+    },
+    "bant2": {
+      "type": "cildime-ticker",
+      "settings": {
+        "bg": "#C9B8FF",
+        "fg": "#121212",
+        "speed": 44,
+        "tilt": -1,
+        "padding": 16,
+        "pause_label": "Kayan yazıyı durdur veya başlat"
+      },
+      "blocks": {
+        "u1": {
+          "type": "text",
+          "settings": {
+            "text": "Sabah C vitamini"
+          }
+        },
+        "u2": {
+          "type": "text",
+          "settings": {
+            "text": "Akşam Purifying"
+          }
+        },
+        "u3": {
+          "type": "text",
+          "settings": {
+            "text": "Ödeme kapıda"
+          }
+        },
+        "u4": {
+          "type": "text",
+          "settings": {
+            "text": "Açılmamış üründe 30 gün iade"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ]
+    },
+    "dergi": {
+      "type": "cildime-magazine",
+      "settings": {
+        "heading": "Cildin ne istiyor?",
+        "cta_label": "İncele",
+        "from_suffix": "’den",
+        "bg": "#FFFEF6",
+        "padding": 72
+      },
+      "blocks": {
+        "m1": {
+          "type": "tile",
+          "settings": {
+            "product": "c-vitamini-aydinlatici-serum-50-ml",
+            "image": "shopify://shop_images/c-vitamini-serum-cildime-1.jpg",
+            "headline": "Leke görünümüne C vitamini",
+            "size": "large",
+            "color": "#F3EE5B",
+            "text_color": "#121212"
+          }
+        },
+        "m2": {
+          "type": "tile",
+          "settings": {
+            "product": "purifying-arindirici-serum-50-ml",
+            "image": "shopify://shop_images/purifying-serum-cildime-1.jpg",
+            "headline": "Yağlanmaya Purifying",
+            "size": "small",
+            "color": "#C9B8FF",
+            "text_color": "#121212"
+          }
+        },
+        "m3": {
+          "type": "tile",
+          "settings": {
+            "product": "sabah-aksam-serum-ikilisi",
+            "image": "shopify://shop_images/cildime-sabah-aksam-serum-ikilisi.jpg",
+            "headline": "Sabah + akşam ikilisi",
+            "size": "small",
+            "color": "#5B2EE8",
+            "text_color": "#FFFFFF"
+          }
+        },
+        "m4": {
+          "type": "tile",
+          "settings": {
+            "product": "4lu-tam-bakim-seti",
+            "image": "shopify://shop_images/4lu-tam-bakim-seti-cildime.jpg",
+            "headline": "Tam kür. Kargo bedava.",
+            "size": "wide",
+            "color": "#121212",
+            "text_color": "#F3EE5B"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ]
     }
   },
   "order": [
     "offer",
-    "chooser",
+    "bant1",
+    "dergi",
     "kanit",
     "faq",
+    "bant2",
     "garanti",
+    "chooser",
     "hero",
     "guven_bandi",
     "cfca4268-6358-426c-98ab-d292aeef11e5",

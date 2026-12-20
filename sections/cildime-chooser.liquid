@@ -97,34 +97,34 @@
 {%- style -%}
   #shopify-section-{{ section.id }} .cc { padding: {{ s.padding }}px 0; }
   .cc__head { text-align: center; max-width: 64rem; margin: 0 auto 3.2rem; }
-  .cc__kicker { margin: 0 0 .8rem; font-weight: 700; font-size: 1.3rem; letter-spacing: .06rem; color: #0F4C3A; }
+  .cc__kicker { margin: 0 0 .8rem; font-weight: 700; font-size: 1.3rem; letter-spacing: .06rem; color: #121212; }
   .cc__title { margin: 0; font-size: clamp(2.6rem, 3.4vw, 4rem); line-height: 1.12; }
-  .cc__title em { color: #0F4C3A; }
+  .cc__title em { color: #121212; }
   .cc__text { margin-top: 1rem; font-size: 1.6rem; opacity: .8; }
   .cc__text p { margin: 0; }
   .cc__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
   .cc__card { display: grid; grid-template-columns: 42% 1fr; align-items: center; gap: 2rem; padding: 1.6rem; border-radius: 2.4rem; text-decoration: none; color: #222B26; border: 2px solid transparent; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
   .cc__card--warm { background: linear-gradient(180deg, #F8E7D4, #FAF4EC); }
-  .cc__card--fresh { background: linear-gradient(180deg, #DEECD7, #F7F4EE); }
-  .cc__card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15, 76, 58, .14); border-color: rgba(15, 76, 58, .25); }
+  .cc__card--fresh { background: linear-gradient(180deg, #DEECD7, #FFFEF6); }
+  .cc__card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(18,18,18, .14); border-color: rgba(18,18,18, .25); }
   .cc__img img { width: 100%; height: auto; display: block; border-radius: 1.6rem; }
   .cc__body { display: flex; flex-direction: column; gap: .8rem; }
-  .cc__q { font-size: 1.35rem; font-weight: 700; color: #0F4C3A; }
+  .cc__q { font-size: 1.35rem; font-weight: 700; color: #121212; }
   .cc__name { font-size: 2rem; font-weight: 700; line-height: 1.2; }
   .cc__tags { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .cc__tags span { font-size: 1.2rem; font-weight: 600; background: rgba(255, 255, 255, .8); border: 1px solid rgba(15, 76, 58, .15); border-radius: 99rem; padding: .3rem .9rem; }
+  .cc__tags span { font-size: 1.2rem; font-weight: 600; background: rgba(255, 255, 255, .8); border: 1px solid rgba(18,18,18, .15); border-radius: 99rem; padding: .3rem .9rem; }
   .cc__price { display: flex; align-items: baseline; gap: .8rem; }
-  .cc__price strong { font-size: 2rem; color: #0F4C3A; }
+  .cc__price strong { font-size: 2rem; color: #121212; }
   .cc__price s { font-size: 1.4rem; opacity: .55; }
-  .cc__cta { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: 1.45rem; color: #0F4C3A; }
+  .cc__cta { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: 1.45rem; color: #121212; }
   .cc__cta .material-symbols-outlined { font-size: 2rem; transition: transform .2s ease; }
   .cc__card:hover .cc__cta .material-symbols-outlined { transform: translateX(4px); }
-  .cc__duo { margin-top: 2.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem; padding: 1.8rem 2.4rem; border-radius: 2rem; background: #0F4C3A; color: #fff; }
+  .cc__duo { margin-top: 2.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem; padding: 1.8rem 2.4rem; border-radius: 2rem; background: #121212; color: #fff; }
   .cc__duo-text { display: flex; flex-direction: column; gap: .3rem; }
   .cc__duo-text strong { font-size: 1.9rem; }
   .cc__duo-text span { font-size: 1.4rem; opacity: .85; }
   .cc__duo-more { font-size: 1.35rem; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: .3rem; margin-top: .3rem; }
-  .cc__duo-btn { background: #fff !important; color: #0F4C3A !important; min-height: 5.2rem; padding: 0 2.8rem; font-size: 1.6rem; display: inline-flex; align-items: center; gap: .8rem; --color-button: 255, 255, 255; --color-button-text: 15, 76, 58; }
+  .cc__duo-btn { background: #fff !important; color: #121212 !important; min-height: 5.2rem; padding: 0 2.8rem; font-size: 1.6rem; display: inline-flex; align-items: center; gap: .8rem; --color-button: 255, 255, 255; --color-button-text: 15, 76, 58; }
   @media screen and (max-width: 749px) {
     #shopify-section-{{ section.id }} .cc { padding: {{ s.padding | times: 0.6 | round }}px 0; }
     .cc__head { margin-bottom: 2rem; }

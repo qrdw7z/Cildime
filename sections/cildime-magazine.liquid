@@ -1,0 +1,86 @@
+{%- comment -%} Dergi kolajı: asimetrik ürün karoları, dev başlık, fiyat ve bağlantı. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="cmz" style="--cmz-bg: {{ s.bg }};">
+  <div class="page-width">
+    {%- if s.heading != blank -%}<h2 class="cmz__title">{{ s.heading }}</h2>{%- endif -%}
+    <div class="cmz__grid">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- assign img = block.settings.image | default: p.featured_image -%}
+        {%- assign url = p.url | default: block.settings.link -%}
+        <a class="cmz__tile cmz__tile--{{ block.settings.size }}" href="{{ url | default: '#' }}" style="--tile: {{ block.settings.color }}; --tile-fg: {{ block.settings.text_color }};" {{ block.shopify_attributes }}>
+          {%- if img -%}
+            {{ img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1200', sizes: '(min-width: 990px) 50vw, 100vw', class: 'cmz__img', alt: '' }}
+          {%- endif -%}
+          <span class="cmz__label">
+            <span class="cmz__h">{{ block.settings.headline }}</span>
+            {%- if p != blank -%}
+              <span class="cmz__meta"><strong>{{ p.price | money_without_trailing_zeros }}{% if p.price_varies %}{{ s.from_suffix }}{% endif %}</strong>{% if p.compare_at_price > p.price %}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}<span class="cmz__go">{{ s.cta_label }} →</span></span>
+            {%- endif -%}
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+{%- style -%}
+  #shopify-section-{{ section.id }} .cmz{background:var(--cmz-bg);padding:{{ s.padding }}px 0}
+  .cmz__title{margin:0 0 2.4rem;font-size:clamp(4rem,8vw,11rem);line-height:.98;max-width:14ch}
+  .cmz__grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(18rem,auto);gap:1.6rem}
+  .cmz__tile{position:relative;display:block;overflow:hidden;border-radius:1.8rem;background:var(--tile);color:var(--tile-fg);text-decoration:none;min-height:36rem;border:3px solid #121212}
+  .cmz__tile--large{grid-column:span 7;grid-row:span 2;min-height:64rem}
+  .cmz__tile--small{grid-column:span 5}
+  .cmz__tile--wide{grid-column:span 12;min-height:40rem}
+  .cmz__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .cmz__tile:hover .cmz__img{transform:scale(1.04)}
+  .cmz__label{position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;display:flex;flex-direction:column;gap:.8rem;padding:1.4rem 1.6rem;background:var(--tile);color:var(--tile-fg);border-radius:1.2rem;border:3px solid #121212}
+  .cmz__h{font-family:var(--font-heading-family);text-transform:uppercase;font-size:clamp(2.6rem,3.4vw,4.8rem);line-height:.95}
+  .cmz__tile--small .cmz__h{font-size:clamp(2.2rem,2.4vw,3.4rem)}
+  .cmz__meta{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;font-size:1.5rem}
+  .cmz__meta strong{font-size:1.9rem}
+  .cmz__meta s{opacity:.7}
+  .cmz__go{margin-left:auto;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.3rem;background:#121212;color:#fff;border-radius:99rem;padding:.6rem 1.2rem}
+  .cmz__tile:focus-visible{outline:4px solid #5B2EE8;outline-offset:3px}
+  @media (prefers-reduced-motion: reduce){.cmz__img{transition:none}.cmz__tile:hover .cmz__img{transform:none}}
+  @media (max-width:749px){
+    #shopify-section-{{ section.id }} .cmz{padding:{{ s.padding | times: 0.6 | round }}px 0}
+    .cmz__grid{grid-template-columns:1fr 1fr;gap:1rem}
+    .cmz__tile--large,.cmz__tile--wide{grid-column:span 2;grid-row:auto;min-height:44rem}
+    .cmz__tile--small{grid-column:span 1;min-height:30rem}
+    .cmz__tile--small .cmz__h{font-size:2rem}
+    .cmz__tile--small .cmz__meta{font-size:1.2rem}
+    .cmz__tile--small .cmz__meta strong{font-size:1.5rem}
+    .cmz__tile--small .cmz__go{display:none}
+    .cmz__label{left:.8rem;right:.8rem;bottom:.8rem;padding:1rem 1.1rem}
+  }
+{%- endstyle -%}
+{% schema %}
+{
+  "name": "Dergi kolajı",
+  "tag": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Başlık", "default": "Cildin ne istiyor?" },
+    { "type": "text", "id": "cta_label", "label": "Bağlantı etiketi", "default": "İncele" },
+    { "type": "text", "id": "from_suffix", "label": "Fiyat değişkense ek", "default": "’den" },
+    { "type": "color", "id": "bg", "label": "Arka plan", "default": "#FFFEF6" },
+    { "type": "range", "id": "padding", "label": "Dikey boşluk", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Karo",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Ürün" },
+        { "type": "image_picker", "id": "image", "label": "Görsel (boşsa ürün görseli)" },
+        { "type": "url", "id": "link", "label": "Bağlantı (ürün yoksa)" },
+        { "type": "text", "id": "headline", "label": "Başlık", "default": "Leke görünümüne C" },
+        { "type": "select", "id": "size", "label": "Boyut", "options": [ { "value": "large", "label": "Büyük" }, { "value": "small", "label": "Küçük" }, { "value": "wide", "label": "Geniş" } ], "default": "small" },
+        { "type": "color", "id": "color", "label": "Etiket rengi", "default": "#F3EE5B" },
+        { "type": "color", "id": "text_color", "label": "Etiket yazı rengi", "default": "#121212" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [ { "name": "Dergi kolajı" } ]
+}
+{% endschema %}
